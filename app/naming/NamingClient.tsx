@@ -163,7 +163,7 @@ function HeroSection({ isMobile }: { isMobile: boolean }) {
   return (
     <section style={{
       background: C.lilac,
-      marginTop: isMobile ? 47 : 53,
+      marginTop: 0,
       minHeight: isMobile ? "100svh" : "100vh",
       display: "flex",
       flexDirection: "column",
@@ -183,7 +183,7 @@ function HeroSection({ isMobile }: { isMobile: boolean }) {
           src="/logo.png.png"
           alt="Ilona Abramson"
           style={{
-            height: isMobile ? 28 : 40,
+            height: isMobile ? 18 : 26,
             width: "auto",
             display: "block",
             objectFit: "contain",
@@ -581,6 +581,50 @@ function ReverieGallery({ isMobile }: { isMobile: boolean }) {
 }
 
 // ═══════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════════
+// CASE #4 — Urban Wise
+// ═══════════════════════════════════════════════════════════════════
+const URBANWISE_PARAGRAPHS = [
+  "כשהחברה פנתה אליי, עוד לא היה לה שם. מה שכן היה לה זה המוניטין של מי שעומד מאחוריה, שמוביל ומפקח כבר 30 שנה על פרויקטים של התחדשות עירונית. ועכשיו היה צריך להכניס את כל זה לשתי מילים. רציתי שם שירגיש מקצועי ויעורר אמון, אבל גם יהיה מספיק מסקרן כדי שיזכרו אותו בקטגוריה עם אופי שמרני.",
+  "התחלתי לחשוב על ההבדל בין לדעת איך פרויקט אמור להתנהל על הנייר לבין לדעת איך להוביל אותו בשטח. בחברה הזאת, חלק גדול מהערך נמצא בדיוק שם, בידע שנצבר מפרויקט לפרויקט וביכולת להוביל את התהליך. זה לקח אותי לביטוי street smart, חוכמת רחוב. יש בו משהו שמרגיש מאוד נכון לחברה שהמומחיות שלה נבנתה במשך שנים בשטח, בתוך העיר עצמה.",
+  "Urban ממקמת את המותג בעולם שבו הוא פועל. Wise מכניסה לשם את חוכמת השטח שמגיעה עם הניסיון. ביחד הן יוצרות שם עם סאונד בינלאומי וקריצה ל־street smart. לשם הצמדתי את הטאגליין ״פיקוח הנדסי מוביל״. ״פיקוח הנדסי״ אומר מיד במה החברה עוסקת, ו״מוביל״ עושה פה עבודה כפולה. הוא מדבר על הרמה המקצועית, וגם על התפקיד שהחברה לוקחת על עצמה בפועל, להוביל את התהליך.",
+];
+
+function UrbanWiseGallery({ isMobile }: { isMobile: boolean }) {
+  const pad = hPad(isMobile);
+  const gap = 12;
+  const images = [
+    "/projects/urban-wise/URBAN-1.jpg",
+    "/projects/urban-wise/URBAN-2.jpg",
+    "/projects/urban-wise/URBAN-3.jpg",
+    "/projects/urban-wise/URBAN-4.jpg",
+  ];
+
+  return (
+    <section style={{ padding: isMobile ? `0 0 0` : `0 ${pad}px 0` }}>
+      <div style={{ display: "flex", flexDirection: "column", gap }}>
+        {isMobile ? (
+          images.map((src, i) => (
+            <img key={i} src={src} alt={`Urban Wise ${i + 1}`} style={{ width: "100%", display: "block", height: "auto" }} />
+          ))
+        ) : (
+          <>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap }}>
+              <img src={images[0]} alt="Urban Wise 1" style={{ width: "100%", display: "block", height: "auto" }} />
+              <img src={images[1]} alt="Urban Wise 2" style={{ width: "100%", display: "block", height: "auto" }} />
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap }}>
+              <img src={images[2]} alt="Urban Wise 3" style={{ width: "100%", display: "block", height: "auto" }} />
+              <img src={images[3]} alt="Urban Wise 4" style={{ width: "100%", display: "block", height: "auto" }} />
+            </div>
+          </>
+        )}
+      </div>
+    </section>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════
 // ABOUT SECTION
 // ═══════════════════════════════════════════════════════════════════
 const ABOUT_PARAGRAPHS = [
@@ -781,27 +825,10 @@ export default function NamingClient() {
       {/* Case separator */}
       <div style={{ height: caseGap }} />
 
-      {/* 3. MYJOOL */}
+      {/* 3. Déesse */}
       <div style={{ maxWidth: 1280 + pad * 2, margin: "0 auto" }}>
         <CaseSection
           number="#1"
-          title="MYJOOL"
-          titleEn
-          category="ניימינג | טאגליין"
-          heading="מהמזווה של סבתא למדפי Waitrose בלונדון"
-          paragraphs={MYJOOL_PARAGRAPHS}
-          isMobile={isMobile}
-        >
-          <MyjoolGallery isMobile={isMobile} />
-        </CaseSection>
-      </div>
-
-      <CaseDivider isMobile={isMobile} />
-
-      {/* 4. Déesse */}
-      <div style={{ maxWidth: 1280 + pad * 2, margin: "0 auto" }}>
-        <CaseSection
-          number="#2"
           title="Déesse"
           titleEn
           category="ניימינג | טאגליין"
@@ -816,10 +843,10 @@ export default function NamingClient() {
 
       <CaseDivider isMobile={isMobile} />
 
-      {/* 5. Rêverie */}
+      {/* 4. Rêverie */}
       <div style={{ maxWidth: 1280 + pad * 2, margin: "0 auto" }}>
         <CaseSection
-          number="#3"
+          number="#2"
           title="Rêverie"
           titleEn
           category="ניימינג | טאגליין"
@@ -832,7 +859,42 @@ export default function NamingClient() {
         </CaseSection>
       </div>
 
-      {/* 6. About */}
+      <CaseDivider isMobile={isMobile} />
+
+      {/* 5. MYJOOL */}
+      <div style={{ maxWidth: 1280 + pad * 2, margin: "0 auto" }}>
+        <CaseSection
+          number="#3"
+          title="MYJOOL"
+          titleEn
+          category="ניימינג | טאגליין"
+          heading="מהמזווה של סבתא למדפי Waitrose בלונדון"
+          paragraphs={MYJOOL_PARAGRAPHS}
+          isMobile={isMobile}
+        >
+          <MyjoolGallery isMobile={isMobile} />
+        </CaseSection>
+      </div>
+
+      <CaseDivider isMobile={isMobile} />
+
+      {/* 6. Urban Wise */}
+      <div style={{ maxWidth: 1280 + pad * 2, margin: "0 auto" }}>
+        <CaseSection
+          number="#4"
+          title="Urban Wise"
+          titleEn
+          category="פיקוח הנדסי בהתחדשות עירונית"
+          heading="אמנות הנדסת המותג: משירות הנדסי למותג עם אפיל"
+          paragraphs={URBANWISE_PARAGRAPHS}
+          credit="Hadar Mizrahi"
+          isMobile={isMobile}
+        >
+          <UrbanWiseGallery isMobile={isMobile} />
+        </CaseSection>
+      </div>
+
+      {/* 7. About */}
       <div style={{ maxWidth: 1280 + pad * 2, margin: "0 auto" }}>
         <AboutSection isMobile={isMobile} />
       </div>
