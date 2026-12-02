@@ -508,31 +508,18 @@ function HeroSection({ isMobile }: { isMobile: boolean }) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: EASE }}
         style={{
-          display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center",
+          display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "right",
           padding: isMobile ? "48px 28px 44px" : `clamp(56px, 5vw, 88px) ${SIDE}`,
         }}
       >
-        {/* Name + tagline as one unit (the symbol lives in the top bar); keep the file's ratio */}
-        <img
-          src="/naming/logo-wordmark.png"
-          alt="Ilona Abramson, Brand & Verbal Strategist"
-          width={2363}
-          height={419}
-          style={{
-            display: "block",
-            width: isMobile ? "min(220px, 80%)" : "clamp(220px, 22vw, 360px)",
-            height: "auto",
-            aspectRatio: "2363 / 419",
-          }}
-        />
         <h1 id="naming-title" lang="en" dir="ltr" style={{
-          margin: isMobile ? "24px 0 0" : "clamp(24px, 2vw, 36px) 0 0",
+          margin: 0, textAlign: "right",
           fontFamily: NAMING_SERIF, fontStyle: "italic", fontWeight: 300,
-          fontSize: isMobile ? 28 : "clamp(28px, 2.4vw, 40px)",
-          lineHeight: 1, letterSpacing: "-0.005em", whiteSpace: "nowrap",
-          color: C.forest,
+          fontSize: isMobile ? "min(26px, calc((100vw - 56px) / 17.6))" : "clamp(30px, 2.8vw, 48px)",
+          lineHeight: 1.2, letterSpacing: "-0.005em", color: C.forest,
         }}>
-          Let’s talk about Naming
+          <span style={{ display: "block", whiteSpace: "nowrap" }}>Before I look for a name,</span>
+          <span style={{ display: "block", whiteSpace: "nowrap" }}>I look for what makes the brand worth naming.</span>
         </h1>
       </motion.div>
     </section>
@@ -551,21 +538,10 @@ const OPENING_PARAGRAPHS = [
 function OpeningSection({ isMobile }: { isMobile: boolean }) {
   return (
     <Wrap>
-      <section aria-labelledby="naming-opening" style={{
-        textAlign: "center",
+      <section style={{
         padding: isMobile ? "56px 0 0" : "clamp(72px, 6.4vw, 120px) 0 0",
       }}>
-        <h2 id="naming-opening" lang="en" dir="ltr" style={{
-          margin: 0, textAlign: "center",
-          fontFamily: NAMING_SERIF, fontStyle: "italic", fontWeight: 300,
-          fontSize: isMobile ? "min(26px, calc((100vw - 48px) / 17.6))" : "clamp(30px, 2.8vw, 48px)",
-          lineHeight: 1.2, letterSpacing: "-0.005em", color: C.ink,
-        }}>
-          {/* Two fixed lines; on mobile the size scales so line 2 fits the screen */}
-          <span style={{ display: "block", whiteSpace: "nowrap" }}>Before I look for a name,</span>
-          <span style={{ display: "block", whiteSpace: "nowrap" }}>I look for what makes the brand worth naming.</span>
-        </h2>
-        <div style={{ maxWidth: 720, margin: "0 auto", marginTop: isMobile ? 24 : "clamp(24px, 2.2vw, 36px)", textAlign: "center" }}>
+        <div style={{ maxWidth: 720, marginTop: 0, textAlign: "right" }}>
           {OPENING_PARAGRAPHS.map((t, i) => (
             <p key={i} style={{
               margin: i === 0 ? 0 : "1em 0 0",
@@ -643,7 +619,7 @@ function MyjoolGallery({ isMobile }: { isMobile: boolean }) {
     <Gallery
       isMobile={isMobile}
       desktop={[[m.v1, m.m2, m.m3, m.m4], [m.m1, m.m5, m.m6, m.m7]]}
-      mobile={[[m.v1, m.m3], [m.m2], [m.m4, m.m5], [m.m6], [m.m7]]} // m1 leads under the name
+      mobile={[[m.v1, m.m2], [m.m3, m.m4], [m.m5, m.m6], [m.m7]]} // m1 leads under the name
     />
   );
 }
@@ -663,7 +639,7 @@ function DeesseGallery({ isMobile }: { isMobile: boolean }) {
     <Gallery
       isMobile={isMobile}
       desktop={[[d.v2, d.i1, d.v4], [d.i3, d.i5]]}
-      mobile={[[d.v2, d.i5], [d.i3], [d.v4]]} // i1 leads under the name
+      mobile={[[d.v2, d.i3], [d.i5, d.v4]]} // i1 leads under the name
     />
   );
 }
@@ -685,7 +661,7 @@ function ReverieGallery({ isMobile }: { isMobile: boolean }) {
     <Gallery
       isMobile={isMobile}
       desktop={[[r.r1, r.r3, r.r4, r.r5, r.r6]]}
-      mobile={[[r.r3, r.r4], [r.r5], [r.r6]]} // r1 leads under the name
+      mobile={[[r.r3, r.r4], [r.r5, r.r6]]} // r1 leads under the name
     >
       {/* Before (old box) next to the new packaging trio:
           לפני right / אחרי left on desktop; לפני above אחרי on mobile */}
