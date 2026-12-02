@@ -619,7 +619,7 @@ function MyjoolGallery({ isMobile }: { isMobile: boolean }) {
     <Gallery
       isMobile={isMobile}
       desktop={[[m.v1, m.m2, m.m3, m.m4], [m.m1, m.m5, m.m6, m.m7]]}
-      mobile={[[m.v1, m.m2], [m.m3, m.m4], [m.m5, m.m6], [m.m7]]} // m1 leads under the name
+      mobile={[[m.v1, m.m2], [m.m3, m.m4], [m.m5, m.m6]]} // m1 leads under the name
     />
   );
 }
@@ -687,7 +687,7 @@ function UrbanWiseGallery({ isMobile }: { isMobile: boolean }) {
     <Gallery
       isMobile={isMobile}
       desktop={[[u.u1, u.u2], [u.u3, u.u4]]}
-      mobile={[[u.u1, u.u2], [u.u3], [u.u4]]}
+      mobile={[[u.u1, u.u2], [u.u3, u.u4]]}
     />
   );
 }
@@ -860,7 +860,7 @@ function ThankYouSection({ isMobile }: { isMobile: boolean }) {
           lineHeight: 1.5, letterSpacing: "-0.005em", color: C.ink, textWrap: "balance",
         }}>
           <span style={{ display: "block" }}>עובדים על מותג חדש או ריברנדינג?</span>
-          <span style={{ display: "block" }}>אני מזמינה אתכם לתהליך ניימינג מקצועי ומסקרן</span>
+          <span style={{ display: "block" }}>דברו איתי כדי להתחיל נכון</span>
         </h2>
       </section>
     </Wrap>
