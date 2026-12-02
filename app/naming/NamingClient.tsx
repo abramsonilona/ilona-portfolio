@@ -643,7 +643,7 @@ function MyjoolGallery({ isMobile }: { isMobile: boolean }) {
     <Gallery
       isMobile={isMobile}
       desktop={[[m.v1, m.m2, m.m3, m.m4], [m.m1, m.m5, m.m6, m.m7]]}
-      mobile={[[m.v1], [m.m2], [m.m3], [m.m4], [m.m5], [m.m6], [m.m7]]} // m1 leads under the name
+      mobile={[[m.v1, m.m3], [m.m2], [m.m4, m.m5], [m.m6], [m.m7]]} // m1 leads under the name
     />
   );
 }
@@ -663,7 +663,7 @@ function DeesseGallery({ isMobile }: { isMobile: boolean }) {
     <Gallery
       isMobile={isMobile}
       desktop={[[d.v2, d.i1, d.v4], [d.i3, d.i5]]}
-      mobile={[[d.v2], [d.i3], [d.i5], [d.v4]]} // i1 leads under the name
+      mobile={[[d.v2, d.i5], [d.i3], [d.v4]]} // i1 leads under the name
     />
   );
 }
@@ -685,7 +685,7 @@ function ReverieGallery({ isMobile }: { isMobile: boolean }) {
     <Gallery
       isMobile={isMobile}
       desktop={[[r.r1, r.r3, r.r4, r.r5, r.r6]]}
-      mobile={[[r.r3], [r.r4], [r.r5], [r.r6]]} // r1 leads under the name
+      mobile={[[r.r3, r.r4], [r.r5], [r.r6]]} // r1 leads under the name
     >
       {/* Before (old box) next to the new packaging trio:
           לפני right / אחרי left on desktop; לפני above אחרי on mobile */}
@@ -711,7 +711,7 @@ function UrbanWiseGallery({ isMobile }: { isMobile: boolean }) {
     <Gallery
       isMobile={isMobile}
       desktop={[[u.u1, u.u2], [u.u3, u.u4]]}
-      mobile={[[u.u1], [u.u2], [u.u3], [u.u4]]}
+      mobile={[[u.u1, u.u2], [u.u3], [u.u4]]}
     />
   );
 }
