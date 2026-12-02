@@ -520,7 +520,7 @@ function HeroSection({ isMobile }: { isMobile: boolean }) {
           height={419}
           style={{
             display: "block",
-            width: isMobile ? "min(340px, 100%)" : "clamp(320px, 36vw, 560px)",
+            width: isMobile ? "min(220px, 80%)" : "clamp(220px, 22vw, 360px)",
             height: "auto",
             aspectRatio: "2363 / 419",
           }}
@@ -697,6 +697,47 @@ function ReverieGallery({ isMobile }: { isMobile: boolean }) {
   );
 }
 
+const UW = "/projects/urban-wise/";
+const urbanwise = {
+  u1: { kind: "img", src: UW + "URBAN-1.jpg", alt: "Urban Wise 1", w: 1200, h: 800 },
+  u2: { kind: "img", src: UW + "URBAN-2.jpg", alt: "Urban Wise 2", w: 1200, h: 800 },
+  u3: { kind: "img", src: UW + "URBAN-3.jpg", alt: "Urban Wise 3", w: 1200, h: 800 },
+  u4: { kind: "img", src: UW + "URBAN-4.jpg", alt: "Urban Wise 4", w: 1200, h: 800 },
+} satisfies Record<string, Media>;
+
+function UrbanWiseGallery({ isMobile }: { isMobile: boolean }) {
+  const u = urbanwise;
+  return (
+    <Gallery
+      isMobile={isMobile}
+      desktop={[[u.u1, u.u2], [u.u3, u.u4]]}
+      mobile={[[u.u1], [u.u2], [u.u3], [u.u4]]}
+    />
+  );
+}
+
+const URBANWISE_SECTIONS: StorySection[] = [
+  {
+    title: "האתגר",
+    paragraphs: [
+      "כשהחברה פנתה אליי, עוד לא היה לה שם. מה שכן היה לה זה המוניטין של מי שעומד מאחוריה, שמוביל ומפקח כבר 30 שנה על פרויקטים של התחדשות עירונית. ועכשיו היה צריך להכניס את כל זה לשתי מילים. רציתי שם שירגיש מקצועי ויעורר אמון, אבל גם יהיה מספיק מסקרן כדי שיזכרו אותו בקטגוריה עם אופי שמרני.",
+    ],
+  },
+  {
+    title: "הכיוון הקריאייטיבי",
+    paragraphs: [
+      "התחלתי לחשוב על ההבדל בין לדעת איך פרויקט אמור להתנהל על הנייר לבין לדעת איך להוביל אותו בשטח. בחברה הזאת, חלק גדול מהערך נמצא בדיוק שם, בידע שנצבר מפרויקט לפרויקט וביכולת להוביל את התהליך. זה לקח אותי לביטוי street smart, חוכמת רחוב. יש בו משהו שמרגיש מאוד נכון לחברה שהמומחיות שלה נבנתה במשך שנים בשטח, בתוך העיר עצמה.",
+    ],
+  },
+  {
+    title: "השם הנבחר: Urban Wise",
+    paragraphs: [
+      "Urban ממקמת את המותג בעולם שבו הוא פועל. Wise מכניסה לשם את חוכמת השטח שמגיעה עם הניסיון. ביחד הן יוצרות שם עם סאונד בינלאומי וקריצה ל־street smart.",
+      "לשם הצמדתי את הטאגליין ״פיקוח הנדסי מוביל״. ״פיקוח הנדסי״ אומר מיד במה החברה עוסקת, ו״מוביל״ עושה פה עבודה כפולה. הוא מדבר על הרמה המקצועית, וגם על התפקיד שהחברה לוקחת על עצמה בפועל, להוביל את התהליך.",
+    ],
+  },
+];
+
 // ═══════════════════════════════════════════════════════════════════
 // SECTION 3 — Case Studies
 // ═══════════════════════════════════════════════════════════════════
@@ -715,7 +756,40 @@ function CaseStudies({ isMobile }: { isMobile: boolean }) {
         </div>
 
         <CaseSection
-          id="case-myjool" number="#1" title="MYJOOL" lang="en"
+          id="case-deesse" number="#1" title="Déesse" lang="fr"
+          descriptor="Fine Jewelry" descriptorLang="en"
+          category="ניימינג | טאגליין"
+          heading="השם שברא את עצמו"
+          lead={deesse.i1}
+          mobileBreaks={["כשהיא פנתה אליי", "נשי, עוצמתי", "למרות שאני"]}
+          emphasis={["Timeless Fine Jewelry"]}
+          sections={DEESSE_SECTIONS}
+          credits={[{ label: "מיתוג ועיצוב", name: "Hadar Mizrahi", lang: "en" }]}
+          isMobile={isMobile}
+        >
+          <DeesseGallery isMobile={isMobile} />
+        </CaseSection>
+
+        <CaseRule isMobile={isMobile} />
+
+        <CaseSection
+          id="case-reverie" number="#2" title="Rêverie" lang="fr"
+          descriptor="Chocolatier" descriptorLang="en"
+          category="ניימינג | טאגליין"
+          heading="לגרום לכם לחלום על השוקולד הזה"
+          lead={reverie.r1}
+          mobileBreaks={["את המקצוע"]}
+          sections={REVERIE_SECTIONS}
+          credits={[{ label: "מיתוג ועיצוב", name: "Hadar Mizrahi", lang: "en" }]}
+          isMobile={isMobile}
+        >
+          <ReverieGallery isMobile={isMobile} />
+        </CaseSection>
+
+        <CaseRule isMobile={isMobile} />
+
+        <CaseSection
+          id="case-myjool" number="#3" title="MYJOOL" lang="en"
           descriptor="מותג תמרים בינלאומי" descriptorLang="he"
           category="ניימינג | טאגליין"
           heading="מהמזווה של סבתא למדפי Waitrose בלונדון"
@@ -735,34 +809,18 @@ function CaseStudies({ isMobile }: { isMobile: boolean }) {
         <CaseRule isMobile={isMobile} />
 
         <CaseSection
-          id="case-deesse" number="#2" title="Déesse" lang="fr"
-          descriptor="Fine Jewelry" descriptorLang="en"
-          category="ניימינג | טאגליין"
-          heading="השם שברא את עצמו"
-          lead={deesse.i1}
-          mobileBreaks={["כשהיא פנתה אליי", "נשי, עוצמתי", "למרות שאני"]}
-          emphasis={["Timeless Fine Jewelry"]}
-          sections={DEESSE_SECTIONS}
+          id="case-urbanwise" number="#4" title="Urban Wise" lang="en"
+          descriptor="פיקוח הנדסי בהתחדשות עירונית" descriptorLang="he"
+          category="ניימינג | טאגליין | אפיון תוכן | קופי לאתר"
+          heading="אמנות הנדסת המותג: משירות הנדסי למותג עם אפיל"
+          lead={urbanwise.u1}
+          mobileBreaks={["התחלתי לחשוב", "Urban ממקמת"]}
+          emphasis={["street smart", "פיקוח הנדסי מוביל"]}
+          sections={URBANWISE_SECTIONS}
           credits={[{ label: "מיתוג ועיצוב", name: "Hadar Mizrahi", lang: "en" }]}
           isMobile={isMobile}
         >
-          <DeesseGallery isMobile={isMobile} />
-        </CaseSection>
-
-        <CaseRule isMobile={isMobile} />
-
-        <CaseSection
-          id="case-reverie" number="#3" title="Rêverie" lang="fr"
-          descriptor="Chocolatier" descriptorLang="en"
-          category="ניימינג | טאגליין"
-          heading="לגרום לכם לחלום על השוקולד הזה"
-          lead={reverie.r1}
-          mobileBreaks={["את המקצוע"]}
-          sections={REVERIE_SECTIONS}
-          credits={[{ label: "מיתוג ועיצוב", name: "Hadar Mizrahi", lang: "en" }]}
-          isMobile={isMobile}
-        >
-          <ReverieGallery isMobile={isMobile} />
+          <UrbanWiseGallery isMobile={isMobile} />
         </CaseSection>
       </section>
     </Wrap>
