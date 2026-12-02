@@ -106,7 +106,7 @@ export default function ProjectFooter({ project, contactLinks = false }: Props) 
         display: "grid",
         gridTemplateColumns: isMobile ? "1fr" : "1fr auto 1fr",
         alignItems: "center",
-        gap: isMobile ? 24 : 16,
+        gap: isMobile ? 12 : 16,
         position: "relative",
         zIndex: 1,
         textAlign: isMobile ? "center" : undefined,
@@ -127,7 +127,7 @@ export default function ProjectFooter({ project, contactLinks = false }: Props) 
                 style={{ display: "block", lineHeight: 0, opacity: 1, transition: "opacity 0.2s" }}
                 onMouseEnter={e => ((e.currentTarget as HTMLElement).style.opacity = "0.6")}
                 onMouseLeave={e => ((e.currentTarget as HTMLElement).style.opacity = "1")}>
-                <Icon size={isMobile ? 50 : 20} />
+                <Icon size={20} />
               </a>
             ))}
           </div>
@@ -155,7 +155,7 @@ export default function ProjectFooter({ project, contactLinks = false }: Props) 
           )}
           <a href="mailto:abramsonilona@gmail.com"
             style={{
-              fontFamily: "var(--font-body-en)", fontWeight: 300, fontSize: isMobile ? 31 : 11,
+              fontFamily: "var(--font-body-en)", fontWeight: 300, fontSize: 11,
               color: C.ink3, letterSpacing: "0.03em", textDecoration: "none",
               transition: "color 0.2s", direction: "ltr",
             }}
@@ -171,7 +171,7 @@ export default function ProjectFooter({ project, contactLinks = false }: Props) 
             src="/logo.png.png"
             alt="Ilona Abramson"
             style={{
-              height: isMobile ? 48 : 18,
+              height: 18,
               width: "auto",
               maxWidth: isMobile ? 220 : "none",
               display: "block",
