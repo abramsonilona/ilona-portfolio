@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import ProjectFooter from "@/components/layout/ProjectFooter";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -58,13 +58,66 @@ type Media =
   | { kind: "img"; src: string; alt: string; w: number; h: number }
   | { kind: "video"; src: string; poster: string; label: string; w: number; h: number };
 
-function Cell({ item, fixedWidth }: { item: Media; fixedWidth?: string }) {
+// ─── Lightbox ────────────────────────────────────────────────────────
+const LightboxCtx = createContext<((items: Media[], i: number) => void) | null>(null);
+
+function Lightbox({ items, startIndex, onClose }: { items: Media[]; startIndex: number; onClose: () => void }) {
+  const [i, setI] = useState(startIndex);
+  const item = items[i];
+
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft") setI(p => Math.min(items.length - 1, p + 1));
+      if (e.key === "ArrowRight") setI(p => Math.max(0, p - 1));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [items.length, onClose]);
+
+  const navBtn = (dir: "prev" | "next"): React.CSSProperties => ({
+    position: "absolute", top: "50%", transform: "translateY(-50%)",
+    [dir === "prev" ? "right" : "left"]: -60,
+    background: "rgba(255,255,255,0.15)", border: "none", borderRadius: "50%",
+    width: 44, height: 44, display: "grid", placeItems: "center",
+    cursor: "pointer", color: "#fff", fontSize: 22, lineHeight: 1, zIndex: 2,
+    backdropFilter: "blur(4px)",
+  });
+
+  return (
+    <div onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 9000, background: "rgba(5,5,5,0.93)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <button onClick={onClose} aria-label="סגור" style={{ position: "absolute", top: 20, right: 20, background: "none", border: "none", color: "#fff", fontSize: 26, cursor: "pointer", lineHeight: 1, padding: 10, zIndex: 3, opacity: 0.8 }}>✕</button>
+      {items.length > 1 && (
+        <span style={{ position: "absolute", top: 26, left: "50%", transform: "translateX(-50%)", color: "rgba(255,255,255,0.5)", fontSize: 12, fontFamily: "var(--font-body-en)", letterSpacing: "0.06em", zIndex: 3 }}>
+          {i + 1} / {items.length}
+        </span>
+      )}
+      <div onClick={e => e.stopPropagation()} style={{ position: "relative", maxWidth: "92vw", maxHeight: "88vh", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        {item.kind === "img" ? (
+          <img key={item.src} src={item.src} alt={item.alt} style={{ maxWidth: "92vw", maxHeight: "88vh", objectFit: "contain", display: "block", borderRadius: 2 }} />
+        ) : (
+          <video key={item.src} src={item.src} poster={item.poster} controls autoPlay playsInline style={{ maxWidth: "92vw", maxHeight: "88vh", display: "block", borderRadius: 2 }} />
+        )}
+        {i > 0 && <button onClick={() => setI(p => p - 1)} aria-label="הקודמת" style={navBtn("prev")}>›</button>}
+        {i < items.length - 1 && <button onClick={() => setI(p => p + 1)} aria-label="הבאה" style={navBtn("next")}>‹</button>}
+      </div>
+    </div>
+  );
+}
+
+function Cell({ item, fixedWidth, onClick }: { item: Media; fixedWidth?: string; onClick?: () => void }) {
   const ratio = item.w / item.h;
   const sizing: React.CSSProperties = fixedWidth ? { width: fixedWidth, flex: "none" } : { flex: `${ratio} 1 0` };
+  const clickStyle: React.CSSProperties = onClick ? { cursor: "zoom-in" } : {};
   if (item.kind === "img") {
-    // The image sets its own height from its width: never cropped, full length kept.
     return (
-      <div style={{ minWidth: 0, alignSelf: "flex-start", background: C.media, ...sizing }}>
+      <div onClick={onClick} style={{ minWidth: 0, alignSelf: "flex-start", background: C.media, ...sizing, ...clickStyle }}>
         <img
           src={item.src}
           alt={item.alt}
@@ -78,7 +131,7 @@ function Cell({ item, fixedWidth }: { item: Media; fixedWidth?: string }) {
     );
   }
   return (
-    <div style={{
+    <div onClick={onClick} style={{
       position: "relative",
       minWidth: 0,
       alignSelf: "flex-start",
@@ -86,16 +139,16 @@ function Cell({ item, fixedWidth }: { item: Media; fixedWidth?: string }) {
       background: C.media,
       aspectRatio: `${item.w} / ${item.h}`,
       ...sizing,
+      ...clickStyle,
     }}>
       <PosterVideo src={item.src} poster={item.poster} label={item.label} />
     </div>
   );
 }
 
-function MediaRow({ items, isMobile }: { items: Media[]; isMobile: boolean }) {
-  // A single item always spans the full width (flex-grow < 1 would leave a gap)
-  if (items.length === 1) return <Cell item={items[0]} fixedWidth="100%" />;
-  return <div style={{ display: "flex", gap: galleryGap(isMobile) }}>{items.map((it, i) => <Cell key={i} item={it} />)}</div>;
+function MediaRow({ items, isMobile, onItemClick }: { items: Media[]; isMobile: boolean; onItemClick?: (item: Media) => void }) {
+  if (items.length === 1) return <Cell item={items[0]} fixedWidth="100%" onClick={onItemClick ? () => onItemClick(items[0]) : undefined} />;
+  return <div style={{ display: "flex", gap: galleryGap(isMobile) }}>{items.map((it, i) => <Cell key={i} item={it} onClick={onItemClick ? () => onItemClick(it) : undefined} />)}</div>;
 }
 
 // Desktop and mobile get their own row plans, so rows stay a sensible
@@ -104,8 +157,14 @@ function Gallery({ isMobile, desktop, mobile, children }: {
   isMobile: boolean;
   desktop: Media[][];
   mobile: Media[][];
-  children?: React.ReactNode; // optional lead row (e.g. before/after)
+  children?: React.ReactNode;
 }) {
+  const openLightbox = useContext(LightboxCtx);
+  const rows = isMobile ? mobile : desktop;
+  const allItems = rows.flat();
+  const onItemClick = openLightbox
+    ? (item: Media) => { const idx = allItems.indexOf(item); openLightbox(allItems, idx >= 0 ? idx : 0); }
+    : undefined;
   return (
     <div style={{
       marginTop: isMobile ? 40 : "clamp(48px, 4.4vw, 80px)",
@@ -114,7 +173,7 @@ function Gallery({ isMobile, desktop, mobile, children }: {
       gap: galleryGap(isMobile),
     }}>
       {children}
-      {(isMobile ? mobile : desktop).map((row, i) => <MediaRow key={i} items={row} isMobile={isMobile} />)}
+      {rows.map((row, i) => <MediaRow key={i} items={row} isMobile={isMobile} onItemClick={onItemClick} />)}
     </div>
   );
 }
@@ -872,8 +931,11 @@ function ThankYouSection({ isMobile }: { isMobile: boolean }) {
 // ═══════════════════════════════════════════════════════════════════
 export default function NamingClient() {
   const isMobile = useIsMobile(761);
+  const [lightbox, setLightbox] = useState<{ items: Media[]; index: number } | null>(null);
+  const openLightbox = useCallback((items: Media[], index: number) => setLightbox({ items, index }), []);
 
   return (
+    <LightboxCtx.Provider value={openLightbox}>
     <div style={{ background: C.cream, color: C.ink, direction: "rtl", overflowX: "clip" }}>
       <style>{`@font-face{font-family:"NamingEditorNote";src:url("/fonts/Editor_sNote-LightItalic.otf") format("opentype");font-weight:300;font-style:italic;font-display:swap}`}</style>
       <TopBar isMobile={isMobile} />
@@ -884,6 +946,8 @@ export default function NamingClient() {
       <AboutSection isMobile={isMobile} />
       <ThankYouSection isMobile={isMobile} />
       <ProjectFooter contactLinks />
+      {lightbox && <Lightbox items={lightbox.items} startIndex={lightbox.index} onClose={() => setLightbox(null)} />}
     </div>
+    </LightboxCtx.Provider>
   );
 }
