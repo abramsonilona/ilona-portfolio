@@ -638,8 +638,8 @@ function DeesseGallery({ isMobile }: { isMobile: boolean }) {
   return (
     <Gallery
       isMobile={isMobile}
-      desktop={[[d.v2, d.i1, d.v4], [d.i3, d.i5]]}
-      mobile={[[d.v2, d.i3], [d.i5, d.v4]]} // i1 leads under the name
+      desktop={[[d.v2, d.i1], [d.i3, d.i5, d.v4]]}
+      mobile={[[d.v2, d.i5], [d.i3, d.v4]]} // i1 leads under the name
     />
   );
 }

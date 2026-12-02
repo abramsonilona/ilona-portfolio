@@ -120,14 +120,14 @@ export default function ProjectFooter({ project, contactLinks = false }: Props) 
           gap: isMobile ? 16 : 12,
         }}>
           {contactLinks ? (
-          <div style={{ display: "flex", gap: 20, alignItems: "center" }}>
-            {CONTACT_LINKS.map(l => (
-              <a key={l.href} href={l.href} aria-label={l.label} title={l.label}
-                target={l.external ? "_blank" : undefined} rel={l.external ? "noopener noreferrer" : undefined}
+          <div style={{ display: "flex", gap: isMobile ? 28 : 20, alignItems: "center" }}>
+            {CONTACT_LINKS.map(({ href, label, Icon, external }) => (
+              <a key={href} href={href} aria-label={label} title={label}
+                target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}
                 style={{ display: "block", lineHeight: 0, opacity: 1, transition: "opacity 0.2s" }}
                 onMouseEnter={e => ((e.currentTarget as HTMLElement).style.opacity = "0.6")}
                 onMouseLeave={e => ((e.currentTarget as HTMLElement).style.opacity = "1")}>
-                <l.Icon size={isMobile ? 50 : 20} />
+                <Icon size={isMobile ? 50 : 20} />
               </a>
             ))}
           </div>
