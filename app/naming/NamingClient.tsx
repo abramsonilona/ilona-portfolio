@@ -508,12 +508,12 @@ function HeroSection({ isMobile }: { isMobile: boolean }) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: EASE }}
         style={{
-          display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "right",
+          display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center",
           padding: isMobile ? "48px 28px 44px" : `clamp(56px, 5vw, 88px) ${SIDE}`,
         }}
       >
         <h1 id="naming-title" lang="en" dir="ltr" style={{
-          margin: 0, textAlign: "right",
+          margin: 0, textAlign: "center",
           fontFamily: NAMING_SERIF, fontStyle: "italic", fontWeight: 300,
           fontSize: isMobile ? "min(26px, calc((100vw - 56px) / 17.6))" : "clamp(30px, 2.8vw, 48px)",
           lineHeight: 1.2, letterSpacing: "-0.005em", color: C.forest,
