@@ -620,11 +620,11 @@ const OPENING_PARAGRAPHS = [
 ];
 
 const OPENING_SLIDES = [
-  { src: "/naming/web/deesse-01.jpg",               alt: "Déesse"     },
-  { src: "/naming/web/reverie-02.jpg",               alt: "Rêverie"    },
-  { src: "/naming/LIV-assets/visual-building.png",   alt: "LIV"        },
-  { src: "/naming/Myjool/myjool-product.webp",         alt: "MyJool"     },
-  { src: "/naming/urbanwise-sign.webp",               alt: "Urban Wise" },
+  { src: "/naming/web/deesse-01.jpg",                alt: "Déesse",     pos: "center center" },
+  { src: "/naming/web/reverie-02.jpg",               alt: "Rêverie",    pos: "center center" },
+  { src: "/naming/LIV-assets/visual-ad-complete.png", alt: "LIV",       pos: "center center" },
+  { src: "/naming/Myjool/myjool-product.webp",       alt: "MyJool",     pos: "center center" },
+  { src: "/naming/urbanwise-sign.webp",              alt: "Urban Wise", pos: "center center" },
 ];
 
 function OpeningSlideshow() {
@@ -651,6 +651,7 @@ function OpeningSlideshow() {
           style={{
             position: "absolute", inset: 0,
             width: "100%", height: "100%", objectFit: "cover",
+            objectPosition: slide.pos,
             opacity: i === current ? 1 : 0,
             transition: i === current ? "opacity 1.4s ease" : (i === prev ? "opacity 1.4s ease" : "none"),
           }}
