@@ -569,8 +569,14 @@ const H1_LINES = [
 
 function HeroSection({ isMobile }: { isMobile: boolean }) {
   return (
-    <section aria-labelledby="naming-title" style={{ background: C.lilac, marginTop: isMobile ? 47 : 53 }}>
+    <section aria-labelledby="naming-title" style={{
+      background: C.lilac,
+      marginTop: isMobile ? 47 : 53,
+      minHeight: `calc(100svh - ${isMobile ? 47 : 53}px)`,
+      display: "flex", alignItems: "center",
+    }}>
       <div style={{
+        width: "100%",
         display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center",
         padding: isMobile ? "48px 28px 44px" : `clamp(56px, 5vw, 88px) ${SIDE}`,
       }}>
@@ -600,9 +606,9 @@ function HeroSection({ isMobile }: { isMobile: boolean }) {
           transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1], delay: 0.55 }}
           style={{
             display: "inline-block", marginTop: isMobile ? 28 : 36,
-            fontFamily: HE, fontWeight: 400, fontSize: 15, color: C.forest,
-            textDecoration: "none", borderBottom: `1px solid ${C.forest}`,
-            paddingBottom: 2, letterSpacing: "0.01em",
+            fontFamily: HE, fontWeight: 500, fontSize: 14, color: C.lilac,
+            background: C.forest, textDecoration: "none",
+            borderRadius: 2, padding: "10px 28px", letterSpacing: "0.02em",
           }}
         >לצפייה בפרויקטים</motion.a>
       </div>
@@ -702,33 +708,58 @@ function ProcessSection({ isMobile }: { isMobile: boolean }) {
   return (
     <Wrap style={{ paddingTop: isMobile ? 56 : "clamp(72px, 6.4vw, 120px)" }}>
       <section aria-labelledby="naming-process">
-        <h2 id="naming-process" style={sectionHeading(isMobile)}>תהליך הניימינג</h2>
-        {/* Desktop: a 4-column grid (4 + 3). Mobile: compact list, number beside the title. */}
-        <ol style={{
-          listStyle: "none", padding: 0,
-          margin: isMobile ? "24px 0 0" : "clamp(24px, 2.2vw, 36px) 0 0",
+        <div style={{
           display: "grid",
-          gridTemplateColumns: isMobile ? "1fr" : "repeat(4, minmax(0, 1fr))",
-          columnGap: "clamp(24px, 2.6vw, 44px)",
-          rowGap: isMobile ? 0 : "clamp(28px, 2.4vw, 40px)",
-          ...(isMobile ? { borderBottom: `1px solid ${C.rule}` } : {}),
+          gridTemplateColumns: isMobile ? "1fr" : "1fr 280px",
+          gap: isMobile ? 32 : "clamp(40px, 5vw, 72px)",
+          alignItems: "start",
         }}>
-          {PROCESS_STEPS.map(({ num, title, body }) => (
-            <li key={num} style={{
-              borderTop: `1px solid ${C.rule}`,
-              padding: isMobile ? "14px 0" : "16px 0 0",
-              textAlign: "right",
+          <div>
+            <h2 id="naming-process" style={sectionHeading(isMobile)}>תהליך הניימינג</h2>
+            <ol style={{
+              listStyle: "none", padding: 0,
+              margin: isMobile ? "24px 0 0" : "clamp(24px, 2.2vw, 36px) 0 0",
+              display: "grid",
+              gridTemplateColumns: isMobile ? "1fr" : "repeat(2, minmax(0, 1fr))",
+              columnGap: "clamp(24px, 2.6vw, 44px)",
+              rowGap: isMobile ? 0 : "clamp(28px, 2.4vw, 40px)",
+              ...(isMobile ? { borderBottom: `1px solid ${C.rule}` } : {}),
             }}>
-              <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 6 }}>
-                <span style={{ fontFamily: EN, fontWeight: 300, fontSize: 13, lineHeight: 1, letterSpacing: "0.04em", color: C.muted }}>{num}</span>
-                <h3 style={{ margin: 0, fontFamily: HE, fontWeight: 700, fontSize: isMobile ? 16 : 16.5, lineHeight: 1.3, color: C.ink }}>{title}</h3>
-              </div>
-              {(Array.isArray(body) ? body : [body]).map((line, j) => (
-                <p key={j} style={{ margin: j === 0 ? 0 : "0.5em 0 0", fontFamily: HE, fontWeight: 400, fontSize: isMobile ? 14.5 : 14.5, lineHeight: 1.6, color: C.body }}>{line}</p>
+              {PROCESS_STEPS.map(({ num, title, body }) => (
+                <li key={num} style={{
+                  borderTop: `1px solid ${C.rule}`,
+                  padding: isMobile ? "14px 0" : "16px 0 0",
+                  textAlign: "right",
+                }}>
+                  <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 6 }}>
+                    <span style={{ fontFamily: EN, fontWeight: 300, fontSize: 13, lineHeight: 1, letterSpacing: "0.04em", color: C.muted }}>{num}</span>
+                    <h3 style={{ margin: 0, fontFamily: HE, fontWeight: 700, fontSize: isMobile ? 16 : 16.5, lineHeight: 1.3, color: C.ink }}>{title}</h3>
+                  </div>
+                  {(Array.isArray(body) ? body : [body]).map((line, j) => (
+                    <p key={j} style={{ margin: j === 0 ? 0 : "0.5em 0 0", fontFamily: HE, fontWeight: 400, fontSize: 14.5, lineHeight: 1.6, color: C.body }}>{line}</p>
+                  ))}
+                </li>
               ))}
-            </li>
-          ))}
-        </ol>
+            </ol>
+          </div>
+
+          {!isMobile && (
+            <motion.div
+              initial={{ opacity: 0, scale: 1.03 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              style={{ borderRadius: 4, overflow: "hidden", position: "sticky", top: 80 }}
+            >
+              <img
+                src="/naming/web/deesse-01.jpg"
+                alt="Déesse — ניימינג ומיתוג"
+                width={1222} height={1317}
+                style={{ width: "100%", height: "auto", display: "block" }}
+              />
+            </motion.div>
+          )}
+        </div>
       </section>
     </Wrap>
   );
@@ -1051,23 +1082,45 @@ function ThankYouSection({ isMobile }: { isMobile: boolean }) {
   return (
     <Wrap>
       <section aria-labelledby="naming-thanks" style={{
-        textAlign: "center",
         padding: isMobile ? "80px 0 64px" : "clamp(96px, 8vw, 152px) 0 clamp(72px, 6vw, 112px)",
+        display: "grid",
+        gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
+        gap: isMobile ? 32 : "clamp(40px, 5vw, 80px)",
+        alignItems: "center",
       }}>
-        <h2 id="naming-thanks" style={{
-          margin: 0, fontFamily: HE, fontWeight: 400,
-          fontSize: isMobile ? 18 : "clamp(19px, 1.5vw, 24px)",
-          lineHeight: 1.5, letterSpacing: "-0.005em", color: C.ink, textWrap: "balance",
-        }}>
-          <span style={{ display: "block" }}>עובדים על מותג חדש או ריברנדינג?</span>
-          <span style={{ display: "block" }}>דברו איתי כדי להתחיל נכון</span>
-        </h2>
-        <a href="mailto:abramsonilona@gmail.com" style={{
-          display: "inline-block", marginTop: isMobile ? 28 : 36,
-          fontFamily: HE, fontWeight: 400, fontSize: 15, color: C.ink,
-          textDecoration: "none", borderBottom: `1px solid ${C.ink}`,
-          paddingBottom: 2, letterSpacing: "0.01em",
-        }}>שלחו לי הודעה</a>
+        {/* Visual */}
+        <motion.div
+          initial={{ opacity: 0, scale: 1.03 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          style={{ borderRadius: 4, overflow: "hidden", order: isMobile ? 1 : 2 }}
+        >
+          <img
+            src="/naming/web/reverie-04.jpg"
+            alt="Rêverie — ניימינג ומיתוג"
+            width={1222} height={1523}
+            style={{ width: "100%", height: "auto", display: "block" }}
+          />
+        </motion.div>
+
+        {/* Text + CTA */}
+        <div style={{ textAlign: "right", order: isMobile ? 2 : 1 }}>
+          <h2 id="naming-thanks" style={{
+            margin: 0, fontFamily: HE, fontWeight: 400,
+            fontSize: isMobile ? 18 : "clamp(19px, 1.5vw, 24px)",
+            lineHeight: 1.5, letterSpacing: "-0.005em", color: C.ink, textWrap: "balance",
+          }}>
+            <span style={{ display: "block" }}>עובדים על מותג חדש או ריברנדינג?</span>
+            <span style={{ display: "block" }}>דברו איתי כדי להתחיל נכון</span>
+          </h2>
+          <a href="mailto:abramsonilona@gmail.com" style={{
+            display: "inline-block", marginTop: isMobile ? 28 : 36,
+            fontFamily: HE, fontWeight: 500, fontSize: 14, color: C.lilac,
+            background: C.forest, textDecoration: "none",
+            borderRadius: 2, padding: "10px 28px", letterSpacing: "0.02em",
+          }}>שלחו לי הודעה</a>
+        </div>
       </section>
     </Wrap>
   );
