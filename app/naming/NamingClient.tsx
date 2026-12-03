@@ -767,8 +767,8 @@ function LivGallery({ isMobile }: { isMobile: boolean }) {
   return (
     <Gallery
       isMobile={isMobile}
-      desktop={[[l.building], [l.billboard, l.logoTag], [l.magazine, l.bagFront, l.bagBack]]}
-      mobile={[[l.building], [l.billboard, l.logoTag], [l.bagFront, l.bagBack]]}
+      desktop={[[l.adComplete, l.billboard, l.logoTag], [l.magazine, l.bagFront, l.bagBack]]}
+      mobile={[[l.billboard, l.logoTag], [l.bagFront, l.bagBack]]}
     />
   );
 }
@@ -912,7 +912,7 @@ function CaseStudies({ isMobile }: { isMobile: boolean }) {
           descriptor="מותג לייף סטייל לאירוח חוץ" descriptorLang="he"
           category="ניימינג | טאגליין"
           heading="לתת שם לחיים בחוץ"
-          lead={liv.adComplete}
+          lead={liv.building}
           mobileBreaks={[]}
           emphasis={["Outdoor living lifestyle"]}
           sections={LIV_SECTIONS}
