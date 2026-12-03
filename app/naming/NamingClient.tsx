@@ -562,34 +562,50 @@ function TopBar({ isMobile }: { isMobile: boolean }) {
 // ═══════════════════════════════════════════════════════════════════
 // SECTION 1 — Lilac cover
 // ═══════════════════════════════════════════════════════════════════
+const H1_LINES = [
+  "Before I look for a name,",
+  "I look for what makes the brand worth naming.",
+];
+
 function HeroSection({ isMobile }: { isMobile: boolean }) {
   return (
     <section aria-labelledby="naming-title" style={{ background: C.lilac, marginTop: isMobile ? 47 : 53 }}>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: EASE }}
-        style={{
-          display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center",
-          padding: isMobile ? "48px 28px 44px" : `clamp(56px, 5vw, 88px) ${SIDE}`,
-        }}
-      >
+      <div style={{
+        display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center",
+        padding: isMobile ? "48px 28px 44px" : `clamp(56px, 5vw, 88px) ${SIDE}`,
+      }}>
         <h1 id="naming-title" lang="en" dir="ltr" style={{
           margin: 0, textAlign: "center",
           fontFamily: NAMING_SERIF, fontStyle: "italic", fontWeight: 300,
           fontSize: isMobile ? "min(26px, calc((100vw - 56px) / 17.6))" : "clamp(30px, 2.8vw, 48px)",
           lineHeight: 1.2, letterSpacing: "-0.005em", color: C.forest,
         }}>
-          <span style={{ display: "block", whiteSpace: "nowrap" }}>Before I look for a name,</span>
-          <span style={{ display: "block", whiteSpace: "nowrap" }}>I look for what makes the brand worth naming.</span>
+          {H1_LINES.map((line, i) => (
+            <span key={i} style={{ display: "block", overflow: "hidden", whiteSpace: "nowrap" }}>
+              <motion.span
+                style={{ display: "block" }}
+                initial={{ y: "110%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.08 }}
+              >
+                {line}
+              </motion.span>
+            </span>
+          ))}
         </h1>
-        <a href="#naming-cases" style={{
-          display: "inline-block", marginTop: isMobile ? 28 : 36,
-          fontFamily: HE, fontWeight: 400, fontSize: 15, color: C.forest,
-          textDecoration: "none", borderBottom: `1px solid ${C.forest}`,
-          paddingBottom: 2, letterSpacing: "0.01em",
-        }}>לצפייה בפרויקטים</a>
-      </motion.div>
+        <motion.a
+          href="#naming-cases"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1], delay: 0.55 }}
+          style={{
+            display: "inline-block", marginTop: isMobile ? 28 : 36,
+            fontFamily: HE, fontWeight: 400, fontSize: 15, color: C.forest,
+            textDecoration: "none", borderBottom: `1px solid ${C.forest}`,
+            paddingBottom: 2, letterSpacing: "0.01em",
+          }}
+        >לצפייה בפרויקטים</motion.a>
+      </div>
     </section>
   );
 }
