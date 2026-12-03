@@ -1,0 +1,27 @@
+[
+  {
+    "check": "scroll-reveal",
+    "target": "section > article:nth-of-type(1) > div:nth-of-type(1)",
+    "reason": "User explicitly chose to keep framer-motion scroll-reveal animations on case study sections"
+  },
+  {
+    "check": "hidden-content",
+    "target": "h1#naming-title > span:nth-of-type(1)",
+    "reason": "User explicitly chose to keep framer-motion entrance animations that start at opacity 0"
+  },
+  {
+    "check": "effect-kind",
+    "target": "(the page)",
+    "reason": "User explicitly chose to keep scroll-driven motion on this service page"
+  },
+  {
+    "check": "phone-number",
+    "target": "div:nth-of-type(3) > div:nth-of-type(1) > div > a:nth-of-type(1)",
+    "reason": "User explicitly wants their phone number displayed in the contact footer"
+  },
+  {
+    "check": "moment-none",
+    "target": "(the page)",
+    "reason": "Page architecture is a Hebrew RTL portfolio; adding a dealt moment section would require major rebuild"
+  }
+]

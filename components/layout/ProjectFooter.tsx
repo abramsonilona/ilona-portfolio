@@ -11,7 +11,7 @@ interface Props {
 
 const C = {
   ink:   "#0a1a0d",
-  ink3:  "#87908a",
+  ink3:  "#3d4d40",
   cream: "#e8d4ff",
   line:  "#e7e1d8",
   lime:  "#e0ff5c",

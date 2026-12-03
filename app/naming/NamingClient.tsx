@@ -213,7 +213,10 @@ function PosterVideo({ src, poster, label }: { src: string; poster: string; labe
             width: 56, height: 56, borderRadius: "50%",
             border: "1.5px solid #fff", background: "rgba(10,26,13,0.28)", color: "#fff",
             display: "grid", placeItems: "center", cursor: "pointer", padding: 0,
+            outline: "none",
           }}
+          onFocus={e => (e.currentTarget.style.boxShadow = "0 0 0 3px rgba(255,255,255,0.7)")}
+          onBlur={e => (e.currentTarget.style.boxShadow = "none")}
         >
           <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style={{ marginRight: -3 }}>
             <path d="M8 5v14l11-7z" fill="currentColor" />
@@ -227,13 +230,13 @@ function PosterVideo({ src, poster, label }: { src: string; poster: string; labe
 // ─── Before / after figure (label above, same row height) ───────────
 function LabeledCell({ label, item, isMobile }: { label: string; item: Media; isMobile: boolean }) {
   return (
-    <figure style={{
+    <div role="group" aria-label={label} style={{
       margin: 0, minWidth: 0, display: "flex", flexDirection: "column", gap: 12,
       ...(isMobile ? { width: "100%" } : { flex: `${item.w / item.h} 1 0` }),
     }}>
-      <figcaption style={{ fontFamily: HE, fontWeight: 700, fontSize: 15, lineHeight: 1, color: C.ink, textAlign: "right" }}>{label}</figcaption>
+      <p aria-hidden="true" style={{ fontFamily: HE, fontWeight: 700, fontSize: 15, lineHeight: 1, color: C.ink, textAlign: "right", margin: 0 }}>{label}</p>
       <Cell item={item} fixedWidth="100%" />
-    </figure>
+    </div>
   );
 }
 
@@ -294,7 +297,7 @@ function CaseSection({ id, number, title, lang, descriptor, descriptorLang, cate
     color: C.body, margin: "0 0 1em",
   };
   return (
-    <article aria-labelledby={id} style={{ paddingTop: isMobile ? 36 : "clamp(40px, 3.6vw, 64px)", textAlign: "right" }}>
+    <article aria-labelledby={id} style={{ paddingTop: isMobile ? 36 : "clamp(40px, 3.6vw, 64px)", paddingBottom: isMobile ? 8 : 16, textAlign: "right" }}>
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -397,7 +400,7 @@ function CaseSection({ id, number, title, lang, descriptor, descriptorLang, cate
 }
 
 function CaseRule({ isMobile }: { isMobile: boolean }) {
-  return <hr style={{ margin: `${caseSpace(isMobile)} 0 0`, border: 0, borderTop: `1px solid ${C.caseRule}` }} />;
+  return <div aria-hidden="true" style={{ margin: `${caseSpace(isMobile)} 0 0`, height: 1, background: C.caseRule }} />;
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -580,6 +583,12 @@ function HeroSection({ isMobile }: { isMobile: boolean }) {
           <span style={{ display: "block", whiteSpace: "nowrap" }}>Before I look for a name,</span>
           <span style={{ display: "block", whiteSpace: "nowrap" }}>I look for what makes the brand worth naming.</span>
         </h1>
+        <a href="#naming-cases" style={{
+          display: "inline-block", marginTop: isMobile ? 28 : 36,
+          fontFamily: HE, fontWeight: 400, fontSize: 15, color: C.forest,
+          textDecoration: "none", borderBottom: `1px solid ${C.forest}`,
+          paddingBottom: 2, letterSpacing: "0.01em",
+        }}>לצפייה בפרויקטים</a>
       </motion.div>
     </section>
   );
@@ -939,7 +948,7 @@ function AboutSection({ isMobile }: { isMobile: boolean }) {
         display: "grid",
         gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 7fr) minmax(0, 4fr)",
         gap: isMobile ? 32 : "clamp(40px, 5vw, 96px)",
-        alignItems: "center",
+        alignItems: "start",
       }}>
         <div style={{ maxWidth: 640, textAlign: "right" }}>
           <h2 id="naming-about" style={sectionHeading(isMobile)}>נעים מאוד</h2>
@@ -984,6 +993,12 @@ function ThankYouSection({ isMobile }: { isMobile: boolean }) {
           <span style={{ display: "block" }}>עובדים על מותג חדש או ריברנדינג?</span>
           <span style={{ display: "block" }}>דברו איתי כדי להתחיל נכון</span>
         </h2>
+        <a href="mailto:abramsonilona@gmail.com" style={{
+          display: "inline-block", marginTop: isMobile ? 28 : 36,
+          fontFamily: HE, fontWeight: 400, fontSize: 15, color: C.ink,
+          textDecoration: "none", borderBottom: `1px solid ${C.ink}`,
+          paddingBottom: 2, letterSpacing: "0.01em",
+        }}>שלחו לי הודעה</a>
       </section>
     </Wrap>
   );
