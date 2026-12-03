@@ -625,48 +625,18 @@ function OpeningSection({ isMobile }: { isMobile: boolean }) {
       <section style={{
         padding: isMobile ? "56px 0 0" : "clamp(72px, 6.4vw, 120px) 0 0",
       }}>
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: isMobile ? "1fr" : "1fr 280px",
-          gap: isMobile ? 32 : "clamp(40px, 5vw, 80px)",
-          alignItems: "center",
-        }}>
-          {/* Text */}
-          <div style={{ textAlign: "right", order: isMobile ? 2 : 1 }}>
-            {OPENING_PARAGRAPHS.map((t, i) => (
-              <p key={i} style={{
-                margin: i === 0 ? 0 : "1em 0 0",
-                fontFamily: HE, fontWeight: i === OPENING_PARAGRAPHS.length - 1 ? 700 : 400,
-                fontSize: isMobile ? 16 : 17, lineHeight: 1.75,
-                color: i === OPENING_PARAGRAPHS.length - 1 ? C.ink : C.body,
-                whiteSpace: "pre-line",
-              }}>
-                {t}
-              </p>
-            ))}
-          </div>
-
-          {/* Photo */}
-          <motion.div
-            initial={{ opacity: 0, scale: 1.04 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            style={{
-              order: isMobile ? 1 : 2,
-              borderRadius: 4,
-              overflow: "hidden",
-              aspectRatio: "848 / 1131",
-            }}
-          >
-            <img
-              src="/naming/about-photo.jpg"
-              alt="אילונה אברמסון"
-              width={848}
-              height={1131}
-              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-            />
-          </motion.div>
+        <div style={{ maxWidth: 720, marginTop: 0, textAlign: "right" }}>
+          {OPENING_PARAGRAPHS.map((t, i) => (
+            <p key={i} style={{
+              margin: i === 0 ? 0 : "1em 0 0",
+              fontFamily: HE, fontWeight: i === OPENING_PARAGRAPHS.length - 1 ? 700 : 400,
+              fontSize: isMobile ? 16 : 17, lineHeight: 1.75,
+              color: i === OPENING_PARAGRAPHS.length - 1 ? C.ink : C.body,
+              whiteSpace: "pre-line",
+            }}>
+              {t}
+            </p>
+          ))}
         </div>
       </section>
     </Wrap>
