@@ -913,6 +913,7 @@ function CaseStudies({ isMobile }: { isMobile: boolean }) {
           category="ניימינג | טאגליין"
           heading="לתת שם לחיים בחוץ"
           lead={liv.adComplete}
+          mobileBreaks={[]}
           emphasis={["Outdoor living lifestyle"]}
           sections={LIV_SECTIONS}
           credits={[{ label: "מיתוג ועיצוב", name: "סטודיו יותם בצלאל" }]}
