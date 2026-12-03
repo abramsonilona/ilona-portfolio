@@ -751,6 +751,52 @@ function UrbanWiseGallery({ isMobile }: { isMobile: boolean }) {
   );
 }
 
+const LV = "/naming/LIV-assets/";
+const liv = {
+  building:   { kind: "img", src: LV + "visual-building.png",          alt: "LIV building",          w: 1562, h: 881  },
+  billboard:  { kind: "img", src: LV + "visual-billboard-kitchen.jpeg", alt: "LIV billboard kitchen", w: 3800, h: 2143 },
+  logoTag:    { kind: "img", src: LV + "LIV-logo-with-tagline.png",     alt: "LIV logo with tagline", w: 1624, h: 1068 },
+  magazine:   { kind: "img", src: LV + "visual-magazine.png",           alt: "LIV magazine",          w: 2792, h: 2081 },
+  bagFront:   { kind: "img", src: LV + "visual-bag-front.png",          alt: "LIV bag front",         w: 2112, h: 2137 },
+  bagBack:    { kind: "img", src: LV + "visual-bag-back.png",           alt: "LIV bag back",          w: 1854, h: 1933 },
+  adComplete: { kind: "img", src: LV + "visual-ad-complete.png",        alt: "LIV ad",                w: 870,  h: 1160 },
+} satisfies Record<string, Media>;
+
+function LivGallery({ isMobile }: { isMobile: boolean }) {
+  const l = liv;
+  return (
+    <Gallery
+      isMobile={isMobile}
+      desktop={[[l.building], [l.billboard, l.logoTag], [l.magazine, l.bagFront, l.bagBack]]}
+      mobile={[[l.building], [l.billboard, l.logoTag], [l.bagFront, l.bagBack]]}
+    />
+  );
+}
+
+const LIV_SECTIONS: StorySection[] = [
+  {
+    title: "האתגר",
+    paragraphs: [
+      "אמגזית, שמזוהים בעיקר עם מוצרי גריל ומטבחי חוץ, הקימו מותג שמרכז את כל מה שצריך לאירוח מושלם במרפסת או בגינה - מריהוט חוץ, דרך פתרונות חימום ותאורה ועד ג'קוזי וסאונה.",
+      "האתגר היה להתאים לכל המגוון הזה שם שיידבר גם למעצבי פנים שמחפשים One stop shop וגם ללקוחות קצה שמחפשים מותג אמין ויוקרתי, מבלי שהוא ירגיש להם מרוחק או לא נגיש.",
+    ],
+  },
+  {
+    title: "הכיוון הקריאייטיבי",
+    paragraphs: [
+      "כשבחנתי את המגמות של השמות בקטגוריה, ראיתי כיוון ברור - רוב המותגים נצמדו בשם למוצר (ריהוט גן) או למקום שאליו הוא מיועד, והתעלמו מהחוויה שהמוצרים האלה נועדו להעניק.",
+      "הבנתי שמה שמשותף לגריל גז, ג'קוזי ופטריית חימום הם שכולם שם כדי שנבלה יותר זמן בחוץ, נקח פסק זמן מהשגרה, נצא למרפסת ופשוט נהנה מכמה רגעים של החיים הטובים.",
+    ],
+  },
+  {
+    title: "השם הנבחר: LIV",
+    paragraphs: [
+      "LIV הוא קיצור של LIVE (במובן של לחיות). שלוש אותיות שקל להגיד ולזכור, ויכולות ללוות את המותג גם כשהוא יתרחב לקטגוריות נוספות.",
+      "את הקונטקסט לשם סוגר הטאגליין - Outdoor living lifestyle, שמצהיר שלא מדובר במותג פונקציונלי של ריהוט חוץ, אלא מותג שמציב את חוויית הלייף סטייל בפרונט.",
+    ],
+  },
+];
+
 const URBANWISE_SECTIONS: StorySection[] = [
   {
     title: "האתגר",
@@ -857,6 +903,22 @@ function CaseStudies({ isMobile }: { isMobile: boolean }) {
           isMobile={isMobile}
         >
           <UrbanWiseGallery isMobile={isMobile} />
+        </CaseSection>
+
+        <CaseRule isMobile={isMobile} />
+
+        <CaseSection
+          id="case-liv" number="#5" title="LIV" lang="en"
+          descriptor="מותג לייף סטייל לאירוח חוץ" descriptorLang="he"
+          category="ניימינג | טאגליין"
+          heading="לתת שם לחיים בחוץ"
+          lead={liv.adComplete}
+          emphasis={["Outdoor living lifestyle"]}
+          sections={LIV_SECTIONS}
+          credits={[{ label: "מיתוג ועיצוב", name: "סטודיו יותם בצלאל" }]}
+          isMobile={isMobile}
+        >
+          <LivGallery isMobile={isMobile} />
         </CaseSection>
       </section>
     </Wrap>
