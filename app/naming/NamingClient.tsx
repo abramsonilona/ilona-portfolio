@@ -623,8 +623,8 @@ const OPENING_SLIDES = [
   { src: "/naming/web/deesse-01.jpg",               alt: "Déesse"     },
   { src: "/naming/web/reverie-02.jpg",               alt: "Rêverie"    },
   { src: "/naming/LIV-assets/visual-building.png",   alt: "LIV"        },
-  { src: "/naming/Myjool/myjool-daily-charger-poster.jpg", alt: "MyJool" },
-  { src: "/projects/urban-wise/URBAN-1.jpg",         alt: "Urban Wise" },
+  { src: "/naming/Myjool/myjool-product.webp",         alt: "MyJool"     },
+  { src: "/naming/urbanwise-sign.webp",               alt: "Urban Wise" },
 ];
 
 function OpeningSlideshow() {
@@ -637,7 +637,7 @@ function OpeningSlideshow() {
         setPrev(c);
         return (c + 1) % OPENING_SLIDES.length;
       });
-    }, 3500);
+    }, 2500);
     return () => clearInterval(id);
   }, []);
 
