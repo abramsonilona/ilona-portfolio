@@ -619,24 +619,75 @@ const OPENING_PARAGRAPHS = [
   "נשמע מסובך?\nזה בדיוק מסוג האתגרים שאני אוהבת לפצח.", // \n = line break
 ];
 
+const OPENING_SLIDES = [
+  { src: "/naming/web/deesse-01.jpg",               alt: "Déesse"     },
+  { src: "/naming/web/reverie-02.jpg",               alt: "Rêverie"    },
+  { src: "/naming/LIV-assets/visual-building.png",   alt: "LIV"        },
+  { src: "/naming/Myjool/myjool-daily-charger-poster.jpg", alt: "MyJool" },
+  { src: "/projects/urban-wise/URBAN-1.jpg",         alt: "Urban Wise" },
+];
+
+function OpeningSlideshow() {
+  const [current, setCurrent] = useState(0);
+  const [prev, setPrev] = useState<number | null>(null);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setCurrent(c => {
+        setPrev(c);
+        return (c + 1) % OPENING_SLIDES.length;
+      });
+    }, 3500);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <div style={{ position: "relative", width: "100%", aspectRatio: "3/4", borderRadius: 4, overflow: "hidden", background: C.lilac }}>
+      {OPENING_SLIDES.map((slide, i) => (
+        <img
+          key={slide.src}
+          src={slide.src}
+          alt={slide.alt}
+          style={{
+            position: "absolute", inset: 0,
+            width: "100%", height: "100%", objectFit: "cover",
+            opacity: i === current ? 1 : 0,
+            transition: i === current ? "opacity 1.4s ease" : (i === prev ? "opacity 1.4s ease" : "none"),
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 function OpeningSection({ isMobile }: { isMobile: boolean }) {
   return (
     <Wrap>
       <section style={{
         padding: isMobile ? "56px 0 0" : "clamp(72px, 6.4vw, 120px) 0 0",
       }}>
-        <div style={{ maxWidth: 720, marginTop: 0, textAlign: "right" }}>
-          {OPENING_PARAGRAPHS.map((t, i) => (
-            <p key={i} style={{
-              margin: i === 0 ? 0 : "1em 0 0",
-              fontFamily: HE, fontWeight: i === OPENING_PARAGRAPHS.length - 1 ? 700 : 400,
-              fontSize: isMobile ? 16 : 17, lineHeight: 1.75,
-              color: i === OPENING_PARAGRAPHS.length - 1 ? C.ink : C.body,
-              whiteSpace: "pre-line",
-            }}>
-              {t}
-            </p>
-          ))}
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: isMobile ? "1fr" : "1fr 300px",
+          gap: isMobile ? 32 : "clamp(40px, 5vw, 72px)",
+          alignItems: "center",
+        }}>
+          <div style={{ textAlign: "right", order: isMobile ? 2 : 1 }}>
+            {OPENING_PARAGRAPHS.map((t, i) => (
+              <p key={i} style={{
+                margin: i === 0 ? 0 : "1em 0 0",
+                fontFamily: HE, fontWeight: i === OPENING_PARAGRAPHS.length - 1 ? 700 : 400,
+                fontSize: isMobile ? 16 : 17, lineHeight: 1.75,
+                color: i === OPENING_PARAGRAPHS.length - 1 ? C.ink : C.body,
+                whiteSpace: "pre-line",
+              }}>
+                {t}
+              </p>
+            ))}
+          </div>
+          <div style={{ order: isMobile ? 1 : 2 }}>
+            <OpeningSlideshow />
+          </div>
         </div>
       </section>
     </Wrap>
