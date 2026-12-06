@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import ProjectFooter from "@/components/layout/ProjectFooter";
 import { useIsMobile } from "@/hooks/useIsMobile";
 
@@ -560,58 +560,93 @@ function TopBar({ isMobile }: { isMobile: boolean }) {
 }
 
 // ═══════════════════════════════════════════════════════════════════
-// SECTION 1 — Lilac cover
+// SECTION 1 — Lilac cover · Direction B: typography + lime
+// The sentence set large, the wordmark small above it, and a hand-drawn
+// lime stroke that draws itself under "worth naming."
 // ═══════════════════════════════════════════════════════════════════
-const H1_LINES = [
-  "Before I look for a name,",
-  "I look for what makes the brand worth naming.",
-];
+function LimeStroke({ delay, reduce }: { delay: number; reduce: boolean | null }) {
+  // A loose, hand-drawn underline: thick lime body + a thin forest line riding on it
+  const d = "M4 18 C 60 8, 120 22, 190 13 S 300 6, 356 15";
+  const draw = reduce ? undefined : { pathLength: 0 };
+  return (
+    <svg viewBox="0 0 360 28" preserveAspectRatio="none" aria-hidden="true"
+      style={{ position: "absolute", left: "-3%", right: "-3%", width: "106%", bottom: "-0.26em", height: "0.42em", overflow: "visible", pointerEvents: "none" }}>
+      <motion.path d={d} fill="none" stroke={C.lime} strokeWidth={11} strokeLinecap="round"
+        initial={draw} animate={{ pathLength: 1 }} transition={{ duration: 0.9, ease: EASE, delay }} />
+      <motion.path d={d} fill="none" stroke={C.forest} strokeWidth={1.4} strokeLinecap="round" transform="translate(0 -4)"
+        initial={draw} animate={{ pathLength: 1 }} transition={{ duration: 0.9, ease: EASE, delay: delay + 0.12 }} />
+    </svg>
+  );
+}
 
 function HeroSection({ isMobile }: { isMobile: boolean }) {
+  const reduce = useReducedMotion();
+  const barH = isMobile ? 47 : 53;
+  const rise = (k: number) => ({
+    initial: reduce ? false : { y: "110%" },
+    animate: { y: 0 },
+    transition: { duration: 0.75, ease: EASE, delay: 0.15 + k * 0.1 },
+  }) as const;
+
   return (
     <section aria-labelledby="naming-title" style={{
-      background: C.lilac,
-      marginTop: isMobile ? 47 : 53,
-      minHeight: `calc(100svh - ${isMobile ? 47 : 53}px)`,
-      display: "flex", alignItems: "center",
+      background: C.lilac, marginTop: barH,
+      minHeight: `calc(85svh - ${barH}px)`,
+      display: "flex", flexDirection: "column", justifyContent: "center", position: "relative",
     }}>
       <div style={{
-        width: "100%",
+        width: "100%", maxWidth: `calc(${CONTENT_W}px + 2 * ${SIDE})`, margin: "0 auto", boxSizing: "border-box",
+        padding: isMobile ? "44px 24px 72px" : `clamp(56px, 5vw, 88px) ${SIDE} clamp(80px, 7vw, 112px)`,
         display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center",
-        padding: isMobile ? "48px 28px 44px" : `clamp(56px, 5vw, 88px) ${SIDE}`,
       }}>
+        {/* Name + tagline, small: whose page this is */}
+        <motion.img src="/naming/logo-wordmark.png" alt="Ilona Abramson, Brand & Verbal Strategist"
+          width={2363} height={419}
+          initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}
+          style={{ display: "block", width: isMobile ? 190 : "clamp(200px, 17vw, 280px)", height: "auto", aspectRatio: "2363 / 419", marginBottom: isMobile ? 36 : "clamp(40px, 3.6vw, 60px)" }} />
+
         <h1 id="naming-title" lang="en" dir="ltr" style={{
-          margin: 0, textAlign: "center",
+          margin: 0, maxWidth: "15em",
           fontFamily: NAMING_SERIF, fontStyle: "italic", fontWeight: 300,
-          fontSize: isMobile ? "min(26px, calc((100vw - 56px) / 17.6))" : "clamp(30px, 2.8vw, 48px)",
-          lineHeight: 1.2, letterSpacing: "-0.005em", color: C.forest,
+          fontSize: isMobile ? "clamp(34px, 9.4vw, 40px)" : "clamp(44px, 5vw, 84px)",
+          lineHeight: 1.08, letterSpacing: "-0.015em", color: C.forest,
         }}>
-          {H1_LINES.map((line, i) => (
-            <span key={i} style={{ display: "block", overflow: "hidden", whiteSpace: "nowrap" }}>
-              <motion.span
-                style={{ display: "block" }}
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.08 }}
-              >
-                {line}
-              </motion.span>
-            </span>
-          ))}
+          <span style={{ display: "block", overflow: "hidden", padding: "0 0.1em 0.04em" }}>
+            <motion.span style={{ display: "block" }} {...rise(0)}>Before I look for a name,</motion.span>
+          </span>
+          <span style={{ display: "block", overflow: "hidden", padding: "0 0.1em 0.04em" }}>
+            <motion.span style={{ display: "block", textWrap: "balance" }} {...rise(1)}>I look for what makes the brand</motion.span>
+          </span>
+          <span style={{ display: "block", paddingBottom: "0.3em" }}>
+            <motion.span style={{ display: "inline-block", position: "relative", whiteSpace: "nowrap" }}
+              initial={reduce ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, ease: EASE, delay: 0.35 }}>
+              <span style={{ position: "relative", zIndex: 1 }}>worth naming.</span>
+              <LimeStroke delay={1.0} reduce={reduce} />
+            </motion.span>
+          </span>
         </h1>
-        <motion.a
-          href="#naming-cases"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1], delay: 0.55 }}
+
+        <motion.a href="#naming-cases"
+          initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.52, ease: EASE, delay: 1.2 }}
           style={{
-            display: "inline-block", marginTop: isMobile ? 28 : 36,
+            display: "inline-block", marginTop: isMobile ? 28 : "clamp(28px, 2.6vw, 44px)",
             fontFamily: HE, fontWeight: 500, fontSize: 14, color: C.lilac,
             background: C.forest, textDecoration: "none",
-            borderRadius: 2, padding: "10px 28px", letterSpacing: "0.02em",
-          }}
-        >לצפייה בפרויקטים</motion.a>
+            borderRadius: 2, padding: "11px 28px", letterSpacing: "0.02em",
+          }}>לצפייה בפרויקטים</motion.a>
       </div>
+
+      {/* Scroll cue */}
+      <motion.a href="#naming-intro" aria-label="גללו למטה"
+        initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6, duration: 0.6 }}
+        style={{ position: "absolute", bottom: isMobile ? 18 : 28, left: "50%", transform: "translateX(-50%)", color: C.forest, lineHeight: 0, padding: 8 }}>
+        <motion.svg width="18" height="26" viewBox="0 0 18 26" fill="none" aria-hidden="true"
+          animate={reduce ? undefined : { y: [0, 6, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}>
+          <path d="M9 2v20M2 15l7 7 7-7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+        </motion.svg>
+      </motion.a>
     </section>
   );
 }
@@ -670,7 +705,7 @@ function OpeningSlideshow() {
 function OpeningSection({ isMobile }: { isMobile: boolean }) {
   return (
     <Wrap>
-      <section style={{
+      <section id="naming-intro" style={{
         padding: isMobile ? "56px 0 0" : "clamp(72px, 6.4vw, 120px) 0 0",
       }}>
         <div style={{
