@@ -373,7 +373,7 @@ function CaseSection({ id, number, title, lang, descriptor, descriptorLang, cate
           </>
         ) : (
           // Desktop: one column per section, side by side
-          <div style={{ display: "grid", gridTemplateColumns: `repeat(${sections.length}, minmax(0, 1fr))`, columnGap: "clamp(32px, 3.4vw, 56px)", alignItems: "start" }}>
+          <div style={{ display: "grid", gridTemplateColumns: sections.length === 3 ? "minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr)" : `repeat(${sections.length}, minmax(0, 1fr))`, columnGap: "clamp(32px, 3.4vw, 56px)", alignItems: "start" }}>
             {sections.map(sec => (
               <section key={sec.title}>
                 <h5 style={sectionTitle}>{sec.title}</h5>
@@ -652,15 +652,17 @@ function HeroSection({ isMobile }: { isMobile: boolean }) {
 // SECTION 1b — Opening
 // ═══════════════════════════════════════════════════════════════════
 const OPENING_PARAGRAPHS = [
-  "כשאתם שומעים שם של מותג, הוא צריך לגרום לכם לדמיין משהו. לפעמים זו תמונה שעולה בראש, לפעמים זו תחושה, ולפעמים זו אסוציאציה שמפתיעה גם אתכם.",
-  "מאחורי כל שם שאני יוצרת עומדת החלטה אסטרטגית. מה מתוך הסיפור והערכים של המותג אנחנו רוצים שיגיע לצד השני, ואיזו תחושה אנחנו רוצים להשאיר? כל זה צריך להיכנס למילה (או שתיים) שקל לזכור, קל לבטא, נוח לעבוד איתה טיפוגרפית, ואם אפשר גם כזו שלא שמענו אלף פעם קודם.",
-  "נשמע מסובך?\nזה בדיוק מסוג האתגרים שאני אוהבת לפצח.", // \n = line break
+  "לבחור שם למותג זה קצת כמו לבחור שם לילד. זה מרגש, קצת מלחיץ ובעיקר מרגיש כמו אחריות גדולה. אתם כבר מכירים את המותג שלכם, אבל מי שישמע את השם שלו בפעם הראשונה עוד לא יודע עליו כלום.",
+  "מה הייתם רוצים שהשם יספר לו?",
+  "זאת השאלה שאיתה אני מתחילה כל תהליך ניימינג.",
+  "בתהליך הניימינג נבין מה מיוחד דווקא במותג או בשירות שלכם, למי הוא מיועד, ומה מתוך הסיפור שלו כדאי להביא לידי ביטוי בשם. לפעמים זו התועלת של המוצר, לפעמים זו תחושה שנרצה לעורר, ולפעמים זה דווקא פרט קטן בסיפור שלכם שאף אחד עוד לא חשב עליו.",
 ];
+const OPENING_QUESTION = 1; // the paragraph set in bold
 
 const OPENING_SLIDES = [
   { src: "/naming/web/deesse-01.jpg",                alt: "Déesse",     pos: "center center" },
   { src: "/naming/web/reverie-02.jpg",               alt: "Rêverie",    pos: "center center" },
-  { src: "/naming/LIV-assets/visual-ad-complete.png", alt: "LIV",       pos: "center center" },
+  { src: "/naming/LIV-assets/visual-billboard-grill.jpeg", alt: "LIV",   pos: "40% center" },
   { src: "/naming/Myjool/myjool-product.webp",       alt: "MyJool",     pos: "center center" },
   { src: "/naming/urbanwise-sign.webp",              alt: "Urban Wise", pos: "center center" },
 ];
@@ -668,19 +670,23 @@ const OPENING_SLIDES = [
 function OpeningSlideshow() {
   const [current, setCurrent] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
+  const [paused, setPaused] = useState(false);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
+    if (reduce || paused) return; // still image for reduced motion; hold on hover
     const id = setInterval(() => {
       setCurrent(c => {
         setPrev(c);
         return (c + 1) % OPENING_SLIDES.length;
       });
-    }, 2500);
+    }, 4000);
     return () => clearInterval(id);
-  }, []);
+  }, [reduce, paused]);
 
   return (
-    <div style={{ position: "relative", width: "100%", aspectRatio: "3/4", borderRadius: 4, overflow: "hidden", background: C.lilac }}>
+    <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      style={{ position: "relative", width: "100%", aspectRatio: "3/4", borderRadius: 4, overflow: "hidden", background: C.lilac }}>
       {OPENING_SLIDES.map((slide, i) => (
         <img
           key={slide.src}
@@ -715,9 +721,9 @@ function OpeningSection({ isMobile }: { isMobile: boolean }) {
             {OPENING_PARAGRAPHS.map((t, i) => (
               <p key={i} style={{
                 margin: i === 0 ? 0 : "1em 0 0",
-                fontFamily: HE, fontWeight: i === OPENING_PARAGRAPHS.length - 1 ? 700 : 400,
+                fontFamily: HE, fontWeight: i === OPENING_QUESTION ? 700 : 400,
                 fontSize: isMobile ? 16 : 17, lineHeight: 1.75,
-                color: i === OPENING_PARAGRAPHS.length - 1 ? C.ink : C.body,
+                color: i === OPENING_QUESTION ? C.ink : C.body,
                 whiteSpace: "pre-line",
               }}>
                 {t}
@@ -738,9 +744,14 @@ function OpeningSection({ isMobile }: { isMobile: boolean }) {
 // ═══════════════════════════════════════════════════════════════════
 function ProcessSection({ isMobile }: { isMobile: boolean }) {
   return (
-    <Wrap style={{ paddingTop: isMobile ? 56 : "clamp(72px, 6.4vw, 120px)" }}>
-      <section aria-labelledby="naming-process">
-        <h2 id="naming-process" style={sectionHeading(isMobile)}>תהליך הניימינג</h2>
+    <Wrap>
+      <section aria-labelledby="naming-process" style={{
+        // after the cases: same break as the About section
+        marginTop: isMobile ? 80 : "clamp(96px, 8.4vw, 160px)",
+        paddingTop: isMobile ? 36 : "clamp(40px, 3.6vw, 64px)",
+        borderTop: `1px solid ${C.caseRule}`,
+      }}>
+        <h2 id="naming-process" style={sectionHeading(isMobile)}>7 שלבים בדרך לשם</h2>
         <ol style={{
           listStyle: "none", padding: 0,
           margin: isMobile ? "24px 0 0" : "clamp(24px, 2.2vw, 36px) 0 0",
@@ -848,10 +859,10 @@ function ReverieGallery({ isMobile }: { isMobile: boolean }) {
 
 const UW = "/projects/urban-wise/";
 const urbanwise = {
-  u1: { kind: "img", src: UW + "URBAN-1.jpg", alt: "Urban Wise 1", w: 1200, h: 800 },
-  u2: { kind: "img", src: UW + "URBAN-2.jpg", alt: "Urban Wise 2", w: 1200, h: 800 },
-  u3: { kind: "img", src: UW + "URBAN-3.jpg", alt: "Urban Wise 3", w: 1200, h: 800 },
-  u4: { kind: "img", src: UW + "URBAN-4.jpg", alt: "Urban Wise 4", w: 1200, h: 800 },
+  u1: { kind: "img", src: UW + "URBAN-1.jpg", alt: "Urban Wise 1", w: 1224, h: 1632 },
+  u2: { kind: "img", src: UW + "URBAN-2.jpg", alt: "Urban Wise 2", w: 1224, h: 1632 },
+  u3: { kind: "img", src: UW + "URBAN-3.jpg", alt: "Urban Wise 3", w: 1224, h: 1632 },
+  u4: { kind: "img", src: UW + "URBAN-4.jpg", alt: "Urban Wise 4", w: 1224, h: 1632 },
 } satisfies Record<string, Media>;
 
 function UrbanWiseGallery({ isMobile }: { isMobile: boolean }) {
@@ -859,7 +870,7 @@ function UrbanWiseGallery({ isMobile }: { isMobile: boolean }) {
   return (
     <Gallery
       isMobile={isMobile}
-      desktop={[[u.u1, u.u2], [u.u3, u.u4]]}
+      desktop={[[u.u1, u.u2, u.u3, u.u4]]}
       mobile={[[u.u1, u.u2], [u.u3, u.u4]]}
     />
   );
@@ -948,7 +959,7 @@ function CaseStudies({ isMobile }: { isMobile: boolean }) {
             paddingBottom: isMobile ? 16 : "clamp(16px, 1.4vw, 24px)",
             borderBottom: `2px solid ${C.ink}`,
           }}>
-            Case Studies
+            Brands I named
           </h2>
         </div>
 
@@ -1086,49 +1097,52 @@ function AboutSection({ isMobile }: { isMobile: boolean }) {
 
 function ThankYouSection({ isMobile }: { isMobile: boolean }) {
   return (
-    <Wrap>
-      <section aria-labelledby="naming-thanks" style={{
-        padding: isMobile ? "80px 0 64px" : "clamp(96px, 8vw, 152px) 0 clamp(72px, 6vw, 112px)",
-        display: "grid",
-        gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
-        gap: isMobile ? 32 : "clamp(40px, 5vw, 80px)",
-        alignItems: "center",
-      }}>
-        {/* Visual */}
-        <motion.div
-          initial={{ opacity: 0, scale: 1.03 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          style={{ borderRadius: 4, overflow: "hidden", order: isMobile ? 1 : 2 }}
-        >
-          <img
-            src="/naming/web/reverie-04.jpg"
-            alt="Rêverie — ניימינג ומיתוג"
-            width={1222} height={1523}
-            style={{ width: "100%", height: "auto", display: "block" }}
-          />
-        </motion.div>
+    <section aria-labelledby="naming-thanks" style={{ background: C.lilac, marginTop: isMobile ? 80 : "clamp(96px, 8vw, 152px)" }}>
+      <Wrap>
+        <div style={{
+          padding: isMobile ? "56px 0 64px" : "clamp(64px, 6vw, 112px) 0",
+          display: "grid",
+          gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 1.2fr) minmax(0, 0.8fr)",
+          gap: isMobile ? 28 : "clamp(40px, 5vw, 96px)",
+          alignItems: "center",
+        }}>
+          {/* Text + CTA (RTL: right) */}
+          <div style={{ textAlign: "right", order: isMobile ? 2 : 1 }}>
+            <h2 id="naming-thanks" style={{
+              margin: 0, fontFamily: HE, fontWeight: 400,
+              fontSize: isMobile ? 24 : "clamp(28px, 3vw, 48px)",
+              lineHeight: 1.3, letterSpacing: "-0.015em", color: C.forest, textWrap: "balance",
+            }}>
+              <span style={{ display: "block" }}>עובדים על מותג חדש או ריברנדינג?</span>
+              <span style={{ display: "block" }}>דברו איתי כדי להתחיל נכון</span>
+            </h2>
+            <a href="mailto:abramsonilona@gmail.com" style={{
+              display: "inline-block", marginTop: isMobile ? 24 : 36,
+              fontFamily: HE, fontWeight: 500, fontSize: 15, color: C.lilac,
+              background: C.forest, textDecoration: "none",
+              borderRadius: 2, padding: "12px 30px", letterSpacing: "0.02em",
+            }}>שלחו לי הודעה</a>
+          </div>
 
-        {/* Text + CTA */}
-        <div style={{ textAlign: "right", order: isMobile ? 2 : 1 }}>
-          <h2 id="naming-thanks" style={{
-            margin: 0, fontFamily: HE, fontWeight: 400,
-            fontSize: isMobile ? 18 : "clamp(19px, 1.5vw, 24px)",
-            lineHeight: 1.5, letterSpacing: "-0.005em", color: C.ink, textWrap: "balance",
-          }}>
-            <span style={{ display: "block" }}>עובדים על מותג חדש או ריברנדינג?</span>
-            <span style={{ display: "block" }}>דברו איתי כדי להתחיל נכון</span>
-          </h2>
-          <a href="mailto:abramsonilona@gmail.com" style={{
-            display: "inline-block", marginTop: isMobile ? 28 : 36,
-            fontFamily: HE, fontWeight: 500, fontSize: 14, color: C.lilac,
-            background: C.forest, textDecoration: "none",
-            borderRadius: 2, padding: "10px 28px", letterSpacing: "0.02em",
-          }}>שלחו לי הודעה</a>
+          {/* The heart, cut out: sits straight on the lilac (RTL: left) */}
+          <motion.img
+            src="/naming/web/reverie-heart.webp"
+            alt="Rêverie, ניימינג ומיתוג"
+            width={880} height={806}
+            initial={{ opacity: 0, scale: 0.94, rotate: -4 }}
+            whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.9, ease: EASE }}
+            style={{
+              order: isMobile ? 1 : 2, display: "block", height: "auto",
+              width: isMobile ? "min(260px, 70%)" : "min(100%, 380px)",
+              justifySelf: isMobile ? "center" : "end",
+              filter: "drop-shadow(0 18px 28px rgba(60, 10, 40, 0.18))",
+            }}
+          />
         </div>
-      </section>
-    </Wrap>
+      </Wrap>
+    </section>
   );
 }
 
@@ -1147,8 +1161,8 @@ export default function NamingClient() {
       <TopBar isMobile={isMobile} />
       <HeroSection isMobile={isMobile} />
       <OpeningSection isMobile={isMobile} />
-      <ProcessSection isMobile={isMobile} />
       <CaseStudies isMobile={isMobile} />
+      <ProcessSection isMobile={isMobile} />
       <AboutSection isMobile={isMobile} />
       <ThankYouSection isMobile={isMobile} />
       <ProjectFooter contactLinks />
