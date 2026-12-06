@@ -540,7 +540,7 @@ const ABOUT_PARAGRAPHS = [
 
 const ABOUT_CLOSING = "שם הוא הכותרת של סיפור המותג שלכם. תוודאו שהיא מחזיקה אותו כמו שצריך.";
 
-// ─── Fixed top bar: logo mark (symbol only) pinned to the top-left corner ─────────────
+// ─── Fixed top bar: the name logo pinned to the top-left corner ─────────────
 // (the site navigation is hidden on /naming; same height as the nav)
 function TopBar({ isMobile }: { isMobile: boolean }) {
   return (
@@ -553,8 +553,9 @@ function TopBar({ isMobile }: { isMobile: boolean }) {
       background: isMobile ? C.lilac : "rgba(252,247,244,0.97)",
       borderBottom: isMobile ? "1px solid rgba(10,26,13,0.08)" : "1px solid var(--rule)",
     }}>
-      <img src="/naming/logo-mark.png" alt="Ilona Abramson" width={498} height={128}
-        style={{ height: isMobile ? 18 : 20, width: "auto", display: "block", objectFit: "contain" }} />
+      {/* The name, small, top-left (the tagline would be unreadable at this size) */}
+      <img src="/naming/logo-name.png" alt="Ilona Abramson" width={2363} height={191}
+        style={{ height: isMobile ? 13 : 15, width: "auto", display: "block", objectFit: "contain" }} />
     </header>
   );
 }
@@ -599,12 +600,6 @@ function HeroSection({ isMobile }: { isMobile: boolean }) {
         padding: isMobile ? "44px 24px 72px" : `clamp(56px, 5vw, 88px) ${SIDE} clamp(80px, 7vw, 112px)`,
         display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center",
       }}>
-        {/* Name + tagline, small: whose page this is */}
-        <motion.img src="/naming/logo-wordmark.png" alt="Ilona Abramson, Brand & Verbal Strategist"
-          width={2363} height={419}
-          initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}
-          style={{ display: "block", width: isMobile ? 190 : "clamp(200px, 17vw, 280px)", height: "auto", aspectRatio: "2363 / 419", marginBottom: isMobile ? 36 : "clamp(40px, 3.6vw, 60px)" }} />
-
         <h1 id="naming-title" lang="en" dir="ltr" style={{
           margin: 0, maxWidth: "15em",
           fontFamily: NAMING_SERIF, fontStyle: "italic", fontWeight: 300,
