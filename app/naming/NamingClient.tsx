@@ -540,7 +540,7 @@ const ABOUT_PARAGRAPHS = [
 
 const ABOUT_CLOSING = "שם הוא הכותרת של סיפור המותג שלכם. תוודאו שהיא מחזיקה אותו כמו שצריך.";
 
-// ─── Fixed top bar: the full logo pinned to the top-left corner ─────────────
+// ─── Fixed top bar: the full logo, centred ─────────────
 // (the site navigation is hidden on /naming; same height as the nav)
 const BAR_H = { mobile: 58, desktop: 68 }; // tall enough for the tagline to read
 
@@ -550,12 +550,12 @@ function TopBar({ isMobile }: { isMobile: boolean }) {
       position: "fixed", top: 0, right: 0, left: 0, zIndex: 100,
       height: isMobile ? BAR_H.mobile : BAR_H.desktop, boxSizing: "border-box",
       padding: isMobile ? "0 1.25rem" : "0 2.5rem",
-      display: "flex", alignItems: "center", justifyContent: "flex-end", // RTL: end = left
+      display: "flex", alignItems: "center", justifyContent: "center",
       // Lilac on every screen, so the bar and the cover read as one surface
       background: C.lilac,
       borderBottom: "1px solid rgba(10,26,13,0.08)",
     }}>
-      {/* Full logo (name + tagline), top-left */}
+      {/* Full logo (name + tagline), centred */}
       <img src="/naming/logo-wordmark.png" alt="Ilona Abramson, Brand & Verbal Strategist" width={2363} height={419}
         style={{ height: isMobile ? 32 : 40, width: "auto", display: "block", objectFit: "contain" }} />
     </header>
@@ -568,7 +568,7 @@ function TopBar({ isMobile }: { isMobile: boolean }) {
 // lime stroke that draws itself under "worth naming."
 // ═══════════════════════════════════════════════════════════════════
 function LimeStroke({ delay, reduce }: { delay: number; reduce: boolean | null }) {
-  // A loose, hand-drawn underline: thick lime body + a thin forest line riding on it
+  // A loose, hand-drawn lime underline
   const d = "M4 18 C 60 8, 120 22, 190 13 S 300 6, 356 15";
   const draw = reduce ? undefined : { pathLength: 0 };
   return (
@@ -576,8 +576,6 @@ function LimeStroke({ delay, reduce }: { delay: number; reduce: boolean | null }
       style={{ position: "absolute", left: "-3%", right: "-3%", width: "106%", bottom: "-0.26em", height: "0.42em", overflow: "visible", pointerEvents: "none" }}>
       <motion.path d={d} fill="none" stroke={C.lime} strokeWidth={11} strokeLinecap="round"
         initial={draw} animate={{ pathLength: 1 }} transition={{ duration: 0.9, ease: EASE, delay }} />
-      <motion.path d={d} fill="none" stroke={C.forest} strokeWidth={1.4} strokeLinecap="round" transform="translate(0 -4)"
-        initial={draw} animate={{ pathLength: 1 }} transition={{ duration: 0.9, ease: EASE, delay: delay + 0.12 }} />
     </svg>
   );
 }
@@ -659,65 +657,14 @@ const OPENING_PARAGRAPHS = [
 ];
 const OPENING_QUESTION = 1; // the paragraph set in bold
 
-const OPENING_SLIDES = [
-  { src: "/naming/web/deesse-01.jpg",                alt: "Déesse",     pos: "center center" },
-  { src: "/naming/web/reverie-02.jpg",               alt: "Rêverie",    pos: "center center" },
-  { src: "/naming/LIV-assets/visual-billboard-grill.jpeg", alt: "LIV",   pos: "40% center" },
-  { src: "/naming/Myjool/myjool-product.webp",       alt: "MyJool",     pos: "center center" },
-  { src: "/naming/urbanwise-sign.webp",              alt: "Urban Wise", pos: "center center" },
-];
-
-function OpeningSlideshow() {
-  const [current, setCurrent] = useState(0);
-  const [prev, setPrev] = useState<number | null>(null);
-  const [paused, setPaused] = useState(false);
-  const reduce = useReducedMotion();
-
-  useEffect(() => {
-    if (reduce || paused) return; // still image for reduced motion; hold on hover
-    const id = setInterval(() => {
-      setCurrent(c => {
-        setPrev(c);
-        return (c + 1) % OPENING_SLIDES.length;
-      });
-    }, 4000);
-    return () => clearInterval(id);
-  }, [reduce, paused]);
-
-  return (
-    <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
-      style={{ position: "relative", width: "100%", aspectRatio: "3/4", borderRadius: 4, overflow: "hidden", background: C.lilac }}>
-      {OPENING_SLIDES.map((slide, i) => (
-        <img
-          key={slide.src}
-          src={slide.src}
-          alt={slide.alt}
-          style={{
-            position: "absolute", inset: 0,
-            width: "100%", height: "100%", objectFit: "cover",
-            objectPosition: slide.pos,
-            opacity: i === current ? 1 : 0,
-            transition: i === current ? "opacity 1.4s ease" : (i === prev ? "opacity 1.4s ease" : "none"),
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
 function OpeningSection({ isMobile }: { isMobile: boolean }) {
   return (
     <Wrap>
       <section id="naming-intro" style={{
         padding: isMobile ? "56px 0 0" : "clamp(72px, 6.4vw, 120px) 0 0",
       }}>
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: isMobile ? "1fr" : "1fr 300px",
-          gap: isMobile ? 32 : "clamp(40px, 5vw, 72px)",
-          alignItems: "center",
-        }}>
-          <div style={{ textAlign: "right", order: isMobile ? 2 : 1 }}>
+        <div style={{ maxWidth: 720, margin: "0 auto" }}>
+          <div style={{ textAlign: "center" }}>
             {OPENING_PARAGRAPHS.map((t, i) => (
               <p key={i} style={{
                 margin: i === 0 ? 0 : "1em 0 0",
@@ -729,9 +676,6 @@ function OpeningSection({ isMobile }: { isMobile: boolean }) {
                 {t}
               </p>
             ))}
-          </div>
-          <div style={{ order: isMobile ? 1 : 2 }}>
-            <OpeningSlideshow />
           </div>
         </div>
       </section>
@@ -955,9 +899,6 @@ function CaseStudies({ isMobile }: { isMobile: boolean }) {
         <div style={{ marginTop: isMobile ? 80 : "clamp(96px, 8.4vw, 160px)" }}>
           <h2 id="naming-cases" lang="en" style={{
             ...sectionHeading(isMobile, true),
-            // Same face as the hero sentence: Editor's Note Light Italic
-            fontFamily: NAMING_SERIF, fontStyle: "italic", fontWeight: 300, letterSpacing: "-0.01em",
-            padding: "0 0.06em", // room for the italic overhang
             paddingBottom: isMobile ? 16 : "clamp(16px, 1.4vw, 24px)",
             borderBottom: `2px solid ${C.ink}`,
           }}>
