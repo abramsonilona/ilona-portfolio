@@ -884,8 +884,6 @@ const liv = {
   magazine:   { kind: "img", src: LV + "visual-magazine.png",           alt: "LIV magazine",          w: 2792, h: 2081 },
   bagFront:   { kind: "img", src: LV + "visual-bag-front.png",          alt: "LIV bag front",         w: 2112, h: 2137 },
   bagBack:    { kind: "img", src: LV + "visual-bag-back.png",           alt: "LIV bag back",          w: 1854, h: 1933 },
-  adComplete:    { kind: "img", src: LV + "visual-ad-complete.png",        alt: "LIV ad",                w: 870,  h: 1160 },
-  billboardGrill:{ kind: "img", src: LV + "visual-billboard-grill.jpeg",  alt: "LIV billboard grill",   w: 3800, h: 2143 },
 } satisfies Record<string, Media>;
 
 function LivGallery({ isMobile }: { isMobile: boolean }) {
@@ -893,8 +891,9 @@ function LivGallery({ isMobile }: { isMobile: boolean }) {
   return (
     <Gallery
       isMobile={isMobile}
-      desktop={[[l.adComplete, l.billboard, l.logoTag], [l.billboardGrill, l.magazine, l.bagFront, l.bagBack]]}
-      mobile={[[l.billboard, l.logoTag], [l.billboardGrill, l.bagFront, l.bagBack]]}
+      // One billboard (the grill one runs in the opening slideshow) and one ad (the magazine mock-up)
+      desktop={[[l.building, l.billboard], [l.logoTag, l.magazine, l.bagFront, l.bagBack]]}
+      mobile={[[l.billboard], [l.logoTag, l.magazine], [l.bagFront, l.bagBack]]} // building leads under the name
     />
   );
 }
