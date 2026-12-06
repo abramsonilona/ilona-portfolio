@@ -1064,10 +1064,15 @@ function AboutSection({ isMobile }: { isMobile: boolean }) {
         borderTop: `1px solid ${C.caseRule}`,
         display: "grid",
         gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 7fr) minmax(0, 4fr)",
-        gap: isMobile ? 32 : "clamp(40px, 5vw, 96px)",
+        // Desktop: text, then the invitation, beside the photo. Mobile: text, photo, invitation last.
+        gridTemplateAreas: isMobile ? '"text" "photo" "invite"' : '"text photo" "invite photo"',
+        gridTemplateRows: isMobile ? undefined : "auto 1fr",
+        columnGap: "clamp(40px, 5vw, 96px)",
+        rowGap: isMobile ? 32 : 0,
         alignItems: "start",
+        paddingBottom: isMobile ? 72 : "clamp(80px, 7vw, 128px)",
       }}>
-        <div style={{ maxWidth: 640, textAlign: "right" }}>
+        <div style={{ gridArea: "text", maxWidth: 640, textAlign: "right" }}>
           <h2 id="naming-about" style={sectionHeading(isMobile)}>נעים מאוד</h2>
           <p style={{ fontFamily: HE, fontWeight: 400, fontSize: 15, lineHeight: 1.5, color: C.muted, margin: "10px 0 28px" }}>
             אילונה אברמסון, אסטרטגית מותג וזהות מילולית
@@ -1079,67 +1084,37 @@ function AboutSection({ isMobile }: { isMobile: boolean }) {
             {ABOUT_CLOSING}
           </p>
         </div>
+        {/* Invitation (was the closing section) */}
+        <div style={{
+          gridArea: "invite", maxWidth: 640, textAlign: "right",
+          marginTop: isMobile ? 8 : "clamp(36px, 3.2vw, 56px)",
+          paddingTop: isMobile ? 28 : "clamp(28px, 2.4vw, 40px)",
+          borderTop: `1px solid ${C.caseRule}`,
+        }}>
+          <h3 id="naming-thanks" style={{
+            margin: 0, fontFamily: HE, fontWeight: 400,
+            fontSize: isMobile ? 20 : "clamp(20px, 1.7vw, 26px)",
+            lineHeight: 1.4, letterSpacing: "-0.01em", color: C.ink,
+          }}>
+            <span style={{ display: "block" }}>עובדים על מותג חדש או ריברנדינג?</span>
+            <span style={{ display: "block" }}>דברו איתי כדי להתחיל נכון</span>
+          </h3>
+          <a href="mailto:abramsonilona@gmail.com" className="naming-cta" style={{
+            display: "inline-flex", alignItems: "center", minHeight: 44, boxSizing: "border-box",
+            marginTop: isMobile ? 20 : 24,
+            fontFamily: HE, fontWeight: 500, fontSize: 15, color: C.lilac,
+            background: C.forest, textDecoration: "none",
+            borderRadius: 2, padding: "0 28px", letterSpacing: "0.02em",
+          }}>שלחו לי הודעה</a>
+        </div>
         <figure style={{
+          gridArea: "photo",
           margin: 0, justifySelf: "start", width: "100%", maxWidth: isMobile ? 360 : 400,
           aspectRatio: "848 / 1131", position: "relative", background: C.media,
         }}>
           <img src="/naming/about-photo.jpg" alt="אילונה אברמסון" width={848} height={1131} loading="lazy"
             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
         </figure>
-      </section>
-    </Wrap>
-  );
-}
-
-// ═══════════════════════════════════════════════════════════════════
-// SECTION 5 — Closing invitation
-// ═══════════════════════════════════════════════════════════════════
-
-function ThankYouSection({ isMobile }: { isMobile: boolean }) {
-  return (
-    <Wrap>
-      <section aria-labelledby="naming-thanks" style={{
-        padding: isMobile ? "80px 0 64px" : "clamp(96px, 8vw, 152px) 0 clamp(72px, 6vw, 112px)",
-        display: "grid",
-        gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
-        gap: isMobile ? 32 : "clamp(40px, 5vw, 80px)",
-        alignItems: "center",
-      }}>
-        {/* Visual */}
-        <motion.div
-          initial={{ opacity: 0, scale: 1.03 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          style={{ order: isMobile ? 1 : 2 }}
-        >
-          {/* Heart cut out of its white background (transparent WebP) */}
-          <img
-            src="/naming/web/reverie-heart.webp"
-            alt="Rêverie, ניימינג ומיתוג"
-            width={880} height={806}
-            // same visual size as the heart had inside its old white photo
-            style={{ width: "72%", height: "auto", display: "block", margin: "0 auto" }}
-          />
-        </motion.div>
-
-        {/* Text + CTA */}
-        <div style={{ textAlign: "right", order: isMobile ? 2 : 1 }}>
-          <h2 id="naming-thanks" style={{
-            margin: 0, fontFamily: HE, fontWeight: 400,
-            fontSize: isMobile ? 18 : "clamp(19px, 1.5vw, 24px)",
-            lineHeight: 1.5, letterSpacing: "-0.005em", color: C.ink, textWrap: "balance",
-          }}>
-            <span style={{ display: "block" }}>עובדים על מותג חדש או ריברנדינג?</span>
-            <span style={{ display: "block" }}>דברו איתי כדי להתחיל נכון</span>
-          </h2>
-          <a href="mailto:abramsonilona@gmail.com" style={{
-            display: "inline-block", marginTop: isMobile ? 28 : 36,
-            fontFamily: HE, fontWeight: 500, fontSize: 14, color: C.lilac,
-            background: C.forest, textDecoration: "none",
-            borderRadius: 2, padding: "10px 28px", letterSpacing: "0.02em",
-          }}>שלחו לי הודעה</a>
-        </div>
       </section>
     </Wrap>
   );
@@ -1156,14 +1131,13 @@ export default function NamingClient() {
   return (
     <LightboxCtx.Provider value={openLightbox}>
     <div style={{ background: C.cream, color: C.ink, direction: "rtl", overflowX: "clip" }}>
-      <style>{`@font-face{font-family:"NamingEditorNote";src:url("/fonts/Editor_sNote-LightItalic.otf") format("opentype");font-weight:300;font-style:italic;font-display:swap}`}</style>
+      <style>{`.naming-cta:hover{background:#1a3a23 !important}.naming-cta:focus-visible{outline:2px solid ${C.forest};outline-offset:3px}@font-face{font-family:"NamingEditorNote";src:url("/fonts/Editor_sNote-LightItalic.otf") format("opentype");font-weight:300;font-style:italic;font-display:swap}`}</style>
       <TopBar isMobile={isMobile} />
       <HeroSection isMobile={isMobile} />
       <OpeningSection isMobile={isMobile} />
       <CaseStudies isMobile={isMobile} />
       <ProcessSection isMobile={isMobile} />
       <AboutSection isMobile={isMobile} />
-      <ThankYouSection isMobile={isMobile} />
       <ProjectFooter contactLinks />
       {lightbox && <Lightbox items={lightbox.items} startIndex={lightbox.index} onClose={() => setLightbox(null)} />}
     </div>
