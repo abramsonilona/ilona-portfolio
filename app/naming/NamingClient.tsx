@@ -1101,7 +1101,7 @@ function AboutSection({ isMobile }: { isMobile: boolean }) {
             <span style={{ display: "block" }}>עובדים על מותג חדש או ריברנדינג?</span>
             <span style={{ display: "block" }}>דברו איתי כדי להתחיל נכון</span>
           </h3>
-          <a href="mailto:abramsonilona@gmail.com" className="naming-cta" style={{
+          <a href="https://wa.me/972532777569" target="_blank" rel="noopener noreferrer" className="naming-cta" aria-label="שלחו לי הודעה בוואטסאפ" style={{
             display: "inline-flex", alignItems: "center", minHeight: 44, boxSizing: "border-box",
             marginTop: isMobile ? 20 : 24,
             fontFamily: HE, fontWeight: 500, fontSize: 15, color: C.lilac,
