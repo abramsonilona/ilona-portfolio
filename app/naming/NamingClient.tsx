@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import ProjectFooter from "@/components/layout/ProjectFooter";
 import { useIsMobile } from "@/hooks/useIsMobile";
 
@@ -373,7 +373,7 @@ function CaseSection({ id, number, title, lang, descriptor, descriptorLang, cate
           </>
         ) : (
           // Desktop: one column per section, side by side
-          <div style={{ display: "grid", gridTemplateColumns: `repeat(${sections.length}, minmax(0, 1fr))`, columnGap: "clamp(32px, 3.4vw, 56px)", alignItems: "start" }}>
+          <div style={{ display: "grid", gridTemplateColumns: sections.length === 3 ? "minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr)" : `repeat(${sections.length}, minmax(0, 1fr))`, columnGap: "clamp(32px, 3.4vw, 56px)", alignItems: "start" }}>
             {sections.map(sec => (
               <section key={sec.title}>
                 <h5 style={sectionTitle}>{sec.title}</h5>
@@ -540,78 +540,110 @@ const ABOUT_PARAGRAPHS = [
 
 const ABOUT_CLOSING = "שם הוא הכותרת של סיפור המותג שלכם. תוודאו שהיא מחזיקה אותו כמו שצריך.";
 
-// ─── Fixed top bar: logo mark (symbol only) pinned to the top-left corner ─────────────
+// ─── Fixed top bar: the full logo pinned to the top-left corner ─────────────
 // (the site navigation is hidden on /naming; same height as the nav)
+const BAR_H = { mobile: 58, desktop: 68 }; // tall enough for the tagline to read
+
 function TopBar({ isMobile }: { isMobile: boolean }) {
   return (
     <header style={{
       position: "fixed", top: 0, right: 0, left: 0, zIndex: 100,
-      height: isMobile ? 47 : 53, boxSizing: "border-box",
+      height: isMobile ? BAR_H.mobile : BAR_H.desktop, boxSizing: "border-box",
       padding: isMobile ? "0 1.25rem" : "0 2.5rem",
       display: "flex", alignItems: "center", justifyContent: "flex-end", // RTL: end = left
-      // Mobile: lilac bar (matches the cover); desktop keeps the cream bar
-      background: isMobile ? C.lilac : "rgba(252,247,244,0.97)",
-      borderBottom: isMobile ? "1px solid rgba(10,26,13,0.08)" : "1px solid var(--rule)",
+      // Lilac on every screen, so the bar and the cover read as one surface
+      background: C.lilac,
+      borderBottom: "1px solid rgba(10,26,13,0.08)",
     }}>
-      <img src="/naming/logo-mark.png" alt="Ilona Abramson" width={498} height={128}
-        style={{ height: isMobile ? 18 : 20, width: "auto", display: "block", objectFit: "contain" }} />
+      {/* Full logo (name + tagline), top-left */}
+      <img src="/naming/logo-wordmark.png" alt="Ilona Abramson, Brand & Verbal Strategist" width={2363} height={419}
+        style={{ height: isMobile ? 32 : 40, width: "auto", display: "block", objectFit: "contain" }} />
     </header>
   );
 }
 
 // ═══════════════════════════════════════════════════════════════════
-// SECTION 1 — Lilac cover
+// SECTION 1 — Lilac cover · Direction B: typography + lime
+// The sentence set large, the wordmark small above it, and a hand-drawn
+// lime stroke that draws itself under "worth naming."
 // ═══════════════════════════════════════════════════════════════════
-const H1_LINES = [
-  "Before I look for a name,",
-  "I look for what makes the brand worth naming.",
-];
+function LimeStroke({ delay, reduce }: { delay: number; reduce: boolean | null }) {
+  // A loose, hand-drawn underline: thick lime body + a thin forest line riding on it
+  const d = "M4 18 C 60 8, 120 22, 190 13 S 300 6, 356 15";
+  const draw = reduce ? undefined : { pathLength: 0 };
+  return (
+    <svg viewBox="0 0 360 28" preserveAspectRatio="none" aria-hidden="true"
+      style={{ position: "absolute", left: "-3%", right: "-3%", width: "106%", bottom: "-0.26em", height: "0.42em", overflow: "visible", pointerEvents: "none" }}>
+      <motion.path d={d} fill="none" stroke={C.lime} strokeWidth={11} strokeLinecap="round"
+        initial={draw} animate={{ pathLength: 1 }} transition={{ duration: 0.9, ease: EASE, delay }} />
+      <motion.path d={d} fill="none" stroke={C.forest} strokeWidth={1.4} strokeLinecap="round" transform="translate(0 -4)"
+        initial={draw} animate={{ pathLength: 1 }} transition={{ duration: 0.9, ease: EASE, delay: delay + 0.12 }} />
+    </svg>
+  );
+}
 
 function HeroSection({ isMobile }: { isMobile: boolean }) {
+  const reduce = useReducedMotion();
+  const barH = isMobile ? BAR_H.mobile : BAR_H.desktop;
+  const rise = (k: number) => ({
+    initial: reduce ? false : { y: "110%" },
+    animate: { y: 0 },
+    transition: { duration: 0.75, ease: EASE, delay: 0.15 + k * 0.1 },
+  }) as const;
+
   return (
     <section aria-labelledby="naming-title" style={{
-      background: C.lilac,
-      marginTop: isMobile ? 47 : 53,
-      minHeight: `calc(100svh - ${isMobile ? 47 : 53}px)`,
-      display: "flex", alignItems: "center",
+      background: C.lilac, marginTop: barH,
+      minHeight: `calc(85svh - ${barH}px)`,
+      display: "flex", flexDirection: "column", justifyContent: "center", position: "relative",
     }}>
       <div style={{
-        width: "100%",
+        width: "100%", maxWidth: `calc(${CONTENT_W}px + 2 * ${SIDE})`, margin: "0 auto", boxSizing: "border-box",
+        padding: isMobile ? "44px 24px 72px" : `clamp(56px, 5vw, 88px) ${SIDE} clamp(80px, 7vw, 112px)`,
         display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center",
-        padding: isMobile ? "48px 28px 44px" : `clamp(56px, 5vw, 88px) ${SIDE}`,
       }}>
         <h1 id="naming-title" lang="en" dir="ltr" style={{
-          margin: 0, textAlign: "center",
+          margin: 0, maxWidth: "15em",
           fontFamily: NAMING_SERIF, fontStyle: "italic", fontWeight: 300,
-          fontSize: isMobile ? "min(26px, calc((100vw - 56px) / 17.6))" : "clamp(30px, 2.8vw, 48px)",
-          lineHeight: 1.2, letterSpacing: "-0.005em", color: C.forest,
+          fontSize: isMobile ? "clamp(34px, 9.4vw, 40px)" : "clamp(44px, 5vw, 84px)",
+          lineHeight: 1.08, letterSpacing: "-0.015em", color: C.forest,
         }}>
-          {H1_LINES.map((line, i) => (
-            <span key={i} style={{ display: "block", overflow: "hidden", whiteSpace: "nowrap" }}>
-              <motion.span
-                style={{ display: "block" }}
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.08 }}
-              >
-                {line}
-              </motion.span>
-            </span>
-          ))}
+          <span style={{ display: "block", overflow: "hidden", padding: "0 0.1em 0.04em" }}>
+            <motion.span style={{ display: "block" }} {...rise(0)}>Before I look for a name,</motion.span>
+          </span>
+          <span style={{ display: "block", overflow: "hidden", padding: "0 0.1em 0.04em" }}>
+            <motion.span style={{ display: "block", textWrap: "balance" }} {...rise(1)}>I look for what makes the brand</motion.span>
+          </span>
+          <span style={{ display: "block", paddingBottom: "0.3em" }}>
+            <motion.span style={{ display: "inline-block", position: "relative", whiteSpace: "nowrap" }}
+              initial={reduce ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, ease: EASE, delay: 0.35 }}>
+              <span style={{ position: "relative", zIndex: 1 }}>worth naming.</span>
+              <LimeStroke delay={1.0} reduce={reduce} />
+            </motion.span>
+          </span>
         </h1>
-        <motion.a
-          href="#naming-cases"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1], delay: 0.55 }}
+
+        <motion.a href="#naming-cases"
+          initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.52, ease: EASE, delay: 1.2 }}
           style={{
-            display: "inline-block", marginTop: isMobile ? 28 : 36,
+            display: "inline-block", marginTop: isMobile ? 28 : "clamp(28px, 2.6vw, 44px)",
             fontFamily: HE, fontWeight: 500, fontSize: 14, color: C.lilac,
             background: C.forest, textDecoration: "none",
-            borderRadius: 2, padding: "10px 28px", letterSpacing: "0.02em",
-          }}
-        >לצפייה בפרויקטים</motion.a>
+            borderRadius: 2, padding: "11px 28px", letterSpacing: "0.02em",
+          }}>לצפייה בפרויקטים</motion.a>
       </div>
+
+      {/* Scroll cue */}
+      <motion.a href="#naming-intro" aria-label="גללו למטה"
+        initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6, duration: 0.6 }}
+        style={{ position: "absolute", bottom: isMobile ? 18 : 28, left: "50%", transform: "translateX(-50%)", color: C.forest, lineHeight: 0, padding: 8 }}>
+        <motion.svg width="18" height="26" viewBox="0 0 18 26" fill="none" aria-hidden="true"
+          animate={reduce ? undefined : { y: [0, 6, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}>
+          <path d="M9 2v20M2 15l7 7 7-7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+        </motion.svg>
+      </motion.a>
     </section>
   );
 }
@@ -620,15 +652,17 @@ function HeroSection({ isMobile }: { isMobile: boolean }) {
 // SECTION 1b — Opening
 // ═══════════════════════════════════════════════════════════════════
 const OPENING_PARAGRAPHS = [
-  "כשאתם שומעים שם של מותג, הוא צריך לגרום לכם לדמיין משהו. לפעמים זו תמונה שעולה בראש, לפעמים זו תחושה, ולפעמים זו אסוציאציה שמפתיעה גם אתכם.",
-  "מאחורי כל שם שאני יוצרת עומדת החלטה אסטרטגית. מה מתוך הסיפור והערכים של המותג אנחנו רוצים שיגיע לצד השני, ואיזו תחושה אנחנו רוצים להשאיר? כל זה צריך להיכנס למילה (או שתיים) שקל לזכור, קל לבטא, נוח לעבוד איתה טיפוגרפית, ואם אפשר גם כזו שלא שמענו אלף פעם קודם.",
-  "נשמע מסובך?\nזה בדיוק מסוג האתגרים שאני אוהבת לפצח.", // \n = line break
+  "לבחור שם למותג זה קצת כמו לבחור שם לילד. זה מרגש, קצת מלחיץ ובעיקר מרגיש כמו אחריות גדולה. אתם כבר מכירים את המותג שלכם, אבל מי שישמע את השם שלו בפעם הראשונה עוד לא יודע עליו כלום.",
+  "מה הייתם רוצים שהשם יספר לו?",
+  "זאת השאלה שאיתה אני מתחילה כל תהליך ניימינג.",
+  "בתהליך הניימינג נבין מה מיוחד דווקא במותג או בשירות שלכם, למי הוא מיועד, ומה מתוך הסיפור שלו כדאי להביא לידי ביטוי בשם. לפעמים זו התועלת של המוצר, לפעמים זו תחושה שנרצה לעורר, ולפעמים זה דווקא פרט קטן בסיפור שלכם שאף אחד עוד לא חשב עליו.",
 ];
+const OPENING_QUESTION = 1; // the paragraph set in bold
 
 const OPENING_SLIDES = [
   { src: "/naming/web/deesse-01.jpg",                alt: "Déesse",     pos: "center center" },
   { src: "/naming/web/reverie-02.jpg",               alt: "Rêverie",    pos: "center center" },
-  { src: "/naming/LIV-assets/visual-ad-complete.png", alt: "LIV",       pos: "center center" },
+  { src: "/naming/LIV-assets/visual-billboard-grill.jpeg", alt: "LIV",   pos: "40% center" },
   { src: "/naming/Myjool/myjool-product.webp",       alt: "MyJool",     pos: "center center" },
   { src: "/naming/urbanwise-sign.webp",              alt: "Urban Wise", pos: "center center" },
 ];
@@ -636,19 +670,23 @@ const OPENING_SLIDES = [
 function OpeningSlideshow() {
   const [current, setCurrent] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
+  const [paused, setPaused] = useState(false);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
+    if (reduce || paused) return; // still image for reduced motion; hold on hover
     const id = setInterval(() => {
       setCurrent(c => {
         setPrev(c);
         return (c + 1) % OPENING_SLIDES.length;
       });
-    }, 2500);
+    }, 4000);
     return () => clearInterval(id);
-  }, []);
+  }, [reduce, paused]);
 
   return (
-    <div style={{ position: "relative", width: "100%", aspectRatio: "3/4", borderRadius: 4, overflow: "hidden", background: C.lilac }}>
+    <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      style={{ position: "relative", width: "100%", aspectRatio: "3/4", borderRadius: 4, overflow: "hidden", background: C.lilac }}>
       {OPENING_SLIDES.map((slide, i) => (
         <img
           key={slide.src}
@@ -670,7 +708,7 @@ function OpeningSlideshow() {
 function OpeningSection({ isMobile }: { isMobile: boolean }) {
   return (
     <Wrap>
-      <section style={{
+      <section id="naming-intro" style={{
         padding: isMobile ? "56px 0 0" : "clamp(72px, 6.4vw, 120px) 0 0",
       }}>
         <div style={{
@@ -683,9 +721,9 @@ function OpeningSection({ isMobile }: { isMobile: boolean }) {
             {OPENING_PARAGRAPHS.map((t, i) => (
               <p key={i} style={{
                 margin: i === 0 ? 0 : "1em 0 0",
-                fontFamily: HE, fontWeight: i === OPENING_PARAGRAPHS.length - 1 ? 700 : 400,
+                fontFamily: HE, fontWeight: i === OPENING_QUESTION ? 700 : 400,
                 fontSize: isMobile ? 16 : 17, lineHeight: 1.75,
-                color: i === OPENING_PARAGRAPHS.length - 1 ? C.ink : C.body,
+                color: i === OPENING_QUESTION ? C.ink : C.body,
                 whiteSpace: "pre-line",
               }}>
                 {t}
@@ -706,9 +744,14 @@ function OpeningSection({ isMobile }: { isMobile: boolean }) {
 // ═══════════════════════════════════════════════════════════════════
 function ProcessSection({ isMobile }: { isMobile: boolean }) {
   return (
-    <Wrap style={{ paddingTop: isMobile ? 56 : "clamp(72px, 6.4vw, 120px)" }}>
-      <section aria-labelledby="naming-process">
-        <h2 id="naming-process" style={sectionHeading(isMobile)}>תהליך הניימינג</h2>
+    <Wrap>
+      <section aria-labelledby="naming-process" style={{
+        // after the cases: same break as the About section
+        marginTop: isMobile ? 80 : "clamp(96px, 8.4vw, 160px)",
+        paddingTop: isMobile ? 36 : "clamp(40px, 3.6vw, 64px)",
+        borderTop: `1px solid ${C.caseRule}`,
+      }}>
+        <h2 id="naming-process" style={sectionHeading(isMobile)}>7 שלבים בדרך לשם</h2>
         <ol style={{
           listStyle: "none", padding: 0,
           margin: isMobile ? "24px 0 0" : "clamp(24px, 2.2vw, 36px) 0 0",
@@ -816,10 +859,10 @@ function ReverieGallery({ isMobile }: { isMobile: boolean }) {
 
 const UW = "/projects/urban-wise/";
 const urbanwise = {
-  u1: { kind: "img", src: UW + "URBAN-1.jpg", alt: "Urban Wise 1", w: 1200, h: 800 },
-  u2: { kind: "img", src: UW + "URBAN-2.jpg", alt: "Urban Wise 2", w: 1200, h: 800 },
-  u3: { kind: "img", src: UW + "URBAN-3.jpg", alt: "Urban Wise 3", w: 1200, h: 800 },
-  u4: { kind: "img", src: UW + "URBAN-4.jpg", alt: "Urban Wise 4", w: 1200, h: 800 },
+  u1: { kind: "img", src: UW + "URBAN-1.jpg", alt: "Urban Wise 1", w: 1224, h: 1632 },
+  u2: { kind: "img", src: UW + "URBAN-2.jpg", alt: "Urban Wise 2", w: 1224, h: 1632 },
+  u3: { kind: "img", src: UW + "URBAN-3.jpg", alt: "Urban Wise 3", w: 1224, h: 1632 },
+  u4: { kind: "img", src: UW + "URBAN-4.jpg", alt: "Urban Wise 4", w: 1224, h: 1632 },
 } satisfies Record<string, Media>;
 
 function UrbanWiseGallery({ isMobile }: { isMobile: boolean }) {
@@ -827,7 +870,7 @@ function UrbanWiseGallery({ isMobile }: { isMobile: boolean }) {
   return (
     <Gallery
       isMobile={isMobile}
-      desktop={[[u.u1, u.u2], [u.u3, u.u4]]}
+      desktop={[[u.u1, u.u2, u.u3, u.u4]]}
       mobile={[[u.u1, u.u2], [u.u3, u.u4]]}
     />
   );
@@ -841,8 +884,6 @@ const liv = {
   magazine:   { kind: "img", src: LV + "visual-magazine.png",           alt: "LIV magazine",          w: 2792, h: 2081 },
   bagFront:   { kind: "img", src: LV + "visual-bag-front.png",          alt: "LIV bag front",         w: 2112, h: 2137 },
   bagBack:    { kind: "img", src: LV + "visual-bag-back.png",           alt: "LIV bag back",          w: 1854, h: 1933 },
-  adComplete:    { kind: "img", src: LV + "visual-ad-complete.png",        alt: "LIV ad",                w: 870,  h: 1160 },
-  billboardGrill:{ kind: "img", src: LV + "visual-billboard-grill.jpeg",  alt: "LIV billboard grill",   w: 3800, h: 2143 },
 } satisfies Record<string, Media>;
 
 function LivGallery({ isMobile }: { isMobile: boolean }) {
@@ -850,8 +891,9 @@ function LivGallery({ isMobile }: { isMobile: boolean }) {
   return (
     <Gallery
       isMobile={isMobile}
-      desktop={[[l.adComplete, l.billboard, l.logoTag], [l.billboardGrill, l.magazine, l.bagFront, l.bagBack]]}
-      mobile={[[l.billboard, l.logoTag], [l.billboardGrill, l.bagFront, l.bagBack]]}
+      // One billboard (the grill one runs in the opening slideshow) and one ad (the magazine mock-up)
+      desktop={[[l.building, l.billboard], [l.logoTag, l.magazine, l.bagFront, l.bagBack]]}
+      mobile={[[l.billboard], [l.logoTag, l.magazine], [l.bagFront, l.bagBack]]} // building leads under the name
     />
   );
 }
@@ -913,10 +955,13 @@ function CaseStudies({ isMobile }: { isMobile: boolean }) {
         <div style={{ marginTop: isMobile ? 80 : "clamp(96px, 8.4vw, 160px)" }}>
           <h2 id="naming-cases" lang="en" style={{
             ...sectionHeading(isMobile, true),
+            // Same face as the hero sentence: Editor's Note Light Italic
+            fontFamily: NAMING_SERIF, fontStyle: "italic", fontWeight: 300, letterSpacing: "-0.01em",
+            padding: "0 0.06em", // room for the italic overhang
             paddingBottom: isMobile ? 16 : "clamp(16px, 1.4vw, 24px)",
             borderBottom: `2px solid ${C.ink}`,
           }}>
-            Case Studies
+            Brands I named
           </h2>
         </div>
 
@@ -1021,10 +1066,15 @@ function AboutSection({ isMobile }: { isMobile: boolean }) {
         borderTop: `1px solid ${C.caseRule}`,
         display: "grid",
         gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 7fr) minmax(0, 4fr)",
-        gap: isMobile ? 32 : "clamp(40px, 5vw, 96px)",
+        // Desktop: text, then the invitation, beside the photo. Mobile: text, photo, invitation last.
+        gridTemplateAreas: isMobile ? '"text" "photo" "invite"' : '"text photo" "invite photo"',
+        gridTemplateRows: isMobile ? undefined : "auto 1fr",
+        columnGap: "clamp(40px, 5vw, 96px)",
+        rowGap: isMobile ? 32 : 0,
         alignItems: "start",
+        paddingBottom: isMobile ? 72 : "clamp(80px, 7vw, 128px)",
       }}>
-        <div style={{ maxWidth: 640, textAlign: "right" }}>
+        <div style={{ gridArea: "text", maxWidth: 640, textAlign: "right" }}>
           <h2 id="naming-about" style={sectionHeading(isMobile)}>נעים מאוד</h2>
           <p style={{ fontFamily: HE, fontWeight: 400, fontSize: 15, lineHeight: 1.5, color: C.muted, margin: "10px 0 28px" }}>
             אילונה אברמסון, אסטרטגית מותג וזהות מילולית
@@ -1036,65 +1086,37 @@ function AboutSection({ isMobile }: { isMobile: boolean }) {
             {ABOUT_CLOSING}
           </p>
         </div>
+        {/* Invitation (was the closing section) */}
+        <div style={{
+          gridArea: "invite", maxWidth: 640, textAlign: "right",
+          marginTop: isMobile ? 8 : "clamp(36px, 3.2vw, 56px)",
+          paddingTop: isMobile ? 28 : "clamp(28px, 2.4vw, 40px)",
+          borderTop: `1px solid ${C.caseRule}`,
+        }}>
+          <h3 id="naming-thanks" style={{
+            margin: 0, fontFamily: HE, fontWeight: 400,
+            fontSize: isMobile ? 20 : "clamp(20px, 1.7vw, 26px)",
+            lineHeight: 1.4, letterSpacing: "-0.01em", color: C.ink,
+          }}>
+            <span style={{ display: "block" }}>עובדים על מותג חדש או ריברנדינג?</span>
+            <span style={{ display: "block" }}>דברו איתי כדי להתחיל נכון</span>
+          </h3>
+          <a href="https://wa.me/972532777569" target="_blank" rel="noopener noreferrer" className="naming-cta" aria-label="שלחו לי הודעה בוואטסאפ" style={{
+            display: "inline-flex", alignItems: "center", minHeight: 44, boxSizing: "border-box",
+            marginTop: isMobile ? 20 : 24,
+            fontFamily: HE, fontWeight: 500, fontSize: 15, color: C.lilac,
+            background: C.forest, textDecoration: "none",
+            borderRadius: 2, padding: "0 28px", letterSpacing: "0.02em",
+          }}>שלחו לי הודעה</a>
+        </div>
         <figure style={{
+          gridArea: "photo",
           margin: 0, justifySelf: "start", width: "100%", maxWidth: isMobile ? 360 : 400,
           aspectRatio: "848 / 1131", position: "relative", background: C.media,
         }}>
           <img src="/naming/about-photo.jpg" alt="אילונה אברמסון" width={848} height={1131} loading="lazy"
             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
         </figure>
-      </section>
-    </Wrap>
-  );
-}
-
-// ═══════════════════════════════════════════════════════════════════
-// SECTION 5 — Closing invitation
-// ═══════════════════════════════════════════════════════════════════
-
-function ThankYouSection({ isMobile }: { isMobile: boolean }) {
-  return (
-    <Wrap>
-      <section aria-labelledby="naming-thanks" style={{
-        padding: isMobile ? "80px 0 64px" : "clamp(96px, 8vw, 152px) 0 clamp(72px, 6vw, 112px)",
-        display: "grid",
-        gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
-        gap: isMobile ? 32 : "clamp(40px, 5vw, 80px)",
-        alignItems: "center",
-      }}>
-        {/* Visual */}
-        <motion.div
-          initial={{ opacity: 0, scale: 1.03 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          style={{ borderRadius: 4, overflow: "hidden", order: isMobile ? 1 : 2 }}
-        >
-          <img
-            src="/naming/web/reverie-04.jpg"
-            alt="Rêverie — ניימינג ומיתוג"
-            width={1222} height={1523}
-            style={{ width: "100%", height: "auto", display: "block" }}
-          />
-        </motion.div>
-
-        {/* Text + CTA */}
-        <div style={{ textAlign: "right", order: isMobile ? 2 : 1 }}>
-          <h2 id="naming-thanks" style={{
-            margin: 0, fontFamily: HE, fontWeight: 400,
-            fontSize: isMobile ? 18 : "clamp(19px, 1.5vw, 24px)",
-            lineHeight: 1.5, letterSpacing: "-0.005em", color: C.ink, textWrap: "balance",
-          }}>
-            <span style={{ display: "block" }}>עובדים על מותג חדש או ריברנדינג?</span>
-            <span style={{ display: "block" }}>דברו איתי כדי להתחיל נכון</span>
-          </h2>
-          <a href="mailto:abramsonilona@gmail.com" style={{
-            display: "inline-block", marginTop: isMobile ? 28 : 36,
-            fontFamily: HE, fontWeight: 500, fontSize: 14, color: C.lilac,
-            background: C.forest, textDecoration: "none",
-            borderRadius: 2, padding: "10px 28px", letterSpacing: "0.02em",
-          }}>שלחו לי הודעה</a>
-        </div>
       </section>
     </Wrap>
   );
@@ -1111,14 +1133,13 @@ export default function NamingClient() {
   return (
     <LightboxCtx.Provider value={openLightbox}>
     <div style={{ background: C.cream, color: C.ink, direction: "rtl", overflowX: "clip" }}>
-      <style>{`@font-face{font-family:"NamingEditorNote";src:url("/fonts/Editor_sNote-LightItalic.otf") format("opentype");font-weight:300;font-style:italic;font-display:swap}`}</style>
+      <style>{`.naming-cta:hover{background:#1a3a23 !important}.naming-cta:focus-visible{outline:2px solid ${C.forest};outline-offset:3px}@font-face{font-family:"NamingEditorNote";src:url("/fonts/Editor_sNote-LightItalic.otf") format("opentype");font-weight:300;font-style:italic;font-display:swap}`}</style>
       <TopBar isMobile={isMobile} />
       <HeroSection isMobile={isMobile} />
       <OpeningSection isMobile={isMobile} />
-      <ProcessSection isMobile={isMobile} />
       <CaseStudies isMobile={isMobile} />
+      <ProcessSection isMobile={isMobile} />
       <AboutSection isMobile={isMobile} />
-      <ThankYouSection isMobile={isMobile} />
       <ProjectFooter contactLinks />
       {lightbox && <Lightbox items={lightbox.items} startIndex={lightbox.index} onClose={() => setLightbox(null)} />}
     </div>
