@@ -304,31 +304,47 @@ function CaseSection({ id, number, title, lang, descriptor, descriptorLang, cate
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.55, ease: EASE }}
       >
-        <p style={{ fontFamily: EN, fontWeight: 300, fontSize: 14, lineHeight: 1, letterSpacing: "0.04em", color: C.muted, margin: "0 0 8px" }}>
-          <span dir="ltr">{number}</span>
-        </p>
-        <h3 id={id} lang={lang} style={{
-          fontFamily: EN, fontWeight: 300,
-          fontSize: isMobile ? 40 : "clamp(40px, 3.4vw, 60px)",
-          lineHeight: 1.02, letterSpacing: "-0.02em", color: C.ink, margin: 0,
+        {/* Name card: the chosen name is the hero of each case */}
+        <div style={{
+          background: C.lilac, borderRadius: 2,
+          padding: isMobile ? "22px 20px 24px" : "clamp(28px, 2.8vw, 44px) clamp(28px, 3vw, 52px)",
+          display: "flex",
+          flexDirection: isMobile ? "column" : "row",
+          justifyContent: "space-between",
+          alignItems: isMobile ? "stretch" : "flex-end",
+          gap: isMobile ? 14 : 32,
         }}>
-          {title}
-        </h3>
-        {/* Brand descriptor: same size/spacing in all cases */}
-        <p
-          lang={descriptorLang}
-          dir={descriptorLang === "en" ? "ltr" : "rtl"}
-          style={{
-            fontFamily: descriptorLang === "en" ? EN : HE,
-            fontWeight: descriptorLang === "en" ? 300 : 400,
-            fontSize: 16, lineHeight: 1.4, color: C.ink, margin: "8px 0 0", textAlign: "right",
-          }}
-        >
-          {descriptor}
-        </p>
-        <p style={{ fontFamily: HE, fontWeight: 400, fontSize: 14, lineHeight: 1.4, color: C.muted, margin: "4px 0 0" }}>
-          {category}
-        </p>
+          {/* Right (RTL start): number, descriptor, category */}
+          <div style={{ order: isMobile ? 2 : 0 }}>
+            <p style={{ fontFamily: EN, fontWeight: 300, fontSize: 14, lineHeight: 1, letterSpacing: "0.04em", color: C.forest, margin: "0 0 10px" }}>
+              <span dir="ltr">{number}</span>
+            </p>
+            <p
+              lang={descriptorLang}
+              dir={descriptorLang === "en" ? "ltr" : "rtl"}
+              style={{
+                fontFamily: descriptorLang === "en" ? EN : HE,
+                fontWeight: descriptorLang === "en" ? 300 : 400,
+                fontSize: 16, lineHeight: 1.4, color: C.forest, margin: 0, textAlign: "right",
+              }}
+            >
+              {descriptor}
+            </p>
+            <p style={{ fontFamily: HE, fontWeight: 400, fontSize: 14, lineHeight: 1.4, color: C.forest, opacity: 0.8, margin: "4px 0 0" }}>
+              {category}
+            </p>
+          </div>
+          {/* Left: the name, large */}
+          <h3 id={id} lang={lang} dir="ltr" style={{
+            order: isMobile ? 1 : 0,
+            fontFamily: NAMING_SERIF, fontStyle: "italic", fontWeight: 300,
+            fontSize: isMobile ? "clamp(48px, 15vw, 64px)" : "clamp(64px, 7.4vw, 128px)",
+            lineHeight: 0.95, letterSpacing: "-0.02em", color: C.forest, margin: 0,
+            textAlign: isMobile ? "right" : "left", whiteSpace: "nowrap", padding: "0 0.06em",
+          }}>
+            {title}
+          </h3>
+        </div>
       </motion.div>
 
       {isMobile && (
