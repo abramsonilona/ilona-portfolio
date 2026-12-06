@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import ProjectFooter from "@/components/layout/ProjectFooter";
 import { useIsMobile } from "@/hooks/useIsMobile";
 
@@ -560,57 +560,147 @@ function TopBar({ isMobile }: { isMobile: boolean }) {
 }
 
 // ═══════════════════════════════════════════════════════════════════
-// SECTION 1 — Lilac cover
+// SECTION 1 — Lilac cover · Direction A: the names move
+// The sentence stays; under it the names I created cycle, each with its
+// descriptor, while the matching project image crossfades beside it.
 // ═══════════════════════════════════════════════════════════════════
 const H1_LINES = [
   "Before I look for a name,",
   "I look for what makes the brand worth naming.",
 ];
 
+const HERO_NAMES = [
+  { name: "Déesse",     lang: "fr", desc: "Fine Jewelry",                  descLang: "en", src: "/naming/web/deesse-01.jpg" },
+  { name: "Rêverie",    lang: "fr", desc: "Chocolatier",                   descLang: "en", src: "/naming/web/reverie-02.jpg" },
+  { name: "MYJOOL",     lang: "en", desc: "מותג תמרים בינלאומי",           descLang: "he", src: "/naming/Myjool/myjool-product.webp" },
+  { name: "Urban Wise", lang: "en", desc: "פיקוח הנדסי בהתחדשות עירונית",  descLang: "he", src: "/naming/urbanwise-sign.webp" },
+  { name: "LIV",        lang: "en", desc: "מותג לייף סטייל לאירוח חוץ",    descLang: "he", src: "/naming/LIV-assets/visual-ad-complete.png" },
+] as const;
+const HERO_INTERVAL = 3200;
+
 function HeroSection({ isMobile }: { isMobile: boolean }) {
-  return (
-    <section aria-labelledby="naming-title" style={{
-      background: C.lilac,
-      marginTop: isMobile ? 47 : 53,
-      minHeight: `calc(100svh - ${isMobile ? 47 : 53}px)`,
-      display: "flex", alignItems: "center",
+  const reduce = useReducedMotion();
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (reduce || paused) return;
+    const id = setInterval(() => setI(n => (n + 1) % HERO_NAMES.length), HERO_INTERVAL);
+    return () => clearInterval(id);
+  }, [reduce, paused]);
+
+  const cur = HERO_NAMES[i];
+  const barH = isMobile ? 47 : 53;
+
+  const image = (
+    <div style={{
+      position: "relative", overflow: "hidden", background: C.cream, borderRadius: 2,
+      // Desktop: tall card capped to the viewport; mobile: a shorter 4:3 band under the name
+      aspectRatio: isMobile ? "4 / 3" : "4 / 5",
+      width: isMobile ? "100%" : "min(100%, calc(62svh * 0.8))",
+      justifySelf: "start",
     }}>
-      <div style={{
-        width: "100%",
-        display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center",
-        padding: isMobile ? "48px 28px 44px" : `clamp(56px, 5vw, 88px) ${SIDE}`,
-      }}>
-        <h1 id="naming-title" lang="en" dir="ltr" style={{
-          margin: 0, textAlign: "center",
-          fontFamily: NAMING_SERIF, fontStyle: "italic", fontWeight: 300,
-          fontSize: isMobile ? "min(26px, calc((100vw - 56px) / 17.6))" : "clamp(30px, 2.8vw, 48px)",
-          lineHeight: 1.2, letterSpacing: "-0.005em", color: C.forest,
-        }}>
-          {H1_LINES.map((line, i) => (
-            <span key={i} style={{ display: "block", overflow: "hidden", whiteSpace: "nowrap" }}>
-              <motion.span
-                style={{ display: "block" }}
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.08 }}
-              >
-                {line}
-              </motion.span>
-            </span>
-          ))}
-        </h1>
-        <motion.a
-          href="#naming-cases"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1], delay: 0.55 }}
+      {HERO_NAMES.map((n, k) => (
+        <img key={n.src} src={n.src} alt="" aria-hidden="true"
+          loading={k === 0 ? "eager" : "lazy"}
           style={{
-            display: "inline-block", marginTop: isMobile ? 28 : 36,
-            fontFamily: HE, fontWeight: 500, fontSize: 14, color: C.lilac,
-            background: C.forest, textDecoration: "none",
-            borderRadius: 2, padding: "10px 28px", letterSpacing: "0.02em",
-          }}
-        >לצפייה בפרויקטים</motion.a>
+            position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover",
+            opacity: k === i ? 1 : 0, transform: k === i || reduce ? "scale(1)" : "scale(1.04)",
+            transition: "opacity 600ms ease, transform 3200ms ease-out",
+          }} />
+      ))}
+    </div>
+  );
+
+  return (
+    <section aria-labelledby="naming-title"
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      style={{
+        background: C.lilac, marginTop: barH,
+        minHeight: `calc(85svh - ${barH}px)`,
+        display: "flex", alignItems: "center",
+      }}>
+      <div style={{
+        width: "100%", maxWidth: `calc(${CONTENT_W}px + 2 * ${SIDE})`, margin: "0 auto", boxSizing: "border-box",
+        padding: isMobile ? "36px 24px 40px" : `clamp(48px, 4.4vw, 80px) ${SIDE}`,
+        display: "grid",
+        gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 1.1fr) minmax(0, 0.9fr)",
+        gap: isMobile ? 28 : "clamp(40px, 5vw, 96px)",
+        alignItems: "center",
+      }}>
+        <div style={{ textAlign: "right" }}>
+          <h1 id="naming-title" lang="en" dir="ltr" style={{
+            margin: 0, textAlign: "right",
+            fontFamily: NAMING_SERIF, fontStyle: "italic", fontWeight: 300,
+            fontSize: isMobile ? "min(26px, calc((100vw - 48px) / 17.6))" : "clamp(26px, 2.4vw, 40px)",
+            lineHeight: 1.2, letterSpacing: "-0.005em", color: C.forest,
+          }}>
+            {H1_LINES.map((line, k) => (
+              <span key={k} style={{ display: "block", overflow: "hidden", whiteSpace: "nowrap" }}>
+                <motion.span style={{ display: "block" }}
+                  initial={reduce ? false : { y: "110%" }} animate={{ y: 0 }}
+                  transition={{ duration: 0.7, ease: EASE, delay: k * 0.08 }}>
+                  {line}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
+
+          {/* The rotating name: the product of this page, set large */}
+          <div style={{ marginTop: isMobile ? 28 : "clamp(32px, 3vw, 52px)", borderTop: `1px solid rgba(0,38,7,0.18)`, paddingTop: isMobile ? 18 : 24 }}>
+            <p style={{ margin: 0, fontFamily: HE, fontWeight: 700, fontSize: 13, letterSpacing: "0.02em", color: C.forest }}>
+              שמות שיצרתי
+            </p>
+            <div aria-live="polite" style={{ position: "relative", minHeight: isMobile ? 92 : "clamp(120px, 10vw, 176px)", overflow: "hidden" }}>
+              <AnimatePresence initial={false}>
+                <motion.div key={cur.name}
+                  // old and new name move together, so the line is never empty
+                  style={{ position: "absolute", top: 0, right: 0, left: 0 }}
+                  initial={reduce ? false : { y: "45%", opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={reduce ? undefined : { y: "-35%", opacity: 0 }}
+                  transition={{ duration: 0.6, ease: EASE }}>
+                  <span lang={cur.lang} dir="ltr" style={{
+                    display: "block", textAlign: "right",
+                    fontFamily: NAMING_SERIF, fontStyle: "italic", fontWeight: 300,
+                    fontSize: isMobile ? 58 : "clamp(72px, 7.4vw, 128px)",
+                    lineHeight: 1.05, letterSpacing: "-0.02em", color: C.forest,
+                  }}>{cur.name}</span>
+                  <span lang={cur.descLang} dir={cur.descLang === "en" ? "ltr" : "rtl"} style={{
+                    display: "block", textAlign: "right", marginTop: 4,
+                    fontFamily: cur.descLang === "en" ? EN : HE, fontWeight: cur.descLang === "en" ? 300 : 400,
+                    fontSize: isMobile ? 15 : 17, color: C.forest,
+                  }}>{cur.desc}</span>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+            {/* Progress ticks: one per name, the current one in lime */}
+            <div role="tablist" aria-label="שמות" style={{ display: "flex", gap: 6, marginTop: isMobile ? 14 : 18 }}>
+              {HERO_NAMES.map((n, k) => (
+                <button key={n.name} type="button" role="tab" aria-selected={k === i} aria-label={n.name}
+                  onClick={() => { setI(k); setPaused(true); }}
+                  style={{
+                    width: k === i ? 28 : 12, height: 4, padding: 0, border: 0, borderRadius: 2, cursor: "pointer",
+                    background: k === i ? C.forest : "rgba(0,38,7,0.22)",
+                    boxShadow: k === i ? `0 0 0 2px ${C.lime}` : "none",
+                    transition: "width 300ms ease, background 300ms ease",
+                  }} />
+              ))}
+            </div>
+          </div>
+
+          <motion.a href="#naming-cases"
+            initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.52, ease: EASE, delay: 0.55 }}
+            style={{
+              display: "inline-block", marginTop: isMobile ? 28 : 36,
+              fontFamily: HE, fontWeight: 500, fontSize: 14, color: C.lilac,
+              background: C.forest, textDecoration: "none",
+              borderRadius: 2, padding: "11px 28px", letterSpacing: "0.02em",
+            }}>לצפייה בפרויקטים</motion.a>
+        </div>
+
+        <div style={{ display: "grid" }}>{image}</div>
       </div>
     </section>
   );
@@ -625,61 +715,14 @@ const OPENING_PARAGRAPHS = [
   "נשמע מסובך?\nזה בדיוק מסוג האתגרים שאני אוהבת לפצח.", // \n = line break
 ];
 
-const OPENING_SLIDES = [
-  { src: "/naming/web/deesse-01.jpg",                alt: "Déesse",     pos: "center center" },
-  { src: "/naming/web/reverie-02.jpg",               alt: "Rêverie",    pos: "center center" },
-  { src: "/naming/LIV-assets/visual-ad-complete.png", alt: "LIV",       pos: "center center" },
-  { src: "/naming/Myjool/myjool-product.webp",       alt: "MyJool",     pos: "center center" },
-  { src: "/naming/urbanwise-sign.webp",              alt: "Urban Wise", pos: "center center" },
-];
-
-function OpeningSlideshow() {
-  const [current, setCurrent] = useState(0);
-  const [prev, setPrev] = useState<number | null>(null);
-
-  useEffect(() => {
-    const id = setInterval(() => {
-      setCurrent(c => {
-        setPrev(c);
-        return (c + 1) % OPENING_SLIDES.length;
-      });
-    }, 2500);
-    return () => clearInterval(id);
-  }, []);
-
-  return (
-    <div style={{ position: "relative", width: "100%", aspectRatio: "3/4", borderRadius: 4, overflow: "hidden", background: C.lilac }}>
-      {OPENING_SLIDES.map((slide, i) => (
-        <img
-          key={slide.src}
-          src={slide.src}
-          alt={slide.alt}
-          style={{
-            position: "absolute", inset: 0,
-            width: "100%", height: "100%", objectFit: "cover",
-            objectPosition: slide.pos,
-            opacity: i === current ? 1 : 0,
-            transition: i === current ? "opacity 1.4s ease" : (i === prev ? "opacity 1.4s ease" : "none"),
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
 function OpeningSection({ isMobile }: { isMobile: boolean }) {
   return (
     <Wrap>
       <section style={{
         padding: isMobile ? "56px 0 0" : "clamp(72px, 6.4vw, 120px) 0 0",
       }}>
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: isMobile ? "1fr" : "1fr 300px",
-          gap: isMobile ? 32 : "clamp(40px, 5vw, 72px)",
-          alignItems: "center",
-        }}>
-          <div style={{ textAlign: "right", order: isMobile ? 2 : 1 }}>
+        <div style={{ maxWidth: 720, margin: "0 auto" }}>
+          <div style={{ textAlign: "center" }}>
             {OPENING_PARAGRAPHS.map((t, i) => (
               <p key={i} style={{
                 margin: i === 0 ? 0 : "1em 0 0",
@@ -691,9 +734,6 @@ function OpeningSection({ isMobile }: { isMobile: boolean }) {
                 {t}
               </p>
             ))}
-          </div>
-          <div style={{ order: isMobile ? 1 : 2 }}>
-            <OpeningSlideshow />
           </div>
         </div>
       </section>
