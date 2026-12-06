@@ -540,22 +540,24 @@ const ABOUT_PARAGRAPHS = [
 
 const ABOUT_CLOSING = "שם הוא הכותרת של סיפור המותג שלכם. תוודאו שהיא מחזיקה אותו כמו שצריך.";
 
-// ─── Fixed top bar: the name logo pinned to the top-left corner ─────────────
+// ─── Fixed top bar: the full logo pinned to the top-left corner ─────────────
 // (the site navigation is hidden on /naming; same height as the nav)
+const BAR_H = { mobile: 58, desktop: 68 }; // tall enough for the tagline to read
+
 function TopBar({ isMobile }: { isMobile: boolean }) {
   return (
     <header style={{
       position: "fixed", top: 0, right: 0, left: 0, zIndex: 100,
-      height: isMobile ? 47 : 53, boxSizing: "border-box",
+      height: isMobile ? BAR_H.mobile : BAR_H.desktop, boxSizing: "border-box",
       padding: isMobile ? "0 1.25rem" : "0 2.5rem",
       display: "flex", alignItems: "center", justifyContent: "flex-end", // RTL: end = left
-      // Mobile: lilac bar (matches the cover); desktop keeps the cream bar
-      background: isMobile ? C.lilac : "rgba(252,247,244,0.97)",
-      borderBottom: isMobile ? "1px solid rgba(10,26,13,0.08)" : "1px solid var(--rule)",
+      // Lilac on every screen, so the bar and the cover read as one surface
+      background: C.lilac,
+      borderBottom: "1px solid rgba(10,26,13,0.08)",
     }}>
-      {/* The name, small, top-left (the tagline would be unreadable at this size) */}
-      <img src="/naming/logo-name.png" alt="Ilona Abramson" width={2363} height={191}
-        style={{ height: isMobile ? 13 : 15, width: "auto", display: "block", objectFit: "contain" }} />
+      {/* Full logo (name + tagline), top-left */}
+      <img src="/naming/logo-wordmark.png" alt="Ilona Abramson, Brand & Verbal Strategist" width={2363} height={419}
+        style={{ height: isMobile ? 32 : 40, width: "auto", display: "block", objectFit: "contain" }} />
     </header>
   );
 }
@@ -582,7 +584,7 @@ function LimeStroke({ delay, reduce }: { delay: number; reduce: boolean | null }
 
 function HeroSection({ isMobile }: { isMobile: boolean }) {
   const reduce = useReducedMotion();
-  const barH = isMobile ? 47 : 53;
+  const barH = isMobile ? BAR_H.mobile : BAR_H.desktop;
   const rise = (k: number) => ({
     initial: reduce ? false : { y: "110%" },
     animate: { y: 0 },
