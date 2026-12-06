@@ -1097,52 +1097,51 @@ function AboutSection({ isMobile }: { isMobile: boolean }) {
 
 function ThankYouSection({ isMobile }: { isMobile: boolean }) {
   return (
-    <section aria-labelledby="naming-thanks" style={{ background: C.lilac, marginTop: isMobile ? 80 : "clamp(96px, 8vw, 152px)" }}>
-      <Wrap>
-        <div style={{
-          padding: isMobile ? "56px 0 64px" : "clamp(64px, 6vw, 112px) 0",
-          display: "grid",
-          gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 1.2fr) minmax(0, 0.8fr)",
-          gap: isMobile ? 28 : "clamp(40px, 5vw, 96px)",
-          alignItems: "center",
-        }}>
-          {/* Text + CTA (RTL: right) */}
-          <div style={{ textAlign: "right", order: isMobile ? 2 : 1 }}>
-            <h2 id="naming-thanks" style={{
-              margin: 0, fontFamily: HE, fontWeight: 400,
-              fontSize: isMobile ? 24 : "clamp(28px, 3vw, 48px)",
-              lineHeight: 1.3, letterSpacing: "-0.015em", color: C.forest, textWrap: "balance",
-            }}>
-              <span style={{ display: "block" }}>עובדים על מותג חדש או ריברנדינג?</span>
-              <span style={{ display: "block" }}>דברו איתי כדי להתחיל נכון</span>
-            </h2>
-            <a href="mailto:abramsonilona@gmail.com" style={{
-              display: "inline-block", marginTop: isMobile ? 24 : 36,
-              fontFamily: HE, fontWeight: 500, fontSize: 15, color: C.lilac,
-              background: C.forest, textDecoration: "none",
-              borderRadius: 2, padding: "12px 30px", letterSpacing: "0.02em",
-            }}>שלחו לי הודעה</a>
-          </div>
-
-          {/* The heart, cut out: sits straight on the lilac (RTL: left) */}
-          <motion.img
+    <Wrap>
+      <section aria-labelledby="naming-thanks" style={{
+        padding: isMobile ? "80px 0 64px" : "clamp(96px, 8vw, 152px) 0 clamp(72px, 6vw, 112px)",
+        display: "grid",
+        gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
+        gap: isMobile ? 32 : "clamp(40px, 5vw, 80px)",
+        alignItems: "center",
+      }}>
+        {/* Visual */}
+        <motion.div
+          initial={{ opacity: 0, scale: 1.03 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          style={{ order: isMobile ? 1 : 2 }}
+        >
+          {/* Heart cut out of its white background (transparent WebP) */}
+          <img
             src="/naming/web/reverie-heart.webp"
             alt="Rêverie, ניימינג ומיתוג"
             width={880} height={806}
-            initial={{ opacity: 0, scale: 0.94, rotate: -4 }}
-            whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.9, ease: EASE }}
-            style={{
-              order: isMobile ? 1 : 2, display: "block", height: "auto",
-              width: isMobile ? "min(260px, 70%)" : "min(100%, 380px)",
-              justifySelf: isMobile ? "center" : "end",
-              filter: "drop-shadow(0 18px 28px rgba(60, 10, 40, 0.18))",
-            }}
+            // same visual size as the heart had inside its old white photo
+            style={{ width: "72%", height: "auto", display: "block", margin: "0 auto" }}
           />
+        </motion.div>
+
+        {/* Text + CTA */}
+        <div style={{ textAlign: "right", order: isMobile ? 2 : 1 }}>
+          <h2 id="naming-thanks" style={{
+            margin: 0, fontFamily: HE, fontWeight: 400,
+            fontSize: isMobile ? 18 : "clamp(19px, 1.5vw, 24px)",
+            lineHeight: 1.5, letterSpacing: "-0.005em", color: C.ink, textWrap: "balance",
+          }}>
+            <span style={{ display: "block" }}>עובדים על מותג חדש או ריברנדינג?</span>
+            <span style={{ display: "block" }}>דברו איתי כדי להתחיל נכון</span>
+          </h2>
+          <a href="mailto:abramsonilona@gmail.com" style={{
+            display: "inline-block", marginTop: isMobile ? 28 : 36,
+            fontFamily: HE, fontWeight: 500, fontSize: 14, color: C.lilac,
+            background: C.forest, textDecoration: "none",
+            borderRadius: 2, padding: "10px 28px", letterSpacing: "0.02em",
+          }}>שלחו לי הודעה</a>
         </div>
-      </Wrap>
-    </section>
+      </section>
+    </Wrap>
   );
 }
 
