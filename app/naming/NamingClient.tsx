@@ -955,6 +955,9 @@ function CaseStudies({ isMobile }: { isMobile: boolean }) {
         <div style={{ marginTop: isMobile ? 80 : "clamp(96px, 8.4vw, 160px)" }}>
           <h2 id="naming-cases" lang="en" style={{
             ...sectionHeading(isMobile, true),
+            // Same face as the hero sentence: Editor's Note Light Italic
+            fontFamily: NAMING_SERIF, fontStyle: "italic", fontWeight: 300, letterSpacing: "-0.01em",
+            padding: "0 0.06em", // room for the italic overhang
             paddingBottom: isMobile ? 16 : "clamp(16px, 1.4vw, 24px)",
             borderBottom: `2px solid ${C.ink}`,
           }}>
