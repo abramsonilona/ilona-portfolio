@@ -49,7 +49,7 @@ export default function Navigation() {
   const [scrolled, setScrolled]   = useState(false);
   const [menuOpen, setMenuOpen]   = useState(false);
 
-  if (pathname === "/naming") return null;
+  if (pathname === "/naming" || pathname?.startsWith("/preview")) return null;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
