@@ -1,0 +1,517 @@
+/* v3 builds on the Behind the Visible tokens and faces (btv.module.css) */
+.page {
+  --lavender: #e8d4ff;
+  --serif: "BtvJoules", Georgia, serif;
+  --voice: "BtvEditorNote", Georgia, serif;
+  --en: "BtvHelvetica", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --note-gap: clamp(16px, 2.2vw, 32px);
+}
+
+.coverStop {
+  display: inline-block;
+  width: 0.19em;
+  height: 0.19em;
+  margin-inline-start: 0.04em;
+  border-radius: 50%;
+  position: relative;
+  top: 0.015em;
+}
+.travel {
+  display: none;
+  position: absolute;
+  z-index: 40;
+  border-radius: 50%;
+  background: var(--lime);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0.14em 0.16em;
+  margin: -0.04em -0.14em -0.16em;
+}
+.mask > span {
+  display: block;
+}
+.qWide {
+  display: block;
+}
+.qNarrow {
+  display: none;
+}
+
+/* ════ the cover: a conceptual hero, ~70% of the first screen ═════ */
+
+.hero {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(560px, 72svh, 780px);
+  isolation: isolate;
+}
+
+/* five quiet lines: margins, quarters, axis */
+.grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.gridInner {
+  max-width: var(--max);
+  height: 100%;
+  margin-inline: auto;
+  padding-inline: var(--margin);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+.gridInner span {
+  position: relative;
+}
+.gridInner span::before,
+.gridInner span:last-child::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--gap) / -2);
+  border-left: 1px solid rgba(0, 38, 7, 0.085);
+}
+.gridInner span:first-child::before {
+  left: 0;
+}
+.gridInner span:last-child::after {
+  left: auto;
+  right: 0;
+}
+
+/* the composition sits on the 12-column grid; annotations take grid cells around it */
+.cover {
+  flex: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: var(--gap);
+  padding-block: clamp(8px, 2vh, 24px) clamp(40px, 7vh, 80px);
+}
+
+.title {
+  grid-column: 1 / -1;
+  grid-row: 2 / span 2;
+  justify-self: center;
+  text-align: center;
+  color: var(--ink);
+  font-weight: 400;
+  line-height: 0.88;
+  font-size: clamp(3.25rem, 9.6vw, 9.5rem);
+  letter-spacing: -0.02em;
+}
+.line1 {
+  font-family: var(--voice);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.025em;
+}
+.line2 {
+  white-space: nowrap;
+}
+.of {
+  font-family: var(--voice);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.upright {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* the lime circle from the opening, settled as the full stop */
+.stop {
+  display: inline-block;
+  width: 0.19em;
+  height: 0.19em;
+  margin-inline-start: 0.04em;
+  border-radius: 50%;
+  background: var(--lime);
+  vertical-align: baseline;
+  transform-origin: 50% 50%;
+  position: relative;
+  top: 0.015em;
+  z-index: 30;
+}
+
+/* ── annotations: the thinking, written in the margins ── */
+.note {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--en);
+  font-weight: 500;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.noteLead {
+  display: block;
+  width: clamp(24px, 3vw, 48px);
+  height: 1px;
+  background: var(--ink);
+  transform-origin: left center;
+}
+
+/* four positions, none mirrored: above-left, beside line 1 on the right,
+   beside line 2 on the left, below-right */
+.research {
+  grid-column: 7 / span 3; /* text starts on the left quarter line */
+  grid-row: 1;
+  align-self: end;
+  justify-self: start;
+  margin-bottom: var(--note-gap);
+  flex-direction: row-reverse; /* lead points right, toward the title */
+}
+.strategy {
+  grid-column: 1 / span 2;
+  grid-row: 2;
+  align-self: center;
+  justify-self: start; /* far right (RTL start) */
+}
+.strategy .noteLead {
+  transform-origin: right center;
+}
+.messaging {
+  grid-column: 11 / span 2;
+  grid-row: 3;
+  align-self: center;
+  justify-self: end; /* far left */
+  flex-direction: row-reverse;
+}
+.language {
+  grid-column: 1 / span 3; /* starts on the right quarter line */
+  grid-row: 4;
+  align-self: start;
+  justify-self: end;
+  margin-top: var(--note-gap);
+}
+.language .noteLead {
+  transform-origin: right center;
+}
+/* in LTR flex, row-reverse puts the lead after the text */
+.research .noteLead,
+.messaging .noteLead {
+  transform-origin: left center;
+}
+
+/* ── intro layers cover the full first screen, not just the hero ── */
+.coverLayer,
+.under {
+  inset: auto !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 100svh;
+}
+.terms span {
+  display: block;
+}
+.term > span {
+  display: inline-block !important;
+  transform-origin: 0 0;
+}
+
+/* ════ chapter one: the proposition, on lavender ═════════════════ */
+
+.chapter {
+  position: relative;
+  z-index: 1;
+  background: var(--lavender);
+  color: var(--ink);
+}
+.chapterGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  padding-block: clamp(56px, 8vh, 96px) clamp(72px, 11vh, 128px);
+}
+.prop {
+  grid-column: 1 / span 9;
+  font-weight: 400;
+  color: inherit;
+}
+.premise {
+  display: block;
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+  line-height: 1.25;
+}
+.question {
+  display: block;
+  margin-top: clamp(10px, 1.4vh, 18px);
+  font-size: clamp(2.5rem, 5.1vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.support {
+  grid-column: 1 / span 5;
+  margin-top: clamp(28px, 4vh, 44px);
+  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+  line-height: 1.6;
+  color: rgba(0, 38, 7, 0.84);
+  text-wrap: pretty;
+}
+.ctas {
+  grid-column: 1 / span 6;
+  margin-top: clamp(28px, 4vh, 44px);
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+/* ── the Signature Dot CTA ────────────────────────────── */
+.talk {
+  --h: 44px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--h);
+  padding-left: 20px; /* room the capsule grows into; the text never moves */
+  padding-right: var(--h);
+  gap: 0;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--en);
+  font-weight: 500;
+  font-size: 1rem;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+.talkBg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--lime);
+  /* at rest the lime is clipped to the circle on the right */
+  clip-path: inset(0 0 0 calc(100% - var(--h)) round 999px);
+  transition: clip-path 360ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.talkLabel {
+  padding-right: 12px;
+}
+.talkIcon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--h);
+  height: var(--h);
+  display: grid;
+  place-items: center;
+}
+.talkIcon svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  transition: transform 360ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+@media (hover: hover) {
+  .talk:hover .talkBg {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+  .talk:hover .talkIcon svg {
+    transform: translate(1.5px, -1.5px);
+  }
+}
+.talk:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+.talk:focus-visible .talkBg {
+  clip-path: inset(0 0 0 0 round 999px);
+}
+.talk:active .talkBg {
+  background: #d2f24a;
+}
+
+.work {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--en);
+  font-weight: 500;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+.workLabel {
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 100% 1px;
+  padding-bottom: 3px;
+  transition: background-size 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work svg {
+  width: 10px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: square;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .work:hover .workLabel {
+    background-size: 100% 2px;
+  }
+  .work:hover svg {
+    transform: translateY(3px);
+  }
+}
+.work:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.after {
+  height: 30vh;
+}
+
+/* ── intro start states (armed before first paint) ── */
+:global(html[data-intro]) .page [data-a="titleLine"],
+:global(html[data-intro]) .page [data-a="chapterLine"] {
+  transform: translateY(130%);
+}
+:global(html[data-intro]) .page [data-a="noteText"] {
+  opacity: 0;
+}
+:global(html[data-intro]) .page [data-a="noteLead"] {
+  transform: scaleX(0);
+}
+:global(html[data-intro]) .page [data-a="stop"] {
+  opacity: 0;
+}
+:global(html[data-intro]) .page .travel {
+  display: block;
+}
+:global(html[data-intro]) .page [data-a="chapter"] {
+  clip-path: inset(100% 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talkBg,
+  .talkIcon svg,
+  .workLabel,
+  .work svg {
+    transition: none;
+  }
+}
+
+/* ════ mobile — composed for the phone, not shrunk ═══════════════ */
+@media (max-width: 640px) {
+  .page {
+    --note-gap: 18px;
+  }
+  .gridInner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gridInner span:nth-child(n + 3) {
+    display: none;
+  }
+  .gridInner span:nth-child(2)::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    border-left: 1px solid rgba(0, 38, 7, 0.085);
+  }
+  .hero {
+    min-height: 0;
+  }
+  .cover {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto;
+    padding-block: 36px 44px;
+    row-gap: 0;
+  }
+  .title {
+    grid-row: 2 / span 2;
+    font-size: clamp(2.875rem, 14.4vw, 4rem);
+    line-height: 0.9;
+  }
+  .note {
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+  }
+  .noteLead {
+    width: 18px;
+  }
+  /* on the phone the notes pair up above and below the title, offset not mirrored */
+  .research {
+    grid-column: 3 / span 2;
+    grid-row: 1;
+    justify-self: end;
+    margin-bottom: 22px;
+  }
+  .strategy {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+    align-self: start;
+    justify-self: start;
+    margin-bottom: 22px;
+  }
+  .messaging {
+    grid-column: 3 / span 2;
+    grid-row: 4;
+    align-self: start;
+    justify-self: end;
+    margin-top: 22px;
+  }
+  .language {
+    grid-column: 1 / span 2;
+    grid-row: 4;
+    justify-self: start;
+    margin-top: 40px;
+  }
+
+  .chapterGrid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 44px 64px;
+  }
+  .prop,
+  .support,
+  .ctas {
+    grid-column: 1;
+  }
+  .question {
+    font-size: clamp(2.25rem, 11.2vw, 3rem);
+    line-height: 1.04;
+  }
+  .qWide {
+    display: none;
+  }
+  .qNarrow {
+    display: block;
+  }
+  .ctas {
+    gap: 28px;
+  }
+}

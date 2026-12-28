@@ -335,7 +335,7 @@ const NAV = [
   { label: "About", href: undefined },
 ] as const;
 
-function SiteHeader() {
+export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
