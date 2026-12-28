@@ -335,7 +335,7 @@ const NAV = [
   { label: "About", href: undefined },
 ] as const;
 
-export function SiteHeader() {
+export function SiteHeader({ hrefs }: { hrefs?: Partial<Record<string, string>> } = {}) {
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -380,9 +380,15 @@ export function SiteHeader() {
           <ul>
             {NAV.map((n) => (
               <li key={n.label}>
-                <span className={s.navItem} aria-disabled="true">
-                  {n.label}
-                </span>
+                {hrefs?.[n.label] ? (
+                  <a href={hrefs[n.label]} className={s.navItem}>
+                    {n.label}
+                  </a>
+                ) : (
+                  <span className={s.navItem} aria-disabled="true">
+                    {n.label}
+                  </span>
+                )}
               </li>
             ))}
             <li>
@@ -428,7 +434,13 @@ export function SiteHeader() {
         <ul className={s.menuList} lang="en" dir="ltr">
           {NAV.map((n) => (
             <li key={n.label}>
-              <span aria-disabled="true">{n.label}</span>
+              {hrefs?.[n.label] ? (
+                <a href={hrefs[n.label]} onClick={() => setOpen(false)} className={s.menuQuiet}>
+                  {n.label}
+                </a>
+              ) : (
+                <span aria-disabled="true">{n.label}</span>
+              )}
             </li>
           ))}
           <li>
