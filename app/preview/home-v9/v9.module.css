@@ -1,0 +1,771 @@
+/* ═══════════════════════════════════════════════════════════════
+   V9 — from Ilona's own sketch.
+   One 12-column grid with bleed lines; sections take different widths and sides,
+   and the coloured fields hand the reader from one to the next.
+   In RTL, line 1 is the right edge of the viewport and line -1 the left.
+   ═══════════════════════════════════════════════════════════════ */
+
+.page {
+  --m: clamp(20px, 5.625vw, 108px);
+  --g: clamp(14px, 1.7vw, 28px);
+  --warm: #fcf7f4;
+  --lav: #e8d4ff;
+  --purple: #a173ea;
+  overflow-x: clip;
+}
+.grid {
+  display: grid;
+  grid-template-columns: calc(var(--m) - var(--g)) repeat(12, minmax(0, 1fr)) calc(var(--m) - var(--g));
+  column-gap: var(--g);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.voice {
+  font-family: var(--voice);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+}
+.serifB {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.stop {
+  display: inline-block;
+  width: 0.19em;
+  height: 0.19em;
+  margin-inline-start: 0.05em;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 1px rgba(0, 38, 7, 0.18);
+}
+.enHead {
+  font-family: var(--en);
+  font-weight: 300;
+  font-size: clamp(30px, 3.4vw, 54px);
+  line-height: 1;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  text-align: right;
+}
+
+/* ── 1 · hero: a warm field from the left edge; the Hebrew leads, centred, and resolves into the brand line ── */
+.heroSec {
+  position: relative;
+  padding-bottom: 0;
+}
+.heroField {
+  grid-column: 2 / -1;
+  position: relative;
+  margin-top: clamp(20px, 3vh, 40px);
+  background: var(--warm);
+  padding: clamp(56px, 7vw, 112px) var(--m) clamp(72px, 7vw, 108px) clamp(24px, 4vw, 72px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.heroHead {
+  margin: 0;
+  font-weight: 400;
+  color: var(--ink);
+  font-size: clamp(36px, 5vw, 76px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.heroL1,
+.heroL2 {
+  display: block;
+}
+.heroL2 {
+  font-weight: 700;
+}
+.heroSup {
+  margin-top: clamp(24px, 2.6vw, 40px);
+  max-width: 46em;
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.7;
+  color: var(--body);
+}
+.callIt {
+  display: inline-block;
+  margin-top: 0.5em;
+  color: var(--ink);
+  font-weight: 700;
+}
+.heroBrand {
+  margin-top: 6px;
+  font-size: clamp(40px, 4.6vw, 72px);
+  line-height: 1.05;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.heroCtas {
+  margin-top: clamp(32px, 3vw, 48px);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  direction: rtl;
+}
+.heroArrow {
+  position: absolute;
+  bottom: calc(-1 * clamp(70px, 7vw, 110px));
+  left: 50%;
+  width: 24px;
+  height: clamp(110px, 10vw, 150px);
+  transform: translateX(-50%);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── 2A · pain points: a descending staircase of four questions ── */
+.painSec {
+  padding-top: clamp(96px, 9vw, 150px);
+  padding-bottom: clamp(56px, 5vw, 88px);
+}
+.painLead {
+  grid-column: 2 / span 6;
+  margin: 0;
+  font-size: clamp(34px, 3.4vw, 54px);
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--ink);
+}
+.painList {
+  grid-column: 2 / -2;
+  list-style: none;
+  margin: clamp(28px, 3vw, 48px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--g);
+  row-gap: clamp(26px, 2.6vw, 42px);
+}
+.painQ {
+  font-size: clamp(22px, 2.15vw, 34px);
+  line-height: 1.34;
+  letter-spacing: -0.01em;
+  color: var(--body);
+  text-wrap: balance;
+}
+.painQ strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.q0 {
+  grid-column: 1 / span 7;
+}
+.q1 {
+  grid-column: 2 / span 7;
+}
+.q2 {
+  grid-column: 4 / span 7;
+}
+.q3 {
+  grid-column: 5 / span 8;
+}
+
+/* ── 2B · sequential: one question in focus at a time, the lead-in held beside them ── */
+.painB {
+  padding-bottom: 0;
+}
+.painBLeadCol {
+  grid-column: 2 / span 4;
+  position: relative;
+}
+.painBLead {
+  position: sticky;
+  top: 38vh;
+}
+.painBList {
+  grid-column: 6 / -2;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.painBQ {
+  min-height: 44vh;
+  display: flex;
+  align-items: center;
+  font-size: clamp(26px, 2.8vw, 44px);
+  line-height: 1.26;
+  letter-spacing: -0.012em;
+  color: var(--body);
+  opacity: 0.28;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  text-wrap: balance;
+}
+.painBQ strong {
+  color: var(--ink);
+  font-weight: 700;
+  display: contents;
+}
+.painBQ[data-on] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .painBQ {
+    opacity: 1;
+    transition: none;
+    min-height: 0;
+    padding-block: 28px;
+  }
+  .painBLead {
+    position: static;
+  }
+}
+
+/* ── 3 · the realization: a deep-green field from the right edge, her loop as the full stop ── */
+.realSec {
+  position: relative;
+  z-index: 1;
+}
+.realField {
+  grid-column: 1 / 12;
+  position: relative;
+  background: var(--ink);
+  color: var(--warm);
+  padding: clamp(64px, 6.5vw, 112px) calc(var(--m) + var(--g)) clamp(96px, 9vw, 150px) clamp(120px, 14vw, 240px);
+}
+.realText {
+  font-size: clamp(32px, 4.2vw, 66px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--warm) !important;
+  max-width: 17em;
+  text-wrap: balance;
+}
+.realKey {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--lime);
+}
+.realDoodle {
+  position: absolute;
+  left: clamp(28px, 4vw, 72px);
+  bottom: clamp(40px, 4vw, 64px);
+  width: clamp(64px, 7vw, 116px);
+  height: auto;
+}
+
+/* ── 4 · introduction: a lavender field offset to the left, overlapping the green; the portrait steps out of it ── */
+.introSec {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(-1 * clamp(48px, 5vw, 84px));
+}
+.introField {
+  grid-column: 3 / 12;
+  grid-row: 1;
+  background: var(--lav);
+  padding: clamp(48px, 5vw, 80px) clamp(32px, 4vw, 72px) clamp(52px, 5vw, 84px) clamp(200px, 22vw, 360px);
+}
+.introLead {
+  margin: 0;
+  font-size: clamp(26px, 2.5vw, 40px);
+  line-height: 1.22;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  max-width: 18em;
+}
+.introBody {
+  margin-top: 18px;
+  font-size: clamp(18px, 1.45vw, 22px);
+  line-height: 1.66;
+  color: var(--ink) !important;
+  max-width: 30em;
+}
+.portrait {
+  grid-column: 10 / span 3;
+  grid-row: 1;
+  align-self: end;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  margin-bottom: calc(-1 * clamp(40px, 4vw, 72px));
+  position: relative;
+  z-index: 1;
+}
+
+/* ── 5 · selected work: three unequal columns, staggered; the question above the credits ── */
+.workSec {
+  padding-top: clamp(120px, 11vw, 190px);
+}
+.workSec .enHead {
+  grid-column: 2 / span 9;
+  margin-bottom: clamp(40px, 4vw, 64px);
+}
+.proj {
+  display: flex;
+  flex-direction: column;
+}
+.pMyjool {
+  grid-column: 2 / span 5;
+}
+.pShapira {
+  grid-column: 8 / span 3;
+  margin-top: clamp(80px, 9vw, 150px);
+}
+.pSea {
+  grid-column: 11 / span 3;
+  margin-top: clamp(24px, 3vw, 48px);
+}
+.pFig {
+  margin: 0;
+  overflow: hidden;
+  background: #efe8e1;
+}
+.pFig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pMyjool .pFig {
+  aspect-ratio: 4 / 5;
+}
+.pMyjool .pFig img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% 50%;
+}
+.seaPanel {
+  background: var(--warm);
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(22px, 2vw, 32px);
+}
+.seaQ {
+  font-size: clamp(22px, 1.9vw, 30px);
+  line-height: 1.26;
+  font-weight: 700;
+  color: var(--ink) !important;
+  text-wrap: balance;
+}
+.pCap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 18px;
+}
+.pMeta {
+  font-family: var(--en);
+  font-weight: 300;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted) !important;
+}
+.pName {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(26px, 2.2vw, 36px);
+  line-height: 1.05;
+  color: var(--ink);
+}
+.pName:lang(he) {
+  font-family: inherit;
+  font-weight: 700;
+}
+.pQ {
+  margin-top: 10px;
+  font-size: clamp(19px, 1.6vw, 25px);
+  line-height: 1.32;
+  color: var(--ink) !important;
+  text-wrap: balance;
+}
+.pCredits {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--body) !important;
+}
+.pCredits b {
+  color: var(--ink);
+}
+.pCap > a,
+.pCap > span {
+  margin-top: 16px;
+}
+.allProjects {
+  grid-column: 2 / -2;
+  margin-top: clamp(40px, 4vw, 64px);
+  text-align: left;
+}
+.pendingLink {
+  font-family: var(--en);
+  font-size: 16px;
+  border-bottom: 1.5px dashed rgba(0, 38, 7, 0.45);
+  padding-bottom: 4px;
+  color: var(--ink);
+}
+
+/* ── 6 · services: the 2×2 from the sketch, bleeding to the left edge ── */
+.svcSec {
+  padding-top: clamp(110px, 10vw, 170px);
+}
+.svcHead {
+  grid-column: 4 / -2;
+  text-align: left;
+  margin-bottom: clamp(24px, 2.4vw, 40px);
+}
+.svcGrid {
+  grid-column: 4 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.svc {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 1.6vw, 26px);
+  padding: clamp(28px, 2.8vw, 44px) clamp(28px, 2.8vw, 48px) clamp(30px, 3vw, 48px);
+  min-height: clamp(250px, 20vw, 320px);
+}
+.s_understand {
+  background: var(--warm);
+}
+.s_express {
+  background: var(--lav);
+}
+.s_enable {
+  background: var(--ink);
+  color: var(--warm);
+}
+.s_guide {
+  background: var(--lime);
+}
+.svcEn {
+  font-family: var(--en);
+  font-weight: 300;
+  font-size: clamp(40px, 4vw, 66px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-align: left;
+  color: inherit !important;
+}
+.svcText {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.svcHe {
+  margin: 0;
+  font-size: clamp(21px, 1.7vw, 27px);
+  line-height: 1.25;
+  font-weight: 700;
+  color: inherit;
+}
+.svcBody {
+  margin-top: 8px;
+  font-size: clamp(16px, 1.15vw, 17.5px);
+  line-height: 1.6;
+  color: inherit !important;
+  opacity: 0.88;
+  max-width: 32em;
+}
+.svcLinks {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 18px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 22px;
+  font-family: var(--en);
+  font-size: 15px;
+}
+.svcLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+.svcLink svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+.s_enable .svcLink svg {
+  stroke: var(--lime);
+}
+
+/* ── 8 · let's talk ── */
+.contactSec {
+  padding-top: clamp(96px, 9vw, 150px);
+}
+.contactHead {
+  grid-column: 2 / span 5;
+}
+.enKicker {
+  font-family: var(--en);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--muted) !important;
+}
+.contactTitle {
+  margin: 14px 0 0;
+  font-size: clamp(32px, 3.3vw, 52px);
+  line-height: 1.12;
+  font-weight: 700;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.contactSub {
+  margin-top: 14px;
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: 1.6;
+  color: var(--body);
+}
+.form {
+  grid-column: 8 / -2;
+}
+
+/* ── tablet ── */
+@media (max-width: 1024px) {
+  .pMyjool {
+    grid-column: 2 / span 7;
+  }
+  .pShapira {
+    grid-column: 9 / span 5;
+  }
+  .pSea {
+    grid-column: 4 / span 7;
+    margin-top: 64px;
+  }
+  .seaPanel {
+    aspect-ratio: auto;
+    min-height: 240px;
+  }
+  .svcGrid {
+    grid-column: 2 / -1;
+  }
+  .contactHead,
+  .form {
+    grid-column: 2 / -2;
+  }
+  .form {
+    margin-top: 40px;
+  }
+}
+
+/* ── mobile: one reading line; fields alternate edges so the page still steps ── */
+@media (max-width: 640px) {
+  .heroField {
+    grid-column: 1 / -1;
+    padding: 48px 22px 76px;
+  }
+  .heroHead {
+    font-size: clamp(30px, 8.4vw, 36px);
+  }
+  .heroSup {
+    font-size: 17px;
+  }
+  .brD {
+    display: none;
+  }
+  .heroBrand {
+    font-size: clamp(30px, 9.4vw, 40px);
+    white-space: normal;
+  }
+  .heroCtas {
+    gap: 26px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .painSec {
+    padding-top: 104px;
+  }
+  .painLead {
+    grid-column: 2 / -2;
+  }
+  .painList {
+    display: flex;
+    flex-direction: column;
+    row-gap: 26px;
+  }
+  .painQ {
+    font-size: 22px;
+  }
+  .q1 {
+    margin-inline-start: 6%;
+  }
+  .q2 {
+    margin-inline-start: 12%;
+  }
+  .q3 {
+    margin-inline-start: 18%;
+  }
+  .painBLeadCol,
+  .painBList {
+    grid-column: 2 / -2;
+  }
+  .painBLead {
+    top: 72px;
+    background: var(--canvas);
+    padding-block: 12px;
+    z-index: 1;
+  }
+  .painBQ {
+    min-height: 40vh;
+    font-size: 26px;
+  }
+  .realField {
+    grid-column: 1 / -2;
+    padding: 56px 22px 108px 30px;
+  }
+  .realText {
+    font-size: 30px;
+  }
+  .realDoodle {
+    width: 64px;
+    left: 24px;
+    bottom: 28px;
+  }
+  .introSec {
+    margin-top: -40px;
+  }
+  .introField {
+    grid-column: 3 / -1;
+    padding: 44px 22px 40px 22px;
+  }
+  .portrait {
+    grid-column: 2 / span 5;
+    grid-row: 2;
+    margin: -28px 0 0;
+    align-self: start;
+  }
+  .introLead {
+    font-size: 25px;
+  }
+  .introBody {
+    font-size: 17.5px;
+  }
+  .workSec {
+    padding-top: 104px;
+  }
+  .workSec .enHead,
+  .pMyjool,
+  .pShapira,
+  .pSea,
+  .allProjects {
+    grid-column: 2 / -2;
+  }
+  .pShapira {
+    margin-top: 56px;
+    width: 78%;
+    margin-inline-start: auto;
+  }
+  .pSea {
+    margin-top: 56px;
+  }
+  .pMyjool .pFig {
+    aspect-ratio: 4 / 4.4;
+  }
+  .svcHead {
+    grid-column: 2 / -2;
+  }
+  .svcGrid {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svc {
+    min-height: 0;
+    padding: 30px 22px 32px;
+  }
+  .svcEn {
+    font-size: 40px;
+  }
+}
+
+/* ── review pass 1 ── */
+.qA,
+.qB {
+  display: block;
+}
+.painQ {
+  text-wrap: pretty;
+  font-size: clamp(24px, 2.3vw, 36px);
+}
+.q0 { grid-column: 1 / span 8; }
+.q1 { grid-column: 2 / span 8; }
+.q2 { grid-column: 4 / span 8; }
+.q3 { grid-column: 5 / span 8; }
+.introField {
+  grid-column: 3 / 13;
+}
+.portrait {
+  grid-column: 11 / span 3;
+}
+.pMyjool { grid-column: 2 / span 6; }
+.pShapira { grid-column: 9 / span 3; }
+.pSea { grid-column: 12 / span 2; }
+.pShapira .pFig { aspect-ratio: auto; }
+.seaPanel {
+  background: var(--purple);
+  aspect-ratio: 3 / 4.2;
+}
+.seaQ {
+  font-size: clamp(22px, 2vw, 32px);
+}
+.s_understand {
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+@media (max-width: 1024px) {
+  .pMyjool { grid-column: 2 / span 7; }
+  .pShapira { grid-column: 9 / span 5; }
+  .pSea { grid-column: 4 / span 7; }
+}
+@media (max-width: 640px) {
+  .introField { grid-column: 3 / -1; }
+  .portrait { grid-column: 2 / span 5; }
+  .pMyjool, .pShapira, .pSea { grid-column: 2 / -2; }
+  .q0, .q1, .q2, .q3 { grid-column: auto; }
+  .painQ { font-size: 22px; }
+}
+/* ── review pass 2: MyJool leads on the right; Shapira and Sea Valiant stack on the left in two different shapes ── */
+.workSec .enHead { grid-row: 1; }
+.pMyjool { grid-column: 2 / span 6; grid-row: 2 / span 2; }
+.pShapira { grid-column: 9 / span 5; grid-row: 2; margin-top: clamp(40px, 5vw, 90px); }
+.pSea { grid-column: 9 / span 5; grid-row: 3; margin-top: clamp(56px, 5vw, 88px); }
+.pSea .seaPanel { aspect-ratio: auto; min-height: 0; padding: clamp(28px, 3vw, 48px); }
+.pSea .seaQ { font-size: clamp(24px, 2.3vw, 36px); max-width: 15em; }
+.allProjects { grid-row: 4; }
+@media (max-width: 1024px) {
+  .pMyjool, .pShapira, .pSea { grid-row: auto; }
+}
+@media (max-width: 640px) {
+  .pMyjool, .pShapira, .pSea { grid-column: 2 / -2; grid-row: auto; }
+}
+@media (max-width: 640px) {
+  .heroHead { font-size: clamp(26px, 7.2vw, 30px); }
+  .q1, .q2, .q3 { margin-inline-start: 0; }
+  .painList { row-gap: 22px; }
+}
+.painBQ { opacity: 0.52; } /* stays above 3:1 for large text when out of focus */
+.painBQ[data-on] { opacity: 1; }
+/* out of focus by colour, not opacity, so every question keeps ≥4.5:1 */
+.painBQ { opacity: 1 !important; color: #6b726b; transition: color 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+.painBQ strong { color: #6b726b; transition: color 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+.painBQ[data-on] { color: var(--body); }
+.painBQ[data-on] strong { color: var(--ink); }
+/* the site's global body overflow rule makes sticky inert, so the lead-in simply heads the column */
+.painBLead { position: static !important; }
