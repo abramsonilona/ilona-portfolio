@@ -715,26 +715,26 @@
   }
 }
 
-/* ═══ fields B — anchored: each surface runs off its own edge across ~80% of the page,
-   and the two meet on one horizontal line, a step, not a pile ═══ */
-.anchored .perspField {
-  grid-column: 4 / -1;
-  padding-bottom: clamp(72px, 6.4vw, 116px);
+/* ═══ fields B — anchored, on desktop and tablet only: each surface runs off its own edge across
+   ~80% of the page, and the two meet on one line. On a phone the floating cards (A) read better,
+   so B stops at 641px and the phone keeps the overlapping cards. ═══ */
+@media (min-width: 641px) {
+  .anchored .perspField {
+    grid-column: 4 / -1;
+    padding-bottom: clamp(72px, 6.4vw, 116px);
+  }
+  .anchored .intro {
+    margin-top: 0;
+  }
+  .anchored .introField {
+    grid-column: 1 / 12;
+    padding-left: clamp(330px, 33vw, 560px);
+  }
+  .anchored .portrait {
+    grid-column: 9 / 14;
+  }
 }
-.anchored .intro {
-  margin-top: 0;
-}
-.anchored .introField {
-  grid-column: 1 / 12;
-  padding-left: clamp(150px, 15vw, 270px);
-}
-.anchored .portrait {
-  grid-column: 9 / 14;
-}
-.anchored .introField {
-  padding-left: clamp(330px, 33vw, 560px);
-}
-@media (max-width: 1024px) {
+@media (min-width: 641px) and (max-width: 1024px) {
   .anchored .perspField {
     grid-column: 2 / -1;
   }
@@ -744,17 +744,5 @@
   }
   .anchored .portrait {
     grid-column: 6 / -1;
-  }
-}
-@media (max-width: 640px) {
-  .anchored .perspField {
-    grid-column: 2 / -1;
-  }
-  .anchored .introField {
-    grid-column: 1 / -2;
-    padding: 44px calc(var(--m) + var(--g)) 140px 22px;
-  }
-  .anchored .portrait {
-    grid-column: 4 / -1;
   }
 }
