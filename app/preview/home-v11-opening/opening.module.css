@@ -292,6 +292,18 @@
   font-weight: 700;
   color: var(--ink);
 }
+.painLead {
+  position: relative;
+}
+/* the brand scribble trailing off the lead, like a pen that kept going */
+.painScribble {
+  display: inline-block;
+  height: 1.5em;
+  width: auto;
+  margin-inline-start: 0.35em;
+  vertical-align: -0.42em;
+  rotate: -14deg;
+}
 .dots {
   display: inline-flex;
   gap: 0.13em;

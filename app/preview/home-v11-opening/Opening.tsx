@@ -84,6 +84,7 @@ export default function Opening() {
               <i />
               <i />
             </span>
+            <img src="/preview-v11/scribble-green.svg" alt="" width={392} height={460} className={s.painScribble} aria-hidden="true" />
           </h2>
           <ul className={s.painList}>
             {PAINS.map(([a, b], i) => (
