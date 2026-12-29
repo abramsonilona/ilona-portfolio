@@ -1,0 +1,748 @@
+/* ═══════════════════════════════════════════════════════════════
+   V11 · the opening only — Hero → pain points → strategic perspective → introduction.
+   The hero is centred and still; below it the page walks right → left → right,
+   with the pauses between moments doing as much work as the moments themselves.
+   Grid: 14 tracks (two margins + 12 columns); RTL, so line 1 is the right edge.
+   ═══════════════════════════════════════════════════════════════ */
+
+.page {
+  --m: clamp(20px, 5.625vw, 108px);
+  --g: clamp(14px, 1.7vw, 28px);
+  --warm: #fcf7f4;
+  --lav: #e8d4ff;
+  --purple: #a173ea;
+  --gy: #5f675f;
+  --settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --note-gap: clamp(16px, 2.2vw, 32px);
+  /* the pause between moments: long, and never the same twice */
+  --pause-1: clamp(110px, 10vw, 180px);
+  --pause-2: clamp(128px, 12.75vw, 240px);
+  --pause-3: clamp(130px, 12vw, 220px);
+  background: #fdfdfb;
+  overflow-x: clip;
+  caret-color: var(--ink);
+}
+.page ::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+.grid {
+  display: grid;
+  grid-template-columns: calc(var(--m) - var(--g)) repeat(12, minmax(0, 1fr)) calc(var(--m) - var(--g));
+  column-gap: var(--g);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.of {
+  font-family: var(--voice);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.upright {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.stop,
+.stopSm {
+  display: inline-block;
+  width: 0.19em;
+  height: 0.19em;
+  margin-inline-start: 0.04em;
+  border-radius: 50%;
+  background: var(--lime);
+  position: relative;
+  top: 0.015em;
+}
+.stopSm {
+  width: 0.42em;
+  height: 0.42em;
+  top: 0;
+  box-shadow: 0 0 0 1px rgba(0, 38, 7, 0.3); /* lime on lavender needs a hairline to hold */
+}
+
+/* ═══ 1 · hero ═══ */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+/* the original composition: the title on the axis, five terms in an irregular ring around it */
+.cover {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: var(--g);
+  padding: clamp(40px, 7vh, 96px) var(--m) clamp(28px, 4vh, 48px);
+  flex: 1 0 auto;
+}
+.title {
+  grid-column: 1 / -1;
+  grid-row: 2 / span 2;
+  justify-self: center;
+  text-align: center;
+  color: var(--ink);
+  font-weight: 400;
+  line-height: 0.9;
+  font-size: clamp(3rem, 7.6vw, 7.25rem);
+  letter-spacing: -0.02em;
+}
+.title > span {
+  display: block;
+}
+.line1 {
+  font-family: var(--voice);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.025em;
+}
+.line2 {
+  white-space: nowrap;
+}
+.note {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--en);
+  font-weight: 500;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.noteLead {
+  display: block;
+  width: clamp(24px, 3vw, 48px);
+  height: 1px;
+  background: var(--ink);
+}
+.research {
+  grid-column: 7 / span 3;
+  grid-row: 1;
+  align-self: end;
+  justify-self: end;
+  margin-bottom: calc(var(--note-gap) * 1.6);
+  flex-direction: row-reverse;
+}
+.strategy {
+  grid-column: 1 / span 3;
+  grid-row: 1;
+  align-self: end;
+  justify-self: end;
+  margin-bottom: calc(var(--note-gap) * 0.55);
+}
+.messaging {
+  grid-column: 11 / span 2;
+  grid-row: 2;
+  align-self: center;
+  justify-self: end;
+  flex-direction: row-reverse;
+}
+.positioning {
+  grid-column: 1 / span 2;
+  grid-row: 3;
+  align-self: center;
+  justify-self: start;
+}
+.language {
+  grid-column: 7 / span 3;
+  grid-row: 4;
+  align-self: start;
+  justify-self: start;
+  margin-top: calc(var(--note-gap) * 1.2);
+  flex-direction: row-reverse;
+}
+
+/* the argument: two lines, the second carrying the weight */
+.argument {
+  padding: 0 var(--m) clamp(64px, 10vh, 120px);
+  text-align: center;
+}
+.argHead {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 400;
+}
+.argA,
+.argB {
+  display: block;
+  font-size: clamp(24px, 2.5vw, 38px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.argB {
+  font-weight: 700;
+  font-size: clamp(26px, 2.75vw, 42px);
+}
+
+/* ── buttons: real buttons, the Signature Dot still inside them ── */
+.ctas {
+  margin-top: clamp(32px, 4.4vh, 52px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 16px;
+}
+.btn {
+  --h: 54px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: var(--h);
+  padding-inline: 26px 8px; /* logical, so the Hebrew button mirrors */
+  border-radius: 999px;
+  font-family: var(--en);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 260ms var(--settle),
+    color 260ms var(--settle),
+    border-color 260ms var(--settle);
+}
+.btn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: square;
+  transition: transform 320ms var(--settle);
+}
+/* primary: solid lime, the dot turned ink so it still reads as the signature */
+.btnPrimary {
+  background: var(--lime);
+}
+.btnDot {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--lime);
+  transition: transform 320ms var(--settle);
+}
+/* secondary: a quiet outline; its dot is a ring that fills on hover */
+.btnSecondary {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  background: transparent;
+}
+.btnRing {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--lime);
+  color: var(--ink);
+  transition: transform 320ms var(--settle);
+}
+@media (hover: hover) {
+  .btnPrimary:hover .btnDot {
+    transform: scale(1.08);
+  }
+  .btnPrimary:hover svg {
+    transform: translate(1.5px, -1.5px);
+  }
+  .btnSecondary:hover .btnRing {
+    transform: scale(1.08);
+  }
+  .btnSecondary:hover {
+    background: rgba(0, 38, 7, 0.04);
+  }
+  .btnSecondary:hover svg {
+    transform: translateY(2px);
+  }
+}
+.btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.btnPrimary:active {
+  background: #d2f24a;
+}
+.btnPending {
+  opacity: 0.72;
+  cursor: default;
+}
+
+/* ═══ 2 · pain points — four questions, one breath each, straight after the lead ═══ */
+.pains {
+  padding-top: var(--pause-1);
+}
+.painLead {
+  margin: 0;
+  font-size: clamp(30px, 3.2vw, 52px);
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--ink);
+}
+.painBox {
+  grid-column: 2 / span 9;
+  position: relative;
+  isolation: isolate;
+}
+/* the scribble sits behind the words, large and off-centre toward the open side */
+.painScribble {
+  position: absolute;
+  z-index: -1;
+  height: 118%;
+  width: auto;
+  top: 50%;
+  left: -13%;
+  translate: 0 -50%;
+  rotate: -12deg;
+  opacity: 0.45;
+  pointer-events: none;
+}
+.dots {
+  display: inline-flex;
+  gap: 0.13em;
+  margin-inline-start: 0.06em;
+}
+.dots i {
+  width: 0.19em;
+  height: 0.19em;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 1px rgba(0, 38, 7, 0.22);
+}
+.painList {
+  list-style: none;
+  margin: clamp(20px, 2vw, 32px) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 2vw, 32px);
+}
+/* one sentence per question: the setup quiet, the sting bold */
+.pq {
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.5;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.pqA {
+  color: var(--body);
+}
+.pqB {
+  font-weight: 700;
+  font-size: clamp(24px, 2.15vw, 31px);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+/* ═══ 3 · strategic perspective — lower, leftward, deep green ═══ */
+.persp {
+  padding-top: var(--pause-2);
+  position: relative;
+  z-index: 1;
+}
+.perspField {
+  grid-column: 6 / -1;
+  background: var(--ink);
+  color: var(--warm);
+  padding: clamp(56px, 5.4vw, 100px) clamp(36px, 4.4vw, 84px) clamp(80px, 7vw, 124px) calc(var(--m) + var(--g));
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3vw, 52px);
+}
+.perspText {
+  font-size: clamp(22px, 2.05vw, 32px);
+  line-height: 1.5;
+  color: var(--warm) !important;
+  max-width: 24em;
+  text-wrap: pretty;
+}
+/* the moment: set in the hero's own voice, so the page answers its title */
+.welcome {
+  margin: 0;
+  align-self: flex-end; /* in RTL flow the far end is the left edge */
+  text-align: left;
+  color: var(--warm);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 4.4vw, 4.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+.welcome > span {
+  display: block;
+}
+.wLine1 {
+  font-family: var(--voice);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.025em;
+}
+.wLine2 {
+  white-space: nowrap;
+  padding-left: 0.9em;
+}
+.welcome .upright {
+  color: var(--lime);
+}
+
+/* ═══ 4 · introduction — back toward the right, lavender, the portrait out past its edge ═══ */
+.intro {
+  position: relative;
+  z-index: 2;
+  /* a light overlap with the green: one shared edge, not a pile-up */
+  margin-top: calc(-1 * clamp(48px, 4.4vw, 80px));
+  padding-bottom: var(--pause-3);
+}
+.introField {
+  grid-column: 1 / 10;
+  grid-row: 1;
+  background: var(--lav);
+  padding: clamp(56px, 5.4vw, 96px) calc(var(--m) + var(--g)) clamp(64px, 6vw, 104px) clamp(150px, 15vw, 270px);
+}
+.introLead {
+  margin: 0;
+  font-size: clamp(30px, 3vw, 48px);
+  line-height: 1.16;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.014em;
+  text-wrap: balance;
+  max-width: 15em;
+}
+.introBody {
+  margin-top: clamp(22px, 2vw, 32px);
+  font-size: clamp(18px, 1.45vw, 22px);
+  line-height: 1.66;
+  color: var(--ink) !important;
+  max-width: 33em;
+  text-wrap: pretty;
+}
+.aside {
+  margin-top: clamp(32px, 3vw, 52px);
+  font-size: clamp(24px, 2.3vw, 36px);
+  line-height: 1.3;
+  color: var(--ink) !important;
+  max-width: 20em;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.focusWord {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  isolation: isolate;
+}
+.focusScribble {
+  position: absolute;
+  z-index: -1;
+  height: 1.95em;
+  width: auto;
+  right: calc(100% + 0.5em);
+  top: -0.2em;
+  rotate: 18deg;
+  pointer-events: none;
+}
+/* zoom out → focus: the scribble arrives oversized and soft, then settles sharp */
+.aside[data-armed] .focusScribble {
+  opacity: 0;
+  scale: 1.9;
+  filter: blur(10px);
+  transition:
+    opacity 500ms ease-out 150ms,
+    scale 1100ms var(--settle) 150ms,
+    filter 1100ms var(--settle) 150ms;
+}
+.aside[data-armed][data-seen] .focusScribble {
+  opacity: 1;
+  scale: 1;
+  filter: blur(0);
+}
+.introFoot {
+  margin-top: clamp(36px, 3.6vw, 60px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+.since {
+  font-family: var(--en);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--ink) !important;
+}
+.portrait {
+  grid-column: 8 / 13;
+  grid-row: 1;
+  align-self: start;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1448 / 1158;
+  object-fit: cover;
+  margin-top: clamp(170px, 15vw, 260px);
+  position: relative;
+  z-index: 1;
+}
+
+/* ── preview-only flags ── */
+.pendingTag {
+  display: inline-block;
+  padding: 3px 7px;
+  border: 1px dashed currentColor;
+  font-family: var(--en);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.pendingCta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.introFoot .pendingTag {
+  border: 0;
+  padding: 0;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 12px;
+}
+.endNote {
+  margin: 0 var(--m) 64px;
+  padding-top: 16px;
+  border-top: 1px dashed #ddd6cd;
+  font-family: var(--en);
+  font-size: 13px;
+  color: var(--gy) !important;
+  text-align: left;
+}
+.endNote .pendingTag {
+  color: var(--gy);
+  margin-right: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn svg,
+  .btnDot,
+  .btnRing {
+    transition: none;
+  }
+}
+
+/* ═══ tablet ═══ */
+@media (max-width: 1024px) {
+  .painBox {
+    grid-column: 2 / span 10;
+  }
+  .perspField {
+    grid-column: 3 / -1;
+  }
+  .introField {
+    grid-column: 1 / -3;
+    padding: 56px calc(var(--m) + var(--g)) 200px 48px;
+  }
+  .portrait {
+    grid-column: 6 / -1;
+    grid-row: 2;
+    margin-top: -160px;
+  }
+}
+
+/* ═══ phone — the same walk, at one reading width ═══ */
+@media (max-width: 640px) {
+  .hero {
+    min-height: 0;
+  }
+  .cover {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto auto;
+    padding: 40px var(--m) 32px;
+    --note-gap: 16px;
+  }
+  .title {
+    grid-row: 3;
+    font-size: clamp(2.875rem, 14.4vw, 4rem);
+  }
+  .note {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+  }
+  .noteLead {
+    width: 16px;
+  }
+  .research {
+    grid-column: 3 / span 2;
+    grid-row: 1;
+    justify-self: end;
+    margin-bottom: 0;
+  }
+  .strategy {
+    grid-column: 1 / span 2;
+    grid-row: 2;
+    justify-self: start;
+    margin: 12px 0 22px;
+  }
+  .positioning {
+    grid-column: 3 / span 2;
+    grid-row: 4;
+    align-self: start;
+    justify-self: end;
+    margin-top: 22px;
+  }
+  .messaging {
+    grid-column: 1 / span 2;
+    grid-row: 4;
+    align-self: start;
+    justify-self: start;
+    margin-top: 40px;
+    flex-direction: row;
+  }
+  .language {
+    grid-column: 1 / span 2;
+    grid-row: 5;
+    justify-self: end;
+    margin-top: 18px;
+    flex-direction: row;
+  }
+  .argument {
+    padding-bottom: 32px;
+  }
+  .argA {
+    font-size: 22px;
+  }
+  .argB {
+    font-size: 24px;
+  }
+  .ctas {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 300px;
+    margin-inline: auto;
+  }
+  .btn {
+    justify-content: space-between;
+  }
+  .page {
+    --pause-1: 96px;
+    --pause-2: 130px;
+    --pause-3: 96px;
+  }
+  .painBox {
+    grid-column: 2 / -2;
+  }
+  .painList {
+    gap: 14px;
+  }
+  .painScribble {
+    height: 74%;
+    left: -22%;
+  }
+  .pq {
+    font-size: 17px;
+  }
+  /* on a phone the sting gets its own line, so no clause breaks in the middle */
+  .pqB {
+    display: block;
+    font-size: 22px;
+    margin-top: 2px;
+  }
+  .perspField {
+    grid-column: 3 / -1;
+    padding: 52px 22px 72px 24px;
+    gap: 48px;
+  }
+  .perspText {
+    font-size: 20px;
+  }
+  .welcome {
+    font-size: clamp(2.5rem, 12.4vw, 3.25rem);
+  }
+  .intro {
+    margin-top: -36px;
+  }
+  .introField {
+    grid-column: 1 / -3;
+    padding: 44px calc(var(--m) + var(--g)) 140px 22px;
+  }
+  .introLead {
+    font-size: 26px;
+  }
+  .introBody {
+    font-size: 17.5px;
+  }
+  .aside {
+    font-size: 23px;
+  }
+  .portrait {
+    grid-column: 4 / -1;
+    margin-top: -104px;
+  }
+}
+
+/* the shared header's nav can take focus as a scroll container; give it a visible ring here */
+.page header nav:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* F4: on wide screens the outer two terms come in toward the title, so the ring reads as an orbit */
+@media (min-width: 1280px) {
+  .messaging {
+    grid-column: 10 / span 2;
+  }
+  .positioning {
+    grid-column: 2 / span 2;
+    justify-self: end;
+  }
+}
+
+/* ═══ fields B — anchored, on desktop and tablet only: each surface runs off its own edge across
+   ~80% of the page, and the two meet on one line. On a phone the floating cards (A) read better,
+   so B stops at 641px and the phone keeps the overlapping cards. ═══ */
+@media (min-width: 641px) {
+  .anchored .perspField {
+    grid-column: 4 / -1;
+    padding-bottom: clamp(72px, 6.4vw, 116px);
+  }
+  .anchored .intro {
+    margin-top: 0;
+  }
+  .anchored .introField {
+    grid-column: 1 / 12;
+    padding-left: clamp(330px, 33vw, 560px);
+  }
+  .anchored .portrait {
+    grid-column: 9 / 14;
+  }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .anchored .perspField {
+    grid-column: 2 / -1;
+  }
+  .anchored .introField {
+    grid-column: 1 / -2;
+    padding: 56px calc(var(--m) + var(--g)) 200px 48px;
+  }
+  .anchored .portrait {
+    grid-column: 6 / -1;
+  }
+}

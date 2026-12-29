@@ -1,0 +1,51 @@
+/* ═══ V11 full — the approved opening, then the rest of V11 in the opening's language:
+   the new buttons, and colour fields that are anchored on desktop and float on phones. ═══ */
+
+.page {
+  background: #fdfdfb;
+}
+
+/* the introduction already ends on a long pause; Selected Work picks up from it */
+.work {
+  padding-top: clamp(64px, 6vw, 112px) !important;
+}
+
+/* project CTA: the outlined button with the lime dot, as in the hero */
+.storyBtn {
+  margin-top: 22px;
+}
+.pendingNote {
+  font-family: var(--en);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #5f675f;
+}
+
+/* the contact submit is the primary button: ink label on lime, lime arrow in the ink dot */
+.submit.submit {
+  color: var(--ink) !important;
+  border: 0;
+  cursor: pointer;
+}
+.submit.submit svg {
+  stroke: var(--lime) !important;
+}
+.submit:focus-visible {
+  outline: 2px solid var(--lime) !important;
+  outline-offset: 3px;
+}
+
+.say {
+  display: contents;
+}
+
+/* desktop and tablet: testimonials and contact meet edge to edge, like the green and lavender above */
+@media (min-width: 641px) {
+  .anchored [class*="saField"],
+  .anchored [class*="sbPanel"] {
+    padding-bottom: clamp(64px, 6vw, 110px);
+  }
+  .anchored #contact {
+    margin-top: 0;
+  }
+}
