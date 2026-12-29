@@ -15,7 +15,7 @@
   --settle: cubic-bezier(0.16, 1, 0.3, 1);
   --note-gap: clamp(16px, 2.2vw, 32px);
   /* the pause between moments: long, and never the same twice */
-  --pause-1: clamp(150px, 15vw, 280px);
+  --pause-1: clamp(110px, 10vw, 180px);
   --pause-2: clamp(170px, 17vw, 320px);
   --pause-3: clamp(130px, 12vw, 220px);
   background: #fdfdfb;
@@ -280,14 +280,14 @@
   cursor: default;
 }
 
-/* ═══ 2 · pain points — right half, a column that breathes ═══ */
+/* ═══ 2 · pain points — four questions, one breath each, straight after the lead ═══ */
 .pains {
   padding-top: var(--pause-1);
 }
 .painLead {
-  grid-column: 2 / span 7;
+  grid-column: 2 / span 8;
   margin: 0;
-  font-size: clamp(36px, 4.2vw, 68px);
+  font-size: clamp(30px, 3.2vw, 52px);
   line-height: 1.05;
   font-weight: 700;
   color: var(--ink);
@@ -305,36 +305,27 @@
   box-shadow: 0 0 0 1px rgba(0, 38, 7, 0.22);
 }
 .painList {
-  grid-column: 2 / span 7;
+  grid-column: 2 / span 8;
   list-style: none;
-  margin: clamp(56px, 5vw, 88px) 0 0;
+  margin: clamp(20px, 2vw, 32px) 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: clamp(56px, 5.4vw, 92px);
+  gap: clamp(12px, 1.2vw, 20px);
 }
+/* one sentence per question: the setup quiet, the sting bold */
 .pq {
-  display: flex;
-  flex-direction: column;
-}
-/* a small inward drift on alternate questions: the column walks, it doesn't march */
-.pq1,
-.pq3 {
-  padding-inline-start: clamp(40px, 7vw, 128px);
+  font-size: clamp(20px, 1.75vw, 28px);
+  line-height: 1.4;
+  color: var(--ink);
+  text-wrap: pretty;
 }
 .pqA {
-  font-size: clamp(18px, 1.5vw, 23px);
-  line-height: 1.45;
   color: var(--body);
 }
 .pqB {
-  margin-top: 6px;
-  font-size: clamp(28px, 2.9vw, 46px);
-  line-height: 1.16;
-  letter-spacing: -0.012em;
   font-weight: 700;
   color: var(--ink);
-  text-wrap: balance;
 }
 
 /* ═══ 3 · strategic perspective — lower, leftward, deep green ═══ */
@@ -622,7 +613,7 @@
     justify-content: space-between;
   }
   .page {
-    --pause-1: 120px;
+    --pause-1: 96px;
     --pause-2: 130px;
     --pause-3: 96px;
   }
@@ -631,17 +622,10 @@
     grid-column: 2 / -2;
   }
   .painList {
-    gap: 44px;
+    gap: 14px;
   }
-  .pq1,
-  .pq3 {
-    padding-inline-start: 14%;
-  }
-  .pqA {
-    font-size: 17.5px;
-  }
-  .pqB {
-    font-size: 25px;
+  .pq {
+    font-size: 19px;
   }
   .perspField {
     grid-column: 3 / -1;

@@ -88,8 +88,7 @@ export default function Opening() {
           <ul className={s.painList}>
             {PAINS.map(([a, b], i) => (
               <li key={i} className={`${s.pq} ${s["pq" + i]}`}>
-                <span className={s.pqA}>{a}</span>
-                <strong className={s.pqB}>{b}</strong>
+                <span className={s.pqA}>{a}</span> <strong className={s.pqB}>{b}</strong>
               </li>
             ))}
           </ul>
