@@ -77,22 +77,25 @@ export default function Opening() {
       {/* ═══ 2 · PAIN POINTS — the right side of the page, the left left open ═══ */}
       <section className={s.pains} aria-labelledby="op-pain">
         <div className={s.grid}>
-          <h2 id="op-pain" className={s.painLead}>
-            מכירים את זה ש<span className={s.srOnly}>...</span>
-            <span className={s.dots} aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            <img src="/preview-v11/scribble-green.svg" alt="" width={392} height={460} className={s.painScribble} aria-hidden="true" />
-          </h2>
-          <ul className={s.painList}>
-            {PAINS.map(([a, b], i) => (
-              <li key={i} className={`${s.pq} ${s["pq" + i]}`}>
-                <span className={s.pqA}>{a}</span> <strong className={s.pqB}>{b}</strong>
-              </li>
-            ))}
-          </ul>
+          <div className={s.painBox}>
+            {/* the brand scribble, in lime, written underneath the questions */}
+            <img src="/preview-v11/scribble-lime.svg" alt="" width={392} height={460} className={s.painScribble} aria-hidden="true" />
+            <h2 id="op-pain" className={s.painLead}>
+              מכירים את זה ש<span className={s.srOnly}>...</span>
+              <span className={s.dots} aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            </h2>
+            <ul className={s.painList}>
+              {PAINS.map(([a, b], i) => (
+                <li key={i} className={`${s.pq} ${s["pq" + i]}`}>
+                  <span className={s.pqA}>{a}</span> <strong className={s.pqB}>{b}</strong>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

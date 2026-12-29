@@ -285,24 +285,28 @@
   padding-top: var(--pause-1);
 }
 .painLead {
-  grid-column: 2 / span 8;
   margin: 0;
   font-size: clamp(30px, 3.2vw, 52px);
   line-height: 1.05;
   font-weight: 700;
   color: var(--ink);
 }
-.painLead {
+.painBox {
+  grid-column: 2 / span 8;
   position: relative;
+  isolation: isolate;
 }
-/* the brand scribble trailing off the lead, like a pen that kept going */
+/* the scribble sits behind the words, large and off-centre toward the open side */
 .painScribble {
-  display: inline-block;
-  height: 1.5em;
+  position: absolute;
+  z-index: -1;
+  height: 150%;
   width: auto;
-  margin-inline-start: 0.35em;
-  vertical-align: -0.42em;
-  rotate: -14deg;
+  top: 50%;
+  left: 18%;
+  translate: 0 -50%;
+  rotate: -12deg;
+  pointer-events: none;
 }
 .dots {
   display: inline-flex;
@@ -317,7 +321,6 @@
   box-shadow: 0 0 0 1px rgba(0, 38, 7, 0.22);
 }
 .painList {
-  grid-column: 2 / span 8;
   list-style: none;
   margin: clamp(20px, 2vw, 32px) 0 0;
   padding: 0;
@@ -532,9 +535,8 @@
 
 /* ═══ tablet ═══ */
 @media (max-width: 1024px) {
-  .painLead,
-  .painList {
-    grid-column: 2 / span 9;
+  .painBox {
+    grid-column: 2 / span 10;
   }
   .perspField {
     grid-column: 3 / -1;
@@ -629,12 +631,15 @@
     --pause-2: 130px;
     --pause-3: 96px;
   }
-  .painLead,
-  .painList {
+  .painBox {
     grid-column: 2 / -2;
   }
   .painList {
     gap: 14px;
+  }
+  .painScribble {
+    height: 80%;
+    left: -6%;
   }
   .pq {
     font-size: 19px;
