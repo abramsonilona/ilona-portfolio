@@ -16,7 +16,6 @@ const TERMS = [
 ] as const;
 
 const PAINS: [string, string][] = [
-  ["אתם מנסים להסביר מה אתם עושים,", "אבל כל פעם זה נשמע קצת אחרת?"],
   ["מישהו שואל אתכם במה אתם שונים,", "ואתם לא מצליחים להעביר את המסר?"],
   ["האתר, הסושיאל והמצגות שלכם נשמעים טוב,", "אבל לא נשמעים כמוכם?"],
   ["המעצב כבר בסבב סקיצות שלישי,", "ואתם עדיין לא מצליחים להסביר מה חסר לכם?"],
@@ -80,8 +79,13 @@ export default function Opening() {
           <div className={s.painBox}>
             {/* the brand scribble, in lime, written underneath the questions */}
             <img src="/preview-v11/scribble-lime.svg" alt="" width={392} height={460} className={s.painScribble} aria-hidden="true" />
-            <h2 id="op-pain" className={s.srOnly}>
-              מכירים את זה ש...
+            <h2 id="op-pain" className={s.painLead}>
+              מכירים את זה ש<span className={s.srOnly}>...</span>
+              <span className={s.dots} aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
             </h2>
             <ul className={s.painList}>
               {PAINS.map(([a, b], i) => (
