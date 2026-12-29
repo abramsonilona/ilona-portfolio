@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { SiteHeader } from "../home/BehindTheVisible";
 import btv from "../home/btv.module.css";
@@ -30,8 +30,14 @@ function Arrow({ down }: { down?: boolean }) {
 }
 
 export default function Opening() {
+  /* A: the fields as they were (floating, overlapping). B: anchored, wider, meeting edge to edge. */
+  const [fields, setFields] = useState<"a" | "b">("b");
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (new URLSearchParams(window.location.search).get("fields") === "a") setFields("a");
+  }, []);
   return (
-    <div className={`${btv.page} ${s.page}`}>
+    <div className={`${btv.page} ${s.page} ${fields === "b" ? s.anchored : ""}`}>
       {/* ═══ 1 · HERO — centred, brand-led; the asymmetry starts below it ═══ */}
       <section className={s.hero} aria-labelledby="op-hero">
         <SiteHeader hrefs={{ Services: "/preview/home-v11#services", Projects: "/preview/home-v11#work" }} />
@@ -121,6 +127,15 @@ export default function Opening() {
       {/* ═══ 4 · INTRODUCTION — back toward the right ═══ */}
       <Intro />
 
+      <div className={btv.review} lang="en" dir="ltr" aria-label="Preview controls">
+        <button type="button" aria-pressed={fields === "a"} onClick={() => setFields("a")}>
+          Fields A · floating
+        </button>
+        <button type="button" aria-pressed={fields === "b"} onClick={() => setFields("b")}>
+          Fields B · anchored
+        </button>
+      </div>
+
       <p className={s.endNote} lang="en" dir="ltr">
         <span className={s.pendingTag}>Preview</span> The opening ends here. Selected Work, Services, Testimonials, Contact and Footer are not part of this
         review.
@@ -160,12 +175,15 @@ function Intro() {
             עסקים, אני מגלה שהסיפור הכי מעניין מסתתר בין השורות – במה שהם לא אומרים או במה שהם לוקחים כמובן מאליו.
           </p>
           <p className={s.aside} ref={aside}>
-            איך אומרים? אין כמו זום אאוט טוב כדי למצוא את ה
-            <span className={s.focusWord}>
-              פוקוס
-              <img src="/preview-v11/scribble-purple.svg" alt="" width={392} height={460} className={s.focusScribble} aria-hidden="true" />
+            איך אומרים? אין כמו זום אאוט טוב כדי למצוא את{" "}
+            <span className={s.nowrap}>
+              ה
+              <span className={s.focusWord}>
+                פוקוס
+                <img src="/preview-v11/scribble-purple.svg" alt="" width={392} height={460} className={s.focusScribble} aria-hidden="true" />
+              </span>
+              .
             </span>
-            .
           </p>
           <div className={s.introFoot}>
             <p className={s.since} lang="en" dir="ltr">
