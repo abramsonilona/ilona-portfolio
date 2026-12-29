@@ -8,5 +8,11 @@ export const metadata: Metadata = {
 
 // Composition review only: the opening animation is not part of this pass.
 export default function Page() {
-  return <Opening />;
+  return (
+    <>
+      {/* F8: the page base matches the canvas, so no warm strip shows past the last section */}
+      <style>{`html,body{background:#fdfdfb}`}</style>
+      <Opening />
+    </>
+  );
 }

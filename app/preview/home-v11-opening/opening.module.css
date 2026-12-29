@@ -16,7 +16,7 @@
   --note-gap: clamp(16px, 2.2vw, 32px);
   /* the pause between moments: long, and never the same twice */
   --pause-1: clamp(110px, 10vw, 180px);
-  --pause-2: clamp(170px, 17vw, 320px);
+  --pause-2: clamp(128px, 12.75vw, 240px);
   --pause-3: clamp(130px, 12vw, 220px);
   background: #fdfdfb;
   overflow-x: clip;
@@ -248,10 +248,9 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  box-shadow: inset 0 0 0 1.5px var(--ink);
-  transition:
-    background-color 260ms var(--settle),
-    box-shadow 260ms var(--settle);
+  background: var(--lime);
+  color: var(--ink);
+  transition: transform 320ms var(--settle);
 }
 @media (hover: hover) {
   .btnPrimary:hover .btnDot {
@@ -261,8 +260,10 @@
     transform: translate(1.5px, -1.5px);
   }
   .btnSecondary:hover .btnRing {
-    background: var(--lime);
-    box-shadow: inset 0 0 0 1.5px var(--lime);
+    transform: scale(1.08);
+  }
+  .btnSecondary:hover {
+    background: rgba(0, 38, 7, 0.04);
   }
   .btnSecondary:hover svg {
     transform: translateY(2px);
@@ -292,7 +293,7 @@
   color: var(--ink);
 }
 .painBox {
-  grid-column: 2 / span 8;
+  grid-column: 2 / span 9;
   position: relative;
   isolation: isolate;
 }
@@ -300,10 +301,10 @@
 .painScribble {
   position: absolute;
   z-index: -1;
-  height: 150%;
+  height: 118%;
   width: auto;
   top: 50%;
-  left: 18%;
+  left: -13%;
   translate: 0 -50%;
   rotate: -12deg;
   opacity: 0.45;
@@ -327,12 +328,12 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: clamp(12px, 1.2vw, 20px);
+  gap: clamp(22px, 2vw, 32px);
 }
 /* one sentence per question: the setup quiet, the sting bold */
 .pq {
-  font-size: clamp(20px, 1.75vw, 28px);
-  line-height: 1.4;
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.5;
   color: var(--ink);
   text-wrap: pretty;
 }
@@ -341,6 +342,8 @@
 }
 .pqB {
   font-weight: 700;
+  font-size: clamp(24px, 2.15vw, 31px);
+  line-height: 1.3;
   color: var(--ink);
 }
 
@@ -354,10 +357,10 @@
   grid-column: 6 / -1;
   background: var(--ink);
   color: var(--warm);
-  padding: clamp(64px, 6.5vw, 120px) clamp(36px, 4.4vw, 84px) clamp(96px, 9vw, 160px) calc(var(--m) + var(--g));
+  padding: clamp(56px, 5.4vw, 100px) clamp(36px, 4.4vw, 84px) clamp(80px, 7vw, 124px) calc(var(--m) + var(--g));
   display: flex;
   flex-direction: column;
-  gap: clamp(56px, 6vw, 104px);
+  gap: clamp(28px, 3vw, 52px);
 }
 .perspText {
   font-size: clamp(22px, 2.05vw, 32px);
@@ -373,7 +376,7 @@
   text-align: left;
   color: var(--warm);
   font-weight: 400;
-  font-size: clamp(3rem, 6.4vw, 6.5rem);
+  font-size: clamp(2.75rem, 4.4vw, 4.5rem);
   line-height: 0.92;
   letter-spacing: -0.02em;
 }
@@ -511,6 +514,14 @@
   flex-wrap: wrap;
   gap: 8px 12px;
 }
+.introFoot .pendingTag {
+  border: 0;
+  padding: 0;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 12px;
+}
 .endNote {
   margin: 0 var(--m) 64px;
   padding-top: 16px;
@@ -569,8 +580,8 @@
     font-size: clamp(2.875rem, 14.4vw, 4rem);
   }
   .note {
-    font-size: 0.6875rem;
-    letter-spacing: 0.16em;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
   }
   .noteLead {
     width: 16px;
@@ -639,11 +650,17 @@
     gap: 14px;
   }
   .painScribble {
-    height: 80%;
-    left: -6%;
+    height: 74%;
+    left: -22%;
   }
   .pq {
-    font-size: 19px;
+    font-size: 17px;
+  }
+  /* on a phone the sting gets its own line, so no clause breaks in the middle */
+  .pqB {
+    display: block;
+    font-size: 22px;
+    margin-top: 2px;
   }
   .perspField {
     grid-column: 3 / -1;
@@ -675,5 +692,22 @@
   .portrait {
     grid-column: 4 / -1;
     margin-top: -104px;
+  }
+}
+
+/* the shared header's nav can take focus as a scroll container; give it a visible ring here */
+.page header nav:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* F4: on wide screens the outer two terms come in toward the title, so the ring reads as an orbit */
+@media (min-width: 1280px) {
+  .messaging {
+    grid-column: 10 / span 2;
+  }
+  .positioning {
+    grid-column: 2 / span 2;
+    justify-self: end;
   }
 }

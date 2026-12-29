@@ -180,7 +180,7 @@ function Intro() {
                 </span>
               </span>
               <span className={s.pendingTag} lang="en" dir="ltr">
-                About page pending update
+                Preview · About page pending
               </span>
             </span>
           </div>
