@@ -1,0 +1,677 @@
+/* ═══════════════════════════════════════════════════════════════
+   V11 · the opening only — Hero → pain points → strategic perspective → introduction.
+   The hero is centred and still; below it the page walks right → left → right,
+   with the pauses between moments doing as much work as the moments themselves.
+   Grid: 14 tracks (two margins + 12 columns); RTL, so line 1 is the right edge.
+   ═══════════════════════════════════════════════════════════════ */
+
+.page {
+  --m: clamp(20px, 5.625vw, 108px);
+  --g: clamp(14px, 1.7vw, 28px);
+  --warm: #fcf7f4;
+  --lav: #e8d4ff;
+  --purple: #a173ea;
+  --gy: #5f675f;
+  --settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --note-gap: clamp(16px, 2.2vw, 32px);
+  /* the pause between moments: long, and never the same twice */
+  --pause-1: clamp(150px, 15vw, 280px);
+  --pause-2: clamp(170px, 17vw, 320px);
+  --pause-3: clamp(130px, 12vw, 220px);
+  background: #fdfdfb;
+  overflow-x: clip;
+  caret-color: var(--ink);
+}
+.page ::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+.grid {
+  display: grid;
+  grid-template-columns: calc(var(--m) - var(--g)) repeat(12, minmax(0, 1fr)) calc(var(--m) - var(--g));
+  column-gap: var(--g);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.of {
+  font-family: var(--voice);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.upright {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.stop,
+.stopSm {
+  display: inline-block;
+  width: 0.19em;
+  height: 0.19em;
+  margin-inline-start: 0.04em;
+  border-radius: 50%;
+  background: var(--lime);
+  position: relative;
+  top: 0.015em;
+}
+.stopSm {
+  width: 0.42em;
+  height: 0.42em;
+  top: 0;
+  box-shadow: 0 0 0 1px rgba(0, 38, 7, 0.3); /* lime on lavender needs a hairline to hold */
+}
+
+/* ═══ 1 · hero ═══ */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+/* the original composition: the title on the axis, five terms in an irregular ring around it */
+.cover {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: var(--g);
+  padding: clamp(40px, 7vh, 96px) var(--m) clamp(28px, 4vh, 48px);
+  flex: 1 0 auto;
+}
+.title {
+  grid-column: 1 / -1;
+  grid-row: 2 / span 2;
+  justify-self: center;
+  text-align: center;
+  color: var(--ink);
+  font-weight: 400;
+  line-height: 0.9;
+  font-size: clamp(3rem, 7.6vw, 7.25rem);
+  letter-spacing: -0.02em;
+}
+.title > span {
+  display: block;
+}
+.line1 {
+  font-family: var(--voice);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.025em;
+}
+.line2 {
+  white-space: nowrap;
+}
+.note {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--en);
+  font-weight: 500;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.noteLead {
+  display: block;
+  width: clamp(24px, 3vw, 48px);
+  height: 1px;
+  background: var(--ink);
+}
+.research {
+  grid-column: 7 / span 3;
+  grid-row: 1;
+  align-self: end;
+  justify-self: end;
+  margin-bottom: calc(var(--note-gap) * 1.6);
+  flex-direction: row-reverse;
+}
+.strategy {
+  grid-column: 1 / span 3;
+  grid-row: 1;
+  align-self: end;
+  justify-self: end;
+  margin-bottom: calc(var(--note-gap) * 0.55);
+}
+.messaging {
+  grid-column: 11 / span 2;
+  grid-row: 2;
+  align-self: center;
+  justify-self: end;
+  flex-direction: row-reverse;
+}
+.positioning {
+  grid-column: 1 / span 2;
+  grid-row: 3;
+  align-self: center;
+  justify-self: start;
+}
+.language {
+  grid-column: 7 / span 3;
+  grid-row: 4;
+  align-self: start;
+  justify-self: start;
+  margin-top: calc(var(--note-gap) * 1.2);
+  flex-direction: row-reverse;
+}
+
+/* the argument: two lines, the second carrying the weight */
+.argument {
+  padding: 0 var(--m) clamp(64px, 10vh, 120px);
+  text-align: center;
+}
+.argHead {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 400;
+}
+.argA,
+.argB {
+  display: block;
+  font-size: clamp(24px, 2.5vw, 38px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.argB {
+  font-weight: 700;
+  font-size: clamp(26px, 2.75vw, 42px);
+}
+
+/* ── buttons: real buttons, the Signature Dot still inside them ── */
+.ctas {
+  margin-top: clamp(32px, 4.4vh, 52px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 16px;
+}
+.btn {
+  --h: 54px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: var(--h);
+  padding: 0 8px 0 26px;
+  border-radius: 999px;
+  font-family: var(--en);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 260ms var(--settle),
+    color 260ms var(--settle),
+    border-color 260ms var(--settle);
+}
+.btn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: square;
+  transition: transform 320ms var(--settle);
+}
+/* primary: solid lime, the dot turned ink so it still reads as the signature */
+.btnPrimary {
+  background: var(--lime);
+}
+.btnDot {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--lime);
+  transition: transform 320ms var(--settle);
+}
+/* secondary: a quiet outline; its dot is a ring that fills on hover */
+.btnSecondary {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  background: transparent;
+}
+.btnRing {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  transition:
+    background-color 260ms var(--settle),
+    box-shadow 260ms var(--settle);
+}
+@media (hover: hover) {
+  .btnPrimary:hover .btnDot {
+    transform: scale(1.08);
+  }
+  .btnPrimary:hover svg {
+    transform: translate(1.5px, -1.5px);
+  }
+  .btnSecondary:hover .btnRing {
+    background: var(--lime);
+    box-shadow: inset 0 0 0 1.5px var(--lime);
+  }
+  .btnSecondary:hover svg {
+    transform: translateY(2px);
+  }
+}
+.btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.btnPrimary:active {
+  background: #d2f24a;
+}
+.btnPending {
+  opacity: 0.72;
+  cursor: default;
+}
+
+/* ═══ 2 · pain points — right half, a column that breathes ═══ */
+.pains {
+  padding-top: var(--pause-1);
+}
+.painLead {
+  grid-column: 2 / span 7;
+  margin: 0;
+  font-size: clamp(36px, 4.2vw, 68px);
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--ink);
+}
+.dots {
+  display: inline-flex;
+  gap: 0.13em;
+  margin-inline-start: 0.06em;
+}
+.dots i {
+  width: 0.19em;
+  height: 0.19em;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 1px rgba(0, 38, 7, 0.22);
+}
+.painList {
+  grid-column: 2 / span 7;
+  list-style: none;
+  margin: clamp(56px, 5vw, 88px) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 5.4vw, 92px);
+}
+.pq {
+  display: flex;
+  flex-direction: column;
+}
+/* a small inward drift on alternate questions: the column walks, it doesn't march */
+.pq1,
+.pq3 {
+  padding-inline-start: clamp(40px, 7vw, 128px);
+}
+.pqA {
+  font-size: clamp(18px, 1.5vw, 23px);
+  line-height: 1.45;
+  color: var(--body);
+}
+.pqB {
+  margin-top: 6px;
+  font-size: clamp(28px, 2.9vw, 46px);
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+  font-weight: 700;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* ═══ 3 · strategic perspective — lower, leftward, deep green ═══ */
+.persp {
+  padding-top: var(--pause-2);
+  position: relative;
+  z-index: 1;
+}
+.perspField {
+  grid-column: 6 / -1;
+  background: var(--ink);
+  color: var(--warm);
+  padding: clamp(64px, 6.5vw, 120px) clamp(36px, 4.4vw, 84px) clamp(96px, 9vw, 160px) calc(var(--m) + var(--g));
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 6vw, 104px);
+}
+.perspText {
+  font-size: clamp(22px, 2.05vw, 32px);
+  line-height: 1.5;
+  color: var(--warm) !important;
+  max-width: 24em;
+  text-wrap: pretty;
+}
+/* the moment: set in the hero's own voice, so the page answers its title */
+.welcome {
+  margin: 0;
+  align-self: flex-end; /* in RTL flow the far end is the left edge */
+  text-align: left;
+  color: var(--warm);
+  font-weight: 400;
+  font-size: clamp(3rem, 6.4vw, 6.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+.welcome > span {
+  display: block;
+}
+.wLine1 {
+  font-family: var(--voice);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.025em;
+}
+.wLine2 {
+  white-space: nowrap;
+  padding-left: 0.9em;
+}
+.welcome .upright {
+  color: var(--lime);
+}
+
+/* ═══ 4 · introduction — back toward the right, lavender, the portrait out past its edge ═══ */
+.intro {
+  position: relative;
+  z-index: 2;
+  /* a light overlap with the green: one shared edge, not a pile-up */
+  margin-top: calc(-1 * clamp(48px, 4.4vw, 80px));
+  padding-bottom: var(--pause-3);
+}
+.introField {
+  grid-column: 1 / 10;
+  grid-row: 1;
+  background: var(--lav);
+  padding: clamp(56px, 5.4vw, 96px) calc(var(--m) + var(--g)) clamp(64px, 6vw, 104px) clamp(150px, 15vw, 270px);
+}
+.introLead {
+  margin: 0;
+  font-size: clamp(30px, 3vw, 48px);
+  line-height: 1.16;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.014em;
+  text-wrap: balance;
+  max-width: 15em;
+}
+.introBody {
+  margin-top: clamp(22px, 2vw, 32px);
+  font-size: clamp(18px, 1.45vw, 22px);
+  line-height: 1.66;
+  color: var(--ink) !important;
+  max-width: 33em;
+  text-wrap: pretty;
+}
+.aside {
+  margin-top: clamp(32px, 3vw, 52px);
+  font-size: clamp(24px, 2.3vw, 36px);
+  line-height: 1.3;
+  color: var(--ink) !important;
+  max-width: 20em;
+}
+.focusWord {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  isolation: isolate;
+}
+.focusScribble {
+  position: absolute;
+  z-index: -1;
+  height: 1.95em;
+  width: auto;
+  right: calc(100% + 0.5em);
+  top: -0.2em;
+  rotate: 18deg;
+  pointer-events: none;
+}
+/* zoom out → focus: the scribble arrives oversized and soft, then settles sharp */
+.aside[data-armed] .focusScribble {
+  opacity: 0;
+  scale: 1.9;
+  filter: blur(10px);
+  transition:
+    opacity 500ms ease-out 150ms,
+    scale 1100ms var(--settle) 150ms,
+    filter 1100ms var(--settle) 150ms;
+}
+.aside[data-armed][data-seen] .focusScribble {
+  opacity: 1;
+  scale: 1;
+  filter: blur(0);
+}
+.introFoot {
+  margin-top: clamp(36px, 3.6vw, 60px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+.since {
+  font-family: var(--en);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--ink) !important;
+}
+.portrait {
+  grid-column: 8 / 13;
+  grid-row: 1;
+  align-self: start;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1448 / 1158;
+  object-fit: cover;
+  margin-top: clamp(170px, 15vw, 260px);
+  position: relative;
+  z-index: 1;
+}
+
+/* ── preview-only flags ── */
+.pendingTag {
+  display: inline-block;
+  padding: 3px 7px;
+  border: 1px dashed currentColor;
+  font-family: var(--en);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.pendingCta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.endNote {
+  margin: 0 var(--m) 64px;
+  padding-top: 16px;
+  border-top: 1px dashed #ddd6cd;
+  font-family: var(--en);
+  font-size: 13px;
+  color: var(--gy) !important;
+  text-align: left;
+}
+.endNote .pendingTag {
+  color: var(--gy);
+  margin-right: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn svg,
+  .btnDot,
+  .btnRing {
+    transition: none;
+  }
+}
+
+/* ═══ tablet ═══ */
+@media (max-width: 1024px) {
+  .painLead,
+  .painList {
+    grid-column: 2 / span 9;
+  }
+  .perspField {
+    grid-column: 3 / -1;
+  }
+  .introField {
+    grid-column: 1 / -3;
+    padding: 56px calc(var(--m) + var(--g)) 200px 48px;
+  }
+  .portrait {
+    grid-column: 6 / -1;
+    grid-row: 2;
+    margin-top: -160px;
+  }
+}
+
+/* ═══ phone — the same walk, at one reading width ═══ */
+@media (max-width: 640px) {
+  .hero {
+    min-height: 0;
+  }
+  .cover {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto auto;
+    padding: 40px var(--m) 32px;
+    --note-gap: 16px;
+  }
+  .title {
+    grid-row: 3;
+    font-size: clamp(2.875rem, 14.4vw, 4rem);
+  }
+  .note {
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+  }
+  .noteLead {
+    width: 16px;
+  }
+  .research {
+    grid-column: 3 / span 2;
+    grid-row: 1;
+    justify-self: end;
+    margin-bottom: 0;
+  }
+  .strategy {
+    grid-column: 1 / span 2;
+    grid-row: 2;
+    justify-self: start;
+    margin: 12px 0 22px;
+  }
+  .positioning {
+    grid-column: 3 / span 2;
+    grid-row: 4;
+    align-self: start;
+    justify-self: end;
+    margin-top: 22px;
+  }
+  .messaging {
+    grid-column: 1 / span 2;
+    grid-row: 4;
+    align-self: start;
+    justify-self: start;
+    margin-top: 40px;
+    flex-direction: row;
+  }
+  .language {
+    grid-column: 1 / span 2;
+    grid-row: 5;
+    justify-self: end;
+    margin-top: 18px;
+    flex-direction: row;
+  }
+  .argument {
+    padding-bottom: 32px;
+  }
+  .argA {
+    font-size: 22px;
+  }
+  .argB {
+    font-size: 24px;
+  }
+  .ctas {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 300px;
+    margin-inline: auto;
+  }
+  .btn {
+    justify-content: space-between;
+  }
+  .page {
+    --pause-1: 120px;
+    --pause-2: 130px;
+    --pause-3: 96px;
+  }
+  .painLead,
+  .painList {
+    grid-column: 2 / -2;
+  }
+  .painList {
+    gap: 44px;
+  }
+  .pq1,
+  .pq3 {
+    padding-inline-start: 14%;
+  }
+  .pqA {
+    font-size: 17.5px;
+  }
+  .pqB {
+    font-size: 25px;
+  }
+  .perspField {
+    grid-column: 3 / -1;
+    padding: 52px 22px 72px 24px;
+    gap: 48px;
+  }
+  .perspText {
+    font-size: 20px;
+  }
+  .welcome {
+    font-size: clamp(2.5rem, 12.4vw, 3.25rem);
+  }
+  .intro {
+    margin-top: -36px;
+  }
+  .introField {
+    grid-column: 1 / -3;
+    padding: 44px calc(var(--m) + var(--g)) 140px 22px;
+  }
+  .introLead {
+    font-size: 26px;
+  }
+  .introBody {
+    font-size: 17.5px;
+  }
+  .aside {
+    font-size: 23px;
+  }
+  .portrait {
+    grid-column: 4 / -1;
+    margin-top: -104px;
+  }
+}
