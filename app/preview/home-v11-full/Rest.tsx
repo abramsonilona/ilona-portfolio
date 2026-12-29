@@ -94,7 +94,7 @@ const P: Record<string, Project> = {
 };
 
 
-/* ═══ 5 · SELECTED WORK ═══ */
+/* ═══ 5 · SELECTED WORK — one grid: shared row heights, shared caption line, one gutter ═══ */
 export function Work() {
   return (
     <section className={`${s.work} ${f.work}`} id="work" aria-labelledby="v11-work">
@@ -108,16 +108,14 @@ export function Work() {
             <span className={s.srOnly}>.</span>
           </span>
         </h2>
-        <div className={`${s.spread} ${s.spread1}`}>
-          <Story p={P.myjool} cls={s.stMy} />
-          <Story p={P.shapira} cls={s.stSh} />
+        <div className={f.wGrid}>
+          <Story p={P.myjool} cls={`${f.narrow} ${f.r1}`} />
+          <Story p={P.shapira} cls={`${f.wide} ${f.r1}`} />
+          <Story p={P.sea} cls={`${f.full} ${f.r2}`} />
+          <Story p={P.captain} cls={`${f.wide} ${f.r3}`} />
+          <Story p={P.tozeret} cls={`${f.narrow} ${f.r3}`} />
         </div>
-        <Story p={P.sea} cls={s.stSea} wide />
-        <div className={`${s.spread} ${s.spread2}`}>
-          <Story p={P.captain} cls={s.stCap} />
-          <Story p={P.tozeret} cls={s.stToz} />
-        </div>
-        <p className={s.allProjects} lang="en" dir="ltr">
+        <p className={`${s.allProjects} ${f.allProjects}`} lang="en" dir="ltr">
           <span className={s.pendingLink} aria-disabled="true">
             View all projects
           </span>
@@ -129,14 +127,14 @@ export function Work() {
 }
 
 /* the project CTA: the outlined button with the lime dot, as in the hero */
-function Story({ p, cls, wide }: { p: Project; cls: string; wide?: boolean }) {
+function Story({ p, cls }: { p: Project; cls: string }) {
   const id = `story-${p.key}`;
   return (
-    <article className={`${s.story} ${cls} ${wide ? s.storyWide : ""}`} aria-labelledby={id}>
-      <figure className={s.storyImg}>
-        <img src={p.img.src} alt={p.img.alt} width={p.img.w} height={p.img.h} loading="lazy" />
+    <article className={`${f.story} ${cls}`} aria-labelledby={id}>
+      <figure className={f.img}>
+        <img src={p.img.src} alt={p.img.alt} width={p.img.w} height={p.img.h} loading="lazy" className={f[`fp_${p.key}`]} />
       </figure>
-      <div className={s.storyText}>
+      <div className={f.cap}>
         <p className={s.storyMeta}>
           <span lang={p.clientHe ? "he" : "en"} className={s.storyClient}>
             {p.client}
@@ -145,11 +143,11 @@ function Story({ p, cls, wide }: { p: Project; cls: string; wide?: boolean }) {
             {p.meta}
           </span>
         </p>
-        <h3 id={id} className={s.storyQ}>
+        <h3 id={id} className={`${s.storyQ} ${f.q}`}>
           {p.q}
         </h3>
         {p.proposed && (
-          <span className={s.pendingTag} lang="en" dir="ltr">
+          <span className={`${s.pendingTag} ${f.tag}`} lang="en" dir="ltr">
             Proposed question · for approval
           </span>
         )}
@@ -165,26 +163,28 @@ function Story({ p, cls, wide }: { p: Project; cls: string; wide?: boolean }) {
             </span>
           )}
         </p>
-        {p.href ? (
-          <a href={p.href} className={`${o.btn} ${o.btnSecondary} ${f.storyBtn}`} lang="en" dir="ltr" aria-describedby={id}>
-            <span className={o.btnLabel}>Discover the story</span>
-            <span className={o.btnRing} aria-hidden="true">
-              <Arrow />
-            </span>
-          </a>
-        ) : (
-          <span className={`${o.pendingCta} ${f.storyBtn}`}>
-            <span className={`${o.btn} ${o.btnSecondary} ${o.btnPending}`} lang="en" dir="ltr" aria-disabled="true">
+        <div className={f.storyBtn}>
+          {p.href ? (
+            <a href={p.href} className={`${o.btn} ${o.btnSecondary}`} lang="en" dir="ltr" aria-describedby={id}>
               <span className={o.btnLabel}>Discover the story</span>
               <span className={o.btnRing} aria-hidden="true">
                 <Arrow />
               </span>
+            </a>
+          ) : (
+            <span className={o.pendingCta}>
+              <span className={`${o.btn} ${o.btnSecondary} ${o.btnPending}`} lang="en" dir="ltr" aria-disabled="true">
+                <span className={o.btnLabel}>Discover the story</span>
+                <span className={o.btnRing} aria-hidden="true">
+                  <Arrow />
+                </span>
+              </span>
+              <span className={f.pendingNote} lang="en" dir="ltr">
+                Preview · case study pending
+              </span>
             </span>
-            <span className={f.pendingNote} lang="en" dir="ltr">
-              Preview · case study pending
-            </span>
-          </span>
-        )}
+          )}
+        </div>
       </div>
     </article>
   );

@@ -10,9 +10,115 @@
   padding-top: clamp(64px, 6vw, 112px) !important;
 }
 
-/* project CTA: the outlined button with the lime dot, as in the hero */
+/* ── Selected Work: one grid ──
+   Rows share a height, so image tops and bottoms line up; captions share a start line;
+   every gap is the page gutter. Two-up rows split 5/7 and mirror (7/5), the middle row runs full. */
+.wGrid {
+  grid-column: 2 / -2;
+  margin-top: clamp(48px, 4.6vw, 84px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--g);
+  row-gap: clamp(72px, 7vw, 124px);
+  align-items: start;
+}
+.story {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.narrow {
+  grid-column: span 5;
+}
+.wide {
+  grid-column: span 7;
+}
+.full {
+  grid-column: 1 / -1;
+}
+.img {
+  margin: 0;
+  overflow: hidden;
+  background: #efeae4;
+  height: clamp(380px, 38vw, 620px);
+}
+.full .img {
+  height: clamp(320px, 34vw, 540px);
+}
+.img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* focal points, so the crops keep the evidence in frame */
+.fp_myjool {
+  object-position: 88% 50%;
+}
+.fp_shapira {
+  object-position: 50% 60%;
+}
+.fp_sea {
+  object-position: 50% 42%;
+}
+.fp_captain {
+  object-position: 35% 40%;
+}
+.fp_tozeret {
+  object-position: 50% 40%;
+}
+.cap {
+  margin-top: clamp(20px, 1.8vw, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 34em;
+}
+/* in the full-width row the caption takes the reading half, the other half stays open */
+.full .cap {
+  max-width: none;
+  width: calc((100% - var(--g)) * 7 / 12);
+}
+.q {
+  max-width: 18em;
+}
+.tag {
+  margin: 10px 0 0 !important;
+}
 .storyBtn {
   margin-top: 22px;
+}
+.allProjects {
+  margin-top: clamp(56px, 5vw, 88px) !important;
+}
+@media (max-width: 1024px) {
+  .narrow,
+  .wide {
+    grid-column: span 6;
+  }
+  .img {
+    height: clamp(300px, 44vw, 460px);
+  }
+}
+@media (max-width: 640px) {
+  .wGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    margin-top: 36px;
+  }
+  .img,
+  .full .img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  .wide .img,
+  .full .img {
+    aspect-ratio: 4 / 3;
+  }
+  .full .cap {
+    width: auto;
+  }
 }
 .pendingNote {
   font-family: var(--en);
