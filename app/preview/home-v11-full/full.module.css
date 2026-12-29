@@ -18,14 +18,17 @@
   margin-top: clamp(48px, 4.6vw, 84px);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--g);
-  row-gap: clamp(72px, 7vw, 124px);
-  align-items: start;
+  gap: var(--g);
+  align-items: stretch; /* cards in a row share a height */
 }
+/* ── a project is a card: soft lavender surface, the image bleeding to its edges, the whole card is the link ── */
 .story {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
+  background: var(--soft, #f3ebff);
+  transition: background-color 320ms var(--settle);
 }
 .narrow {
   grid-column: span 5;
@@ -35,21 +38,23 @@
 }
 .full {
   grid-column: 1 / -1;
+  margin-block: clamp(24px, 2.4vw, 40px);
 }
 .img {
   margin: 0;
   overflow: hidden;
   background: #efeae4;
-  height: clamp(380px, 38vw, 620px);
+  height: clamp(360px, 34vw, 560px);
 }
 .full .img {
-  height: clamp(320px, 34vw, 540px);
+  height: clamp(320px, 32vw, 520px);
 }
 .img img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 700ms var(--settle);
 }
 /* focal points, so the crops keep the evidence in frame */
 .fp_myjool {
@@ -68,28 +73,69 @@
   object-position: 50% 40%;
 }
 .cap {
-  margin-top: clamp(20px, 1.8vw, 28px);
+  flex: 1;
+  padding: clamp(22px, 2vw, 34px) clamp(22px, 2.2vw, 38px) clamp(24px, 2.2vw, 36px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  max-width: 34em;
-}
-/* in the full-width row the caption takes the reading half, the other half stays open */
-.full .cap {
-  max-width: none;
-  width: calc((100% - var(--g)) * 7 / 12);
 }
 .q {
   max-width: 18em;
+}
+.full .q {
+  max-width: 22em;
 }
 .tag {
   margin: 10px 0 0 !important;
 }
 .storyBtn {
-  margin-top: 22px;
+  margin-top: auto; /* the button sits on the card's bottom edge, level across the row */
+  padding-top: 22px;
+}
+/* the whole card is clickable: the button's hit area is stretched over the card */
+.cardLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.cardLink:focus-visible {
+  outline: none;
+}
+.live:has(.cardLink:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.live {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .live:hover {
+    background: var(--lav);
+  }
+  .live:hover .img img {
+    transform: scale(1.035);
+  }
+  .live:hover [class*="btnRing"] {
+    transform: scale(1.08);
+  }
+  .live:hover [class*="btnSecondary"] {
+    background: rgba(0, 38, 7, 0.05);
+  }
+}
+.pending {
+  cursor: default;
 }
 .allProjects {
   margin-top: clamp(56px, 5vw, 88px) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .story,
+  .img img {
+    transition: none;
+  }
+  .live:hover .img img {
+    transform: none;
+  }
 }
 @media (max-width: 1024px) {
   .narrow,
@@ -104,8 +150,11 @@
   .wGrid {
     display: flex;
     flex-direction: column;
-    gap: 64px;
+    gap: 20px;
     margin-top: 36px;
+  }
+  .full {
+    margin-block: 0;
   }
   .img,
   .full .img {
@@ -115,9 +164,6 @@
   .wide .img,
   .full .img {
     aspect-ratio: 4 / 3;
-  }
-  .full .cap {
-    width: auto;
   }
 }
 .pendingNote {

@@ -130,7 +130,7 @@ export function Work() {
 function Story({ p, cls }: { p: Project; cls: string }) {
   const id = `story-${p.key}`;
   return (
-    <article className={`${f.story} ${cls}`} aria-labelledby={id}>
+    <article className={`${f.story} ${cls} ${p.href ? f.live : f.pending}`} aria-labelledby={id}>
       <figure className={f.img}>
         <img src={p.img.src} alt={p.img.alt} width={p.img.w} height={p.img.h} loading="lazy" className={f[`fp_${p.key}`]} />
       </figure>
@@ -165,7 +165,7 @@ function Story({ p, cls }: { p: Project; cls: string }) {
         </p>
         <div className={f.storyBtn}>
           {p.href ? (
-            <a href={p.href} className={`${o.btn} ${o.btnSecondary}`} lang="en" dir="ltr" aria-describedby={id}>
+            <a href={p.href} className={`${o.btn} ${o.btnSecondary} ${f.cardLink}`} lang="en" dir="ltr" aria-describedby={id}>
               <span className={o.btnLabel}>Discover the story</span>
               <span className={o.btnRing} aria-hidden="true">
                 <Arrow />
