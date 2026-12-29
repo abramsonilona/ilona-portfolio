@@ -109,11 +109,11 @@ export function Work() {
           </span>
         </h2>
         <div className={f.wGrid}>
-          <Story p={P.myjool} cls={`${f.narrow} ${f.r1}`} />
-          <Story p={P.shapira} cls={`${f.wide} ${f.r1}`} />
-          <Story p={P.sea} cls={`${f.full} ${f.r2}`} />
-          <Story p={P.captain} cls={`${f.wide} ${f.r3}`} />
-          <Story p={P.tozeret} cls={`${f.narrow} ${f.r3}`} />
+          <Story p={P.myjool} cls={f.narrow} />
+          <Story p={P.shapira} cls={f.wide} />
+          <Story p={P.sea} cls={f.third} />
+          <Story p={P.captain} cls={f.third} />
+          <Story p={P.tozeret} cls={f.third} />
         </div>
         <p className={`${s.allProjects} ${f.allProjects}`} lang="en" dir="ltr">
           <span className={s.pendingLink} aria-disabled="true">
@@ -151,40 +151,20 @@ function Story({ p, cls }: { p: Project; cls: string }) {
             Proposed question · for approval
           </span>
         )}
-        <p className={s.storyCredits}>
-          {p.credits.map(([l, n]) => (
-            <span key={l}>
-              <b>{l}</b> {n}
-            </span>
-          ))}
-          {p.creditPending && (
-            <span className={s.pendingTag} lang="en" dir="ltr">
-              Design credit to confirm
-            </span>
-          )}
-        </p>
-        <div className={f.storyBtn}>
-          {p.href ? (
+        {p.href ? (
+          <div className={f.storyBtn}>
             <a href={p.href} className={`${o.btn} ${o.btnSecondary} ${f.cardLink}`} lang="en" dir="ltr" aria-describedby={id}>
               <span className={o.btnLabel}>Discover the story</span>
               <span className={o.btnRing} aria-hidden="true">
                 <Arrow />
               </span>
             </a>
-          ) : (
-            <span className={o.pendingCta}>
-              <span className={`${o.btn} ${o.btnSecondary} ${o.btnPending}`} lang="en" dir="ltr" aria-disabled="true">
-                <span className={o.btnLabel}>Discover the story</span>
-                <span className={o.btnRing} aria-hidden="true">
-                  <Arrow />
-                </span>
-              </span>
-              <span className={f.pendingNote} lang="en" dir="ltr">
-                Preview · case study pending
-              </span>
-            </span>
-          )}
-        </div>
+          </div>
+        ) : (
+          <p className={f.soon} lang="en" dir="ltr">
+            Case study coming soon
+          </p>
+        )}
       </div>
     </article>
   );
