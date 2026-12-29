@@ -80,13 +80,8 @@ export default function Opening() {
           <div className={s.painBox}>
             {/* the brand scribble, in lime, written underneath the questions */}
             <img src="/preview-v11/scribble-lime.svg" alt="" width={392} height={460} className={s.painScribble} aria-hidden="true" />
-            <h2 id="op-pain" className={s.painLead}>
-              מכירים את זה ש<span className={s.srOnly}>...</span>
-              <span className={s.dots} aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
+            <h2 id="op-pain" className={s.srOnly}>
+              מכירים את זה ש...
             </h2>
             <ul className={s.painList}>
               {PAINS.map(([a, b], i) => (
